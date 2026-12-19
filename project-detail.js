@@ -182,6 +182,24 @@
   heroLead.setAttribute('data-delay', '150');
   heroContainer.appendChild(heroLead);
 
+  if (project.liveUrl) {
+    const heroActions = el('div', 'report-hero-actions');
+    heroActions.setAttribute('data-reveal', 'up-sm');
+    heroActions.setAttribute('data-delay', '180');
+
+    const liveBtn = el('a', 'btn btn-primary', 'Visit Live Site ↗');
+    liveBtn.setAttribute('href', project.liveUrl);
+    liveBtn.setAttribute('target', '_blank');
+    liveBtn.setAttribute('rel', 'noopener noreferrer');
+    liveBtn.setAttribute('aria-label', `Visit ${project.shortTitle} live website (opens in a new tab)`);
+    heroActions.appendChild(liveBtn);
+
+    if (project.liveLabel) {
+      heroActions.appendChild(el('span', 'report-live-domain', `LIVE // ${project.liveLabel}`));
+    }
+    heroContainer.appendChild(heroActions);
+  }
+
   const metaGrid = el('div', 'report-meta-grid');
   metaGrid.setAttribute('data-reveal', 'up-sm');
   metaGrid.setAttribute('data-delay', '210');
@@ -361,7 +379,18 @@
     card.appendChild(trigger);
 
     const captionWrap = el('div', 'gallery-card-meta');
-    captionWrap.appendChild(el('h3', 'gallery-card-title', item.title));
+    if (isPrimary && project.liveUrl) {
+      const metaHead = el('div', 'gallery-card-head');
+      metaHead.appendChild(el('h3', 'gallery-card-title', item.title));
+      const liveLink = el('a', 'gallery-live-link', 'Open Live Site ↗');
+      liveLink.setAttribute('href', project.liveUrl);
+      liveLink.setAttribute('target', '_blank');
+      liveLink.setAttribute('rel', 'noopener noreferrer');
+      metaHead.appendChild(liveLink);
+      captionWrap.appendChild(metaHead);
+    } else {
+      captionWrap.appendChild(el('h3', 'gallery-card-title', item.title));
+    }
     captionWrap.appendChild(el('p', 'project-desc', item.caption));
     card.appendChild(captionWrap);
 
@@ -665,7 +694,19 @@
   outPanel.appendChild(hlList);
 
   const ctaRow = el('div', 'report-cta-row');
-  const talkBtn = el('a', 'btn btn-primary', 'Discuss a Similar Architecture ↗');
+  if (project.liveUrl) {
+    const liveOutcomeBtn = el('a', 'btn btn-primary', 'Visit Live Site ↗');
+    liveOutcomeBtn.setAttribute('href', project.liveUrl);
+    liveOutcomeBtn.setAttribute('target', '_blank');
+    liveOutcomeBtn.setAttribute('rel', 'noopener noreferrer');
+    ctaRow.appendChild(liveOutcomeBtn);
+  }
+
+  const talkBtn = el(
+    'a',
+    project.liveUrl ? 'btn btn-outline' : 'btn btn-primary',
+    'Discuss a Similar Architecture ↗'
+  );
   talkBtn.setAttribute('href', 'contact.html');
   talkBtn.setAttribute('data-transition-label', '04 // CONTACT');
   ctaRow.appendChild(talkBtn);

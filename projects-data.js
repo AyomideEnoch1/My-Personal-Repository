@@ -8,6 +8,8 @@ window.PORTFOLIO_PROJECTS = [
     kicker: 'CASE STUDY 01 / MULTI-VENDOR COMMERCE · 2026',
     status: 'COMPLETED · PRODUCTION',
     category: 'web sec',
+    liveUrl: 'https://www.xn--j-sfa590u.com',
+    liveLabel: 'ọjà.com',
     tagline:
       'Mobile-first multi-vendor campus marketplace engineered for Nigerian university ecosystems, uniting custom student storefronts, value-based Flutterwave v3 escrow, and cryptographically verified physical handover protection.',
     meta: [
@@ -296,6 +298,8 @@ window.PORTFOLIO_PROJECTS = [
     kicker: 'CASE STUDY 02 / HEALTHCARE STAFFING · 2026',
     status: 'COMPLETED · PRODUCTION',
     category: 'web sec',
+    liveUrl: 'https://divinefingershealthcareservice.ca',
+    liveLabel: 'divinefingershealthcareservice.ca',
     tagline:
       'Enterprise Canadian healthcare staffing and clinical dispatch platform built with Node.js, Express, and TLS-encrypted Aiven MySQL — uniting bulk surge staffing intake, geofenced EVV shift punches, encrypted mail workers, and technical safeguards aligned with PHIPA/PIPEDA principles.',
     meta: [
@@ -314,7 +318,7 @@ window.PORTFOLIO_PROJECTS = [
     gallery: [
       {
         title: 'Public Landing & Clinical Staffing Hero',
-        route: 'divinefingershealthcare.ca/',
+        route: 'divinefingershealthcareservice.ca/',
         badge: 'LIVE SCREENSHOT',
         caption:
           'Primary bilingual-ready clinical staffing storefront featuring rapid facility staff requests, clinical roster onboarding, shift alert subscription, and 24/7 clinical dispatch access.',
@@ -325,7 +329,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         title: 'Operations & Dispatch Console',
-        route: 'divinefingershealthcare.ca/admin',
+        route: 'divinefingershealthcareservice.ca/admin',
         badge: 'UI PREVIEW',
         caption:
           'Nine live database-backed operational modules served from a private admin directory — managing surge staffing requests, staff rosters, facility rate cards, compliance credentials, mail desk, and audit trails with zero mock fixtures.',
@@ -350,7 +354,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         title: 'EVV Shift Clock & Credential Portal',
-        route: 'divinefingershealthcare.ca/portal',
+        route: 'divinefingershealthcareservice.ca/portal',
         badge: 'UI PREVIEW',
         caption:
           'Authenticated clinician and client workspace for claiming open shifts, logging geofenced Electronic Visit Verification (EVV) punches, and syncing timecard status.',
@@ -377,7 +381,7 @@ window.PORTFOLIO_PROJECTS = [
       },
       {
         title: 'Hardened Upload & Audit Ledger',
-        route: 'divinefingershealthcare.ca/api/documents',
+        route: 'divinefingershealthcareservice.ca/api/documents',
         badge: 'UI PREVIEW',
         caption:
           'Three-layer file upload verification pipeline protecting candidate resumes, clinical credentials, and facility contracts alongside immutable database audit logs.',
@@ -578,6 +582,8 @@ window.PORTFOLIO_PROJECTS = [
     kicker: 'CASE STUDY 03 / FINTECH ARCHITECTURE · 2026',
     status: 'COMPLETED · AUDITED',
     category: 'web sec',
+    liveUrl: null,
+    liveLabel: null,
     tagline:
       'Multi-currency corporate treasury platform combining sub-15ms edge-streamed analytics with hardware FIDO2 Passkey step-up signing, strict CSP-nonce isolation, and OWASP ASVS L2 compliance.',
     meta: [
@@ -794,6 +800,8 @@ window.PORTFOLIO_PROJECTS = [
     kicker: 'CASE STUDY 04 / SECURITY TOOLING · 2026',
     status: 'COMPLETED · ACTIVE LAB',
     category: 'sec',
+    liveUrl: null,
+    liveLabel: null,
     tagline:
       'Continuous external reconnaissance and attack-surface telemetry engine built in Go, alerting engineering teams within seconds of shadow subdomains, TLS certificate drift, misconfigured headers, or exposed API secrets.',
     meta: [
@@ -1003,6 +1011,8 @@ window.PORTFOLIO_PROJECTS = [
     kicker: 'CASE STUDY 05 / DESIGN SYSTEM · 2025',
     status: 'COMPLETED · OPEN SPEC',
     category: 'web',
+    liveUrl: null,
+    liveLabel: null,
     tagline:
       'Zero-dependency Vanilla TypeScript scroll choreography and accessible component primitives engineered for 60fps editorial web launches with strict Trusted Types safety and full WCAG AA reduced-motion parity.',
     meta: [
@@ -1222,6 +1232,8 @@ window.PORTFOLIO_PROJECTS = [
     kicker: 'CASE STUDY 06 / IDENTITY & IAM · 2025',
     status: 'COMPLETED · HARDENED',
     category: 'web sec',
+    liveUrl: null,
+    liveLabel: null,
     tagline:
       'Multi-tenant identity broker and session gateway built on Node.js Fastify and Redis, mitigating refresh-token theft, CSRF, and session hijacking across distributed microservices with sub-10ms edge introspection.',
     meta: [
