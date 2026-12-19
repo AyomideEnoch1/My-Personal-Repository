@@ -2840,8 +2840,43 @@ body.is-ready .scroll-indicator {
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    padding: 68px 0 0;
+    padding: 0;
     gap: 0;
+  }
+
+  body.has-home-hero:not(.is-nav-scrolled):not(.is-drawer-open) .site-nav {
+    background: transparent;
+    border-bottom-color: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  body.has-home-hero:not(.is-nav-scrolled):not(.is-drawer-open) .nav-burger {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  body.has-home-hero.is-nav-on-dark:not(.is-nav-scrolled):not(.is-drawer-open) .nav-wordmark {
+    color: #fafafa;
+  }
+
+  body.has-home-hero.is-nav-on-dark:not(.is-nav-scrolled):not(.is-drawer-open) .nav-wordmark span {
+    color: #a1a1aa;
+  }
+
+  body.has-home-hero.is-nav-on-dark:not(.is-nav-scrolled):not(.is-drawer-open) .nav-cta {
+    background: #fafafa;
+    color: #111113;
+  }
+
+  body.has-home-hero.is-nav-on-dark:not(.is-nav-scrolled):not(.is-drawer-open) .nav-burger {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+
+  body.has-home-hero.is-nav-on-dark:not(.is-nav-scrolled):not(.is-drawer-open) .nav-burger span {
+    background: #fafafa;
   }
 
   .hero-left-col {
@@ -2912,23 +2947,23 @@ body.is-ready .scroll-indicator {
     order: 1;
     flex: 1 1 0;
     min-height: 220px;
-    max-height: 58svh;
+    max-height: 60svh;
     position: relative;
     z-index: 5;
     width: 100%;
-    padding: 12px clamp(16px, 4vw, 32px) 6px;
+    padding: 0;
     height: auto;
   }
 
   .aperture-frame {
     position: absolute;
-    top: 12px;
-    left: clamp(16px, 4vw, 32px);
-    right: clamp(16px, 4vw, 32px);
+    top: 0;
+    left: 0;
+    right: 0;
     width: auto;
-    height: calc(100% - 18px);
+    height: 100%;
     min-height: 0;
-    border-radius: 28px;
+    border-radius: 0 0 28px 28px;
     background: transparent;
     border: 1px solid transparent;
     box-shadow: none;
@@ -3156,20 +3191,20 @@ body.is-ready .scroll-indicator {
   }
 
   .hero-sticky {
-    padding-top: 60px;
+    padding-top: 0;
   }
 
   .hero-right-col {
-    padding: 8px 12px 4px;
-    max-height: 55svh;
+    padding: 0;
+    max-height: 58svh;
   }
 
   .aperture-frame {
-    top: 8px;
-    left: 12px;
-    right: 12px;
-    height: calc(100% - 12px);
-    border-radius: 24px;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    border-radius: 0 0 24px 24px;
   }
 
   .hero-mobile-identity {

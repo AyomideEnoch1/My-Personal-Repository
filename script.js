@@ -362,6 +362,7 @@
      ======================================================================== */
   const heroTrack = document.getElementById('hero');
   if (heroTrack) {
+    body.classList.add('has-home-hero');
     const heroSticky = heroTrack.querySelector('.hero-sticky');
     const heroRightCol = heroTrack.querySelector('.hero-right-col');
     const heroLeftCol = document.getElementById('hero-left-col');
@@ -441,7 +442,9 @@
         apertureFrame.style.right = `${currentRight.toFixed(1)}px`;
         apertureFrame.style.width = `${currentW.toFixed(1)}px`;
         apertureFrame.style.height = `${currentH.toFixed(1)}px`;
-        apertureFrame.style.borderRadius = `${currentRadius.toFixed(1)}px`;
+        apertureFrame.style.borderRadius = isDesktop
+          ? `${currentRadius.toFixed(1)}px`
+          : `0px 0px ${currentRadius.toFixed(1)}px ${currentRadius.toFixed(1)}px`;
         apertureFrame.style.backgroundColor = `rgba(0, 0, 0, ${bgAlpha.toFixed(3)})`;
         apertureFrame.style.boxShadow =
           bgAlpha > 0.01
@@ -452,6 +455,11 @@
             ? `rgba(17, 17, 19, ${(bgAlpha * 0.14).toFixed(3)})`
             : 'transparent';
         apertureFrame.classList.toggle('is-dark-stage', bgAlpha > 0.45);
+
+        const heroRect = heroTrack.getBoundingClientRect();
+        const isNavScrolled = heroRect.bottom <= 68;
+        body.classList.toggle('is-nav-scrolled', isNavScrolled);
+        body.classList.toggle('is-nav-on-dark', !isDesktop && bgAlpha > 0.45 && !isNavScrolled);
       }
 
       if (heroLeftCol && body.classList.contains('is-ready')) {
