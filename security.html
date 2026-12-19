@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Lab — Ayomide Enoch</title>
+  <meta name="description" content="Cybersecurity research, vulnerability advisories, and offensive/defensive methodology by Ayomide Enoch." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>try{if(sessionStorage.getItem('ae_portfolio_transition_label')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('is-arriving');if(sessionStorage.getItem('ae_portfolio_transition_dir')==='up')document.documentElement.classList.add('is-arriving-up');}}catch(e){}</script>
+</head>
+<body class="is-loading">
+  <div class="studio-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <div class="page-transition" id="page-transition" aria-hidden="true">
+    <div class="transition-blades">
+      <div class="transition-blade"></div>
+      <div class="transition-blade"></div>
+      <div class="transition-blade"></div>
+      <div class="transition-blade"></div>
+    </div>
+    <div class="transition-grid-lines"></div>
+    <div class="transition-stage">
+      <span class="transition-kicker" id="transition-kicker">NAVIGATING TO</span>
+      <span class="transition-label-mask">
+        <span class="transition-label" id="transition-label">02 // SECURITY LAB</span>
+      </span>
+      <div class="transition-rule"><div class="transition-rule-fill"></div></div>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <a href="index.html" class="nav-brand" data-transition-label="00 // HOME">
+      <span class="nav-wordmark">ayomide<span>.</span></span>
+      <span class="nav-subbrand">/ web &amp; security</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html" class="nav-item" data-transition-label="00 // HOME">Home</a>
+      <a href="work.html" class="nav-item" data-transition-label="01 // SELECTED WORK">Work</a>
+      <a href="security.html" class="nav-item is-active" data-transition-label="02 // SECURITY LAB">Security</a>
+      <a href="about.html" class="nav-item" data-transition-label="03 // ABOUT">About</a>
+      <a href="contact.html" class="nav-item" data-transition-label="04 // CONTACT">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="contact.html" class="nav-cta" data-transition-label="04 // CONTACT">Book Audit ↗</a>
+      <button type="button" class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html" data-transition-label="00 // HOME">Home</a>
+    <a href="work.html" data-transition-label="01 // SELECTED WORK">Work</a>
+    <a href="security.html" class="is-active" data-transition-label="02 // SECURITY LAB">Security Lab</a>
+    <a href="about.html" data-transition-label="03 // ABOUT">About</a>
+    <a href="contact.html" data-transition-label="04 // CONTACT">Contact</a>
+  </div>
+
+  <section class="page-hero" id="security-overview" data-guide-label="Overview">
+    <div class="container">
+      <div class="page-hero-grid">
+        <div>
+          <span class="section-kicker text-verified" data-reveal="up-sm" data-delay="0">02 / OFFENSIVE &amp; DEFENSIVE LAB</span>
+          <h1 class="page-hero-title" data-reveal="mask" data-delay="70">Find the crack<br /><span class="text-accent">before</span> they do.</h1>
+        </div>
+        <div class="page-hero-meta" data-reveal="scale" data-delay="150">
+          <span class="section-kicker text-verified" style="margin-bottom:0;">SCOPE // APPSEC &amp; SOC</span>
+          <p class="project-desc">
+            Web application penetration testing pipeline, threat modeling standards, and responsible vulnerability disclosures.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="content-shell">
+    <section class="section-pad" id="methodology" data-guide-label="Pipeline">
+      <div class="container">
+        <div class="lab-banner" data-reveal="scale" data-delay="0">
+          <img src="assets/project-vault.jpg" alt="Zero-Trust Security Vault Core" />
+          <div class="lab-banner-overlay">
+            <span class="project-plate-tag" style="position:static; width:fit-content;" data-reveal="up-sm" data-delay="100">ZERO-TRUST VERIFICATION</span>
+            <h2 class="section-title" data-reveal="mask" data-delay="160">Defense-in-Depth Architecture</h2>
+            <p class="section-sub" data-reveal="up-sm" data-delay="220">
+              Every web surface is stress-tested against OWASP Top 10, business-logic abuse, authentication bypasses, and supply-chain drift.
+            </p>
+          </div>
+        </div>
+
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker" data-reveal="up-sm" data-delay="0">METHODOLOGY</span>
+            <h2 class="section-title" data-reveal="mask" data-delay="70">4-Stage <span class="text-muted">Audit Pipeline</span></h2>
+          </div>
+        </div>
+
+        <div class="pipeline-grid">
+          <div class="pipeline-step" data-reveal="up" data-delay="0">
+            <span class="section-kicker">01 // RECON</span>
+            <h3 class="project-title">Attack Surface Map</h3>
+            <p class="project-desc">Enumerate subdomains, API schemas, third-party scripts, and trust boundaries.</p>
+          </div>
+          <div class="pipeline-step" data-reveal="up" data-delay="80">
+            <span class="section-kicker">02 // EXPLOIT</span>
+            <h3 class="project-title">Manual &amp; Logic Testing</h3>
+            <p class="project-desc">Probe IDOR, SSRF, JWT flaws, race conditions, and DOM-based XSS vectors.</p>
+          </div>
+          <div class="pipeline-step" data-reveal="up" data-delay="160">
+            <span class="section-kicker">03 // HARDEN</span>
+            <h3 class="project-title">Patch &amp; Policy</h3>
+            <p class="project-desc">Deliver exact code diffs, strict CSP headers, and least-privilege IAM policies.</p>
+          </div>
+          <div class="pipeline-step" data-reveal="up" data-delay="240">
+            <span class="section-kicker">04 // MONITOR</span>
+            <h3 class="project-title">Continuous Telemetry</h3>
+            <p class="project-desc">Regression checks in CI/CD plus SIEM alerting for anomalous payload patterns.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad section-border-top" id="advisories" data-guide-label="Advisories">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker text-verified" data-reveal="up-sm" data-delay="0">RESPONSIBLE DISCLOSURES</span>
+            <h2 class="section-title" data-reveal="mask" data-delay="70">Selected <span class="text-muted">Security Advisories</span></h2>
+          </div>
+          <p class="section-sub" data-reveal="up-sm" data-delay="140">Select any advisory row to inspect root cause and remediation.</p>
+        </div>
+
+        <div class="advisory-list">
+          <article class="advisory-item is-open" data-reveal="up-sm" data-delay="0">
+            <button type="button" class="advisory-trigger" aria-expanded="true">
+              <span class="sev-tag sev-critical">CRIT · 9.1</span>
+              <span class="project-title" style="font-size:1.1rem;">Multi-Tenant IDOR &amp; Invoice Export Bypass</span>
+              <span class="tech-tag advisory-year">2026</span>
+              <span class="tech-tag advisory-status text-verified">PATCHED ✓</span>
+              <span class="advisory-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="advisory-body">
+              <div class="advisory-inner">
+                <strong>Root Cause:</strong> GraphQL resolver verified session authentication but omitted tenant-ownership assertion on nested PDF export mutations.
+                <br /><strong>Remediation:</strong> Enforced row-level policy middleware and signed short-lived object URLs scoped to tenant claims.
+              </div>
+            </div>
+          </article>
+
+          <article class="advisory-item" data-reveal="up-sm" data-delay="80">
+            <button type="button" class="advisory-trigger" aria-expanded="false">
+              <span class="sev-tag sev-high">HIGH · 7.8</span>
+              <span class="project-title" style="font-size:1.1rem;">OAuth Redirect URI Whitelist Prefix Bypass</span>
+              <span class="tech-tag advisory-year">2025</span>
+              <span class="tech-tag advisory-status text-verified">PATCHED ✓</span>
+              <span class="advisory-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="advisory-body">
+              <div class="advisory-inner">
+                <strong>Root Cause:</strong> Loose substring matching on callback domains permitted subdomain-takeover token leakage.
+                <br /><strong>Remediation:</strong> Replaced with exact-match URI allowlisting and mandatory PKCE S256 verification.
+              </div>
+            </div>
+          </article>
+
+          <article class="advisory-item" data-reveal="up-sm" data-delay="160">
+            <button type="button" class="advisory-trigger" aria-expanded="false">
+              <span class="sev-tag sev-medium">MED · 6.4</span>
+              <span class="project-title" style="font-size:1.1rem;">Stored DOM XSS via Unsanitized Markdown Preview</span>
+              <span class="tech-tag advisory-year">2025</span>
+              <span class="tech-tag advisory-status text-verified">PATCHED ✓</span>
+              <span class="advisory-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="advisory-body">
+              <div class="advisory-inner">
+                <strong>Root Cause:</strong> Client-side markdown renderer allowed crafted `javascript:` URI payloads inside SVG anchor tags.
+                <br /><strong>Remediation:</strong> Integrated strict DOMPurify profile, Trusted Types enforcement, and nonce-locked CSP.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="next-chapter" data-guide-label="Next: About">
+    <div class="container">
+      <a href="about.html" class="next-page-portal" id="next-page-portal" data-transition-label="03 // ABOUT" data-reveal="scale" data-delay="0">
+        <div class="next-page-top">
+          <span class="next-page-kicker">NEXT CHAPTER · KEEP SCROLLING TO ENTER</span>
+          <span class="next-page-pct" id="next-page-pct">00%</span>
+        </div>
+        <div class="next-page-main">
+          <span class="next-page-title">03 — About &amp; Philosophy</span>
+          <span class="next-page-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="next-page-bar" aria-hidden="true">
+          <div class="next-page-bar-fill" id="next-page-bar-fill"></div>
+        </div>
+      </a>
+      <div class="footer-bottom" data-reveal="up-sm" data-delay="100">
+        <span>© 2026 AYOMIDE ENOCH</span>
+        <div class="footer-links">
+          <a href="index.html" data-transition-label="00 // HOME">Home</a>
+          <a href="work.html" data-transition-label="01 // SELECTED WORK">Work</a>
+          <a href="about.html" data-transition-label="03 // ABOUT">About</a>
+          <a href="contact.html" data-transition-label="04 // CONTACT">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

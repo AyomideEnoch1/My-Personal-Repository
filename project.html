@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Report — Ayomide Enoch</title>
+  <meta name="description" content="Detailed technical architecture, security implementation, stack, and UI preview report by Ayomide Enoch." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>try{if(sessionStorage.getItem('ae_portfolio_transition_label')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('is-arriving');if(sessionStorage.getItem('ae_portfolio_transition_dir')==='up')document.documentElement.classList.add('is-arriving-up');}}catch(e){}</script>
+</head>
+<body class="is-loading">
+  <div class="studio-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <div class="page-transition" id="page-transition" aria-hidden="true">
+    <div class="transition-blades">
+      <div class="transition-blade"></div>
+      <div class="transition-blade"></div>
+      <div class="transition-blade"></div>
+      <div class="transition-blade"></div>
+    </div>
+    <div class="transition-grid-lines"></div>
+    <div class="transition-stage">
+      <span class="transition-kicker" id="transition-kicker">NAVIGATING TO</span>
+      <span class="transition-label-mask">
+        <span class="transition-label" id="transition-label">CASE STUDY REPORT</span>
+      </span>
+      <div class="transition-rule"><div class="transition-rule-fill"></div></div>
+    </div>
+  </div>
+
+  <header class="site-nav">
+    <a href="index.html" class="nav-brand" data-transition-label="00 // HOME">
+      <span class="nav-wordmark">ayomide<span>.</span></span>
+      <span class="nav-subbrand">/ web &amp; security</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html" class="nav-item" data-transition-label="00 // HOME">Home</a>
+      <a href="work.html" class="nav-item is-active" data-transition-label="01 // SELECTED WORK">Work</a>
+      <a href="security.html" class="nav-item" data-transition-label="02 // SECURITY LAB">Security</a>
+      <a href="about.html" class="nav-item" data-transition-label="03 // ABOUT">About</a>
+      <a href="contact.html" class="nav-item" data-transition-label="04 // CONTACT">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="contact.html" class="nav-cta" data-transition-label="04 // CONTACT">Let's Talk ↗</a>
+      <button type="button" class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html" data-transition-label="00 // HOME">Home</a>
+    <a href="work.html" class="is-active" data-transition-label="01 // SELECTED WORK">Work</a>
+    <a href="security.html" data-transition-label="02 // SECURITY LAB">Security Lab</a>
+    <a href="about.html" data-transition-label="03 // ABOUT">About</a>
+    <a href="contact.html" data-transition-label="04 // CONTACT">Contact</a>
+  </div>
+
+  <main id="project-root" class="project-report"></main>
+
+  <div class="modal-backdrop" id="ui-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-panel">
+      <div class="lightbox-top">
+        <div class="lightbox-meta">
+          <span class="section-kicker" id="lightbox-badge">UI PREVIEW</span>
+          <h2 class="lightbox-title" id="lightbox-title">Screen Preview</h2>
+        </div>
+        <div class="lightbox-controls">
+          <span class="lightbox-counter" id="lightbox-counter">01 / 04</span>
+          <button type="button" class="modal-close" id="lightbox-prev" aria-label="Previous screen">←</button>
+          <button type="button" class="modal-close" id="lightbox-next" aria-label="Next screen">→</button>
+          <button type="button" class="modal-close" id="lightbox-close" aria-label="Close preview">✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer" id="next-chapter" data-guide-label="Next Project">
+    <div class="container">
+      <a href="project.html?id=aegispay" class="next-page-portal" id="next-page-portal" data-transition-label="NEXT PROJECT" data-reveal="scale" data-delay="0">
+        <div class="next-page-top">
+          <span class="next-page-kicker" id="next-project-kicker">NEXT CASE STUDY · KEEP SCROLLING TO ENTER</span>
+          <span class="next-page-pct" id="next-page-pct">00%</span>
+        </div>
+        <div class="next-page-main">
+          <span class="next-page-title" id="next-project-title">02 — Next Project</span>
+          <span class="next-page-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="next-page-bar" aria-hidden="true">
+          <div class="next-page-bar-fill" id="next-page-bar-fill"></div>
+        </div>
+      </a>
+      <div class="footer-bottom" data-reveal="up-sm" data-delay="100">
+        <span>© 2026 AYOMIDE ENOCH</span>
+        <div class="footer-links">
+          <a href="index.html" data-transition-label="00 // HOME">Home</a>
+          <a href="work.html" data-transition-label="01 // SELECTED WORK">Work</a>
+          <a href="security.html" data-transition-label="02 // SECURITY LAB">Security Lab</a>
+          <a href="about.html" data-transition-label="03 // ABOUT">About</a>
+          <a href="contact.html" data-transition-label="04 // CONTACT">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="projects-data.js"></script>
+  <script src="project-detail.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

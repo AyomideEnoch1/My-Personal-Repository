@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayomide Enoch — Web Developer &amp; Cybersecurity Analyst</title>
+  <meta name="description" content="Portfolio of Ayomide Enoch — Full-Stack Web Developer & Cybersecurity Analyst engineering resilient web architecture." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script>try{if(sessionStorage.getItem('ae_portfolio_transition_label')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('is-arriving');if(sessionStorage.getItem('ae_portfolio_transition_dir')==='up')document.documentElement.classList.add('is-arriving-up');}}catch(e){}</script>
+</head>
+<body class="is-loading">
+  <div class="studio-glow" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ARCHITECTURAL SPLIT-BLADE ENTRY INTRO -->
+  <div class="preloader" id="preloader" role="dialog" aria-modal="true" aria-label="Portfolio introduction">
+    <div class="preloader-blades" aria-hidden="true">
+      <div class="preloader-blade"></div>
+      <div class="preloader-blade"></div>
+      <div class="preloader-blade"></div>
+      <div class="preloader-blade"></div>
+    </div>
+    <div class="preloader-grid-lines" aria-hidden="true"></div>
+
+    <div class="preloader-shell">
+      <div class="preloader-header">
+        <div class="preloader-id">
+          <span class="preloader-id-name">AYOMIDE ENOCH</span>
+          <span class="preloader-id-sub">PORTFOLIO · EDITION 2026</span>
+        </div>
+        <span class="preloader-phase" id="preloader-phase">01 // INITIALIZING SYSTEM</span>
+        <button type="button" class="preloader-skip" id="preloader-skip" aria-label="Skip introduction">
+          Skip [ESC]
+        </button>
+      </div>
+
+      <div class="preloader-stage">
+        <div class="preloader-lockup">
+          <span class="preloader-word-mask">
+            <span class="preloader-word preloader-word--left">AYOMIDE</span>
+          </span>
+          <div class="preloader-aperture" id="preloader-aperture" aria-hidden="true">
+            <img src="assets/hero-portrait.jpg" alt="" class="preloader-aperture-img" id="preloader-aperture-img" />
+            <div class="preloader-aperture-scan"></div>
+          </div>
+          <span class="preloader-word-mask">
+            <span class="preloader-word preloader-word--right">ENOCH</span>
+          </span>
+        </div>
+        <div class="preloader-tagline-mask">
+          <p class="preloader-tagline" id="preloader-tagline">
+            <span>FULL-STACK WEB ENGINEERING</span>
+            <span class="preloader-tagline-sep" aria-hidden="true">×</span>
+            <span>CYBERSECURITY &amp; APPSEC</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="preloader-footer">
+        <ul class="preloader-telemetry" aria-label="Initialization status">
+          <li class="preloader-tele-row" data-tele-threshold="20">
+            <span class="preloader-tele-key">SYS // ARCHITECTURE</span>
+            <span class="preloader-tele-val">OK</span>
+          </li>
+          <li class="preloader-tele-row" data-tele-threshold="55">
+            <span class="preloader-tele-key">SEC // ZERO-TRUST</span>
+            <span class="preloader-tele-val">VERIFIED</span>
+          </li>
+          <li class="preloader-tele-row" data-tele-threshold="85">
+            <span class="preloader-tele-key">UI  // MOTION ENGINE</span>
+            <span class="preloader-tele-val">READY</span>
+          </li>
+        </ul>
+
+        <div class="preloader-counter-wrap">
+          <span class="preloader-counter" id="preloader-counter">00</span>
+          <span class="preloader-counter-unit">%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="preloader-bar-track" aria-hidden="true">
+      <div class="preloader-bar-fill" id="preloader-bar"></div>
+    </div>
+  </div>
+
+  <!-- MULTI-PAGE CURTAIN TRANSITION -->
+  <div class="page-transition" id="page-transition" aria-hidden="true">
+    <div class="transition-blades">
+      <div class="transition-blade"></div>
+      <div class="transition-blade"></div>
+      <div class="transition-blade"></div>
+      <div class="transition-blade"></div>
+    </div>
+    <div class="transition-grid-lines"></div>
+    <div class="transition-stage">
+      <span class="transition-kicker" id="transition-kicker">NAVIGATING TO</span>
+      <span class="transition-label-mask">
+        <span class="transition-label" id="transition-label">01 // SELECTED WORK</span>
+      </span>
+      <div class="transition-rule"><div class="transition-rule-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- SLEEK TRANSLUCENT STUDIO HEADER -->
+  <header class="site-nav">
+    <a href="index.html" class="nav-brand" data-transition-label="00 // HOME">
+      <span class="nav-wordmark">ayomide<span>.</span></span>
+      <span class="nav-subbrand">/ web &amp; security</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html" class="nav-item is-active" data-transition-label="00 // HOME">Home</a>
+      <a href="work.html" class="nav-item" data-transition-label="01 // SELECTED WORK">Work</a>
+      <a href="security.html" class="nav-item" data-transition-label="02 // SECURITY LAB">Security</a>
+      <a href="about.html" class="nav-item" data-transition-label="03 // ABOUT">About</a>
+      <a href="contact.html" class="nav-item" data-transition-label="04 // CONTACT">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-replay" id="replay-intro" title="Replay entry curtain">↻ Intro</button>
+      <a href="contact.html" class="nav-cta" data-transition-label="04 // CONTACT">Let's Talk ↗</a>
+      <button type="button" class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="index.html" class="is-active" data-transition-label="00 // HOME">Home</a>
+    <a href="work.html" data-transition-label="01 // SELECTED WORK">Work</a>
+    <a href="security.html" data-transition-label="02 // SECURITY LAB">Security Lab</a>
+    <a href="about.html" data-transition-label="03 // ABOUT">About</a>
+    <a href="contact.html" data-transition-label="04 // CONTACT">Contact</a>
+  </div>
+
+  <!-- MODERN ASYMMETRIC STUDIO HERO + SCROLL-EXPANSION PORTRAIT -->
+  <section class="hero-track" id="hero" aria-label="Hero" data-guide-label="Hero">
+    <div class="hero-sticky">
+      <div class="hero-left-col" id="hero-left-col">
+        <p class="hero-eyebrow">Web Engineering &amp; Cybersecurity</p>
+
+        <div class="hero-headline-stack">
+          <div class="title-mask">
+            <h1 class="hero-display-title">
+              Building <span class="text-muted">resilient</span><br />
+              web systems<span class="text-accent">.</span>
+            </h1>
+          </div>
+          <p class="hero-lead">
+            Full-stack web developer and cybersecurity analyst crafting fast, expressive digital products—and hardening their architecture against real-world attacks.
+          </p>
+          <div class="hero-cta-row">
+            <a href="work.html" class="btn btn-primary" data-transition-label="01 // SELECTED WORK">
+              Explore Work ↗
+            </a>
+            <a href="security.html" class="btn btn-outline" data-transition-label="02 // SECURITY LAB">
+              Security Lab
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar">
+          <div class="hero-disciplines">
+            <div class="hero-disc-item">
+              <span class="hero-disc-label">Discipline 01</span>
+              <span class="hero-disc-val">Full-Stack Web Engineering</span>
+            </div>
+            <div class="hero-disc-item">
+              <span class="hero-disc-label">Discipline 02</span>
+              <span class="hero-disc-val">AppSec &amp; Threat Analysis</span>
+            </div>
+          </div>
+
+          <a href="#featured" class="scroll-orb" id="scroll-orb" aria-label="Scroll to explore">
+            <svg class="scroll-orb-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <path id="orb-circle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
+              </defs>
+              <text>
+                <textPath href="#orb-circle" startOffset="0%">
+                  SCROLL TO EXPAND • SCROLL TO EXPAND •
+                </textPath>
+              </text>
+            </svg>
+            <span class="scroll-orb-arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right-col">
+        <div class="aperture-frame" id="aperture-frame">
+          <img
+            src="assets/hero-portrait.jpg"
+            alt="Ayomide Enoch — Web Developer and Cybersecurity Analyst"
+            class="hero-image"
+            id="hero-image"
+          />
+          <div class="optical-scanline" aria-hidden="true"></div>
+          <div class="aperture-scrim" id="aperture-scrim" aria-hidden="true"></div>
+          <div class="hero-mobile-identity" id="hero-mobile-identity">
+            <span class="hero-mobile-pill">Web &amp; Security</span>
+            <div class="hero-mobile-name-row">
+              <span class="hero-mobile-name">Ayomide Enoch</span>
+              <svg class="hero-mobile-check" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                <circle cx="10" cy="10" r="9" fill="#ffffff" />
+                <path d="M6.4 10.3l2.3 2.3 4.9-5.1" fill="none" stroke="#111113" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+          <div class="plate-caption" id="plate-caption">
+            <span>AYOMIDE ENOCH // 2026</span>
+            <span>SCROLL TO EXPAND</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2: FULL-BLEED SCROLL-REVEALED STATEMENT -->
+      <div class="hero-chapter-two" id="hero-chapter-two" aria-hidden="true">
+        <span class="chapter-kicker">01 // DUAL DISCIPLINE</span>
+        <h2 class="chapter-statement">
+          Crafting interfaces people <span class="text-accent">remember</span>.
+          Securing systems attackers can't break.
+        </h2>
+        <div class="chapter-specs">
+          <span class="chapter-spec-cell">Full-Stack Architecture</span>
+          <span class="chapter-spec-cell">AppSec &amp; Threat Analysis</span>
+        </div>
+      </div>
+
+      <div class="hero-scroll-progress" aria-hidden="true">
+        <div class="hero-scroll-progress-fill" id="hero-progress-fill"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRISP PORCELAIN MARQUEE BAND -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-item">
+        <span>WEB ARCHITECTURE</span><span class="marquee-star">✦</span>
+        <span>PENETRATION TESTING</span><span class="marquee-star">✦</span>
+        <span>ZERO-TRUST SYSTEMS</span><span class="marquee-star">✦</span>
+        <span>MOTION ENGINEERING</span><span class="marquee-star">✦</span>
+        <span>THREAT MODELING</span><span class="marquee-star">✦</span>
+      </div>
+      <div class="marquee-item">
+        <span>WEB ARCHITECTURE</span><span class="marquee-star">✦</span>
+        <span>PENETRATION TESTING</span><span class="marquee-star">✦</span>
+        <span>ZERO-TRUST SYSTEMS</span><span class="marquee-star">✦</span>
+        <span>MOTION ENGINEERING</span><span class="marquee-star">✦</span>
+        <span>THREAT MODELING</span><span class="marquee-star">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="content-shell">
+    <!-- MODERN GALLERY FEATURED WORK -->
+    <section class="section-pad" id="featured" data-guide-label="Work">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker" data-reveal="up-sm" data-delay="0">01 / SELECTED WORK</span>
+            <h2 class="section-title" data-reveal="mask" data-delay="70">Built for speed.<br /><span class="text-muted">Audited for resilience.</span></h2>
+          </div>
+          <a href="work.html" class="btn btn-outline" data-transition-label="01 // SELECTED WORK" data-reveal="up-sm" data-delay="140">
+            All Case Studies ↗
+          </a>
+        </div>
+
+        <div class="work-grid">
+          <article class="project-card project-card--full" data-category="web sec" data-reveal="scale" data-delay="0">
+            <div class="project-media project-media--ui">
+              <a href="project.html?id=oja" class="project-media-link" data-transition-label="CASE // ỌJÀ" aria-label="Preview Ọjà Multi-Vendor Campus Marketplace">
+                <img src="assets/project-oja.jpg" alt="Ọjà Multi-Vendor Campus Marketplace" class="project-img" />
+              </a>
+              <span class="project-plate-tag">FULL-STACK + ESCROW</span>
+            </div>
+            <div class="project-body">
+              <span class="project-kicker" data-reveal="up-sm" data-delay="80">Multi-Vendor Commerce · 2026</span>
+              <div class="project-title-row">
+                <h3 class="project-title" data-reveal="up-sm" data-delay="120">Ọjà — Multi-Vendor Campus Marketplace</h3>
+              </div>
+              <p class="project-desc" data-reveal="up-sm" data-delay="160">
+                Mobile-first multi-vendor marketplace built for Nigerian university campuses, uniting custom student storefronts, value-based Flutterwave escrow, and verified in-person handover protection across 68 pages and 115 API routes.
+              </p>
+              <div class="project-footer" data-reveal="up-sm" data-delay="200">
+                <div class="project-tags">
+                  <span class="tech-tag">Next.js 14</span>
+                  <span class="tech-tag">TypeScript</span>
+                  <span class="tech-tag">Supabase</span>
+                  <span class="tech-tag">Flutterwave</span>
+                </div>
+                <a href="project.html?id=oja" class="btn btn-outline" data-transition-label="CASE // ỌJÀ">View Report ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--full" data-category="web sec" data-reveal="scale" data-delay="0">
+            <div class="project-media project-media--ui">
+              <a href="project.html?id=divine-fingers" class="project-media-link" data-transition-label="CASE // DIVINE FINGERS" aria-label="Preview Divine Fingers Healthcare Staffing Platform">
+                <img src="assets/project-divine.jpg" alt="Divine Fingers Health Care Services Inc. Platform" class="project-img" />
+              </a>
+              <span class="project-plate-tag">HEALTHCARE + APPSEC</span>
+            </div>
+            <div class="project-body">
+              <span class="project-kicker" data-reveal="up-sm" data-delay="80">Healthcare Staffing · 2026</span>
+              <div class="project-title-row">
+                <h3 class="project-title" data-reveal="up-sm" data-delay="120">Divine Fingers — Healthcare Staffing Platform</h3>
+              </div>
+              <p class="project-desc" data-reveal="up-sm" data-delay="160">
+                Enterprise Canadian healthcare staffing and dispatch platform featuring 132 API endpoints, geofenced EVV shift tracking, encrypted mail outbox workers, and 3-layer upload defense aligned with PHIPA/PIPEDA principles.
+              </p>
+              <div class="project-footer" data-reveal="up-sm" data-delay="200">
+                <div class="project-tags">
+                  <span class="tech-tag">Node.js</span>
+                  <span class="tech-tag">Express</span>
+                  <span class="tech-tag">MySQL</span>
+                  <span class="tech-tag">Helmet / CSRF</span>
+                </div>
+                <a href="project.html?id=divine-fingers" class="btn btn-outline" data-transition-label="CASE // DIVINE FINGERS">View Report ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--wide" data-reveal="scale" data-delay="60">
+            <div class="project-media">
+              <a href="project.html?id=aegispay" class="project-media-link" data-transition-label="CASE // AEGISPAY" aria-label="Preview AegisPay Zero-Trust Treasury Portal">
+                <img src="assets/project-fintech.jpg" alt="AegisPay Fintech Portal" class="project-img" />
+              </a>
+              <span class="project-plate-tag">WEB + APPSEC</span>
+            </div>
+            <div class="project-body">
+              <span class="project-kicker" data-reveal="up-sm" data-delay="120">Fintech Infrastructure · 2026</span>
+              <div class="project-title-row">
+                <h3 class="project-title" data-reveal="up-sm" data-delay="160">AegisPay — Zero-Trust Treasury Portal</h3>
+              </div>
+              <p class="project-desc" data-reveal="up-sm" data-delay="200">
+                Multi-currency treasury platform combining edge-streamed analytics with hardware FIDO2 Passkey authentication and strict CSP-nonce isolation.
+              </p>
+              <div class="project-footer" data-reveal="up-sm" data-delay="240">
+                <div class="project-tags">
+                  <span class="tech-tag">TypeScript</span>
+                  <span class="tech-tag">Next.js</span>
+                  <span class="tech-tag">WebAuthn</span>
+                </div>
+                <a href="project.html?id=aegispay" class="btn btn-outline" data-transition-label="CASE // AEGISPAY">View Report ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--narrow" data-reveal="scale" data-delay="160">
+            <div class="project-media">
+              <a href="project.html?id=sentinel" class="project-media-link" data-transition-label="CASE // SENTINEL" aria-label="Preview Sentinel Perimeter Telemetry">
+                <img src="assets/project-vault.jpg" alt="Sentinel Perimeter Telemetry" class="project-img" />
+              </a>
+              <span class="project-plate-tag">CYBERSECURITY LAB</span>
+            </div>
+            <div class="project-body">
+              <span class="project-kicker" data-reveal="up-sm" data-delay="200">Attack Surface Monitoring · 2026</span>
+              <div class="project-title-row">
+                <h3 class="project-title" data-reveal="up-sm" data-delay="240">Sentinel — Perimeter Telemetry</h3>
+              </div>
+              <p class="project-desc" data-reveal="up-sm" data-delay="280">
+                Continuous external reconnaissance engine detecting shadow subdomains, TLS drift, and exposed API secrets before exploitation.
+              </p>
+              <div class="project-footer" data-reveal="up-sm" data-delay="320">
+                <div class="project-tags">
+                  <span class="tech-tag">Go</span>
+                  <span class="tech-tag">OWASP</span>
+                  <span class="tech-tag">SIEM</span>
+                </div>
+                <a href="project.html?id=sentinel" class="btn btn-outline" data-transition-label="CASE // SENTINEL">View Report ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAL-DISCIPLINE CAPABILITIES -->
+    <section class="section-pad section-border-top" id="capabilities" data-guide-label="Capabilities">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-kicker" data-reveal="up-sm" data-delay="0">02 / CAPABILITIES</span>
+            <h2 class="section-title" data-reveal="mask" data-delay="70">One engineer.<br /><span class="text-muted">Two sides of the stack.</span></h2>
+          </div>
+          <p class="section-sub" data-reveal="up-sm" data-delay="140">
+            Shipping expressive web applications alongside rigorous offensive and defensive security verification.
+          </p>
+        </div>
+
+        <div class="cap-grid">
+          <div class="cap-panel" data-reveal="left" data-delay="60">
+            <div class="cap-header">
+              <span class="cap-index">01 // WEB ENGINEERING</span>
+            </div>
+            <h3 class="project-title">Frontend Craft &amp; Systems Architecture</h3>
+            <ul class="cap-list">
+              <li data-reveal="up-sm" data-delay="80"><span>Interface &amp; Motion</span><span>TypeScript · CSS · WebGL</span></li>
+              <li data-reveal="up-sm" data-delay="130"><span>Full-Stack Frameworks</span><span>Next.js · React · Node</span></li>
+              <li data-reveal="up-sm" data-delay="180"><span>Backend &amp; Edge</span><span>Go · PostgreSQL · Redis</span></li>
+              <li data-reveal="up-sm" data-delay="230"><span>Performance</span><span>Core Web Vitals · SSR</span></li>
+            </ul>
+          </div>
+
+          <div class="cap-panel cap-panel--porcelain" data-reveal="right" data-delay="140">
+            <div class="cap-header">
+              <span class="cap-index">02 // CYBERSECURITY ANALYSIS</span>
+            </div>
+            <h3 class="project-title">AppSec Audits &amp; Threat Modeling</h3>
+            <ul class="cap-list">
+              <li data-reveal="up-sm" data-delay="80"><span>Penetration Testing</span><span>OWASP Top 10 · APIs</span></li>
+              <li data-reveal="up-sm" data-delay="130"><span>Identity Hardening</span><span>OAuth 2.1 · PKCE · IAM</span></li>
+              <li data-reveal="up-sm" data-delay="180"><span>Browser Defense</span><span>CSP Nonce · Trusted Types</span></li>
+              <li data-reveal="up-sm" data-delay="230"><span>Detection</span><span>SIEM · Log Triage · CI/CD</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINIMALIST METRICS STRIP -->
+    <section class="section-pad" id="metrics" style="padding-top: 0;" data-guide-label="Metrics">
+      <div class="container">
+        <div class="metrics-strip">
+          <div class="metric-item" data-reveal="up" data-delay="0">
+            <div class="metric-val">24<span>+</span></div>
+            <div class="metric-label">Production Systems &amp; Audits</div>
+          </div>
+          <div class="metric-item" data-reveal="up" data-delay="80">
+            <div class="metric-val">14<span>ms</span></div>
+            <div class="metric-label">Median Edge Response</div>
+          </div>
+          <div class="metric-item" data-reveal="up" data-delay="160">
+            <div class="metric-val">40<span>+</span></div>
+            <div class="metric-label">Vulnerabilities Patched</div>
+          </div>
+          <div class="metric-item" data-reveal="up" data-delay="240">
+            <div class="metric-val">100<span>%</span></div>
+            <div class="metric-label">OWASP Hardened Delivery</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- STUDIO FOOTER -->
+  <footer class="site-footer" id="next-chapter" data-guide-label="Next: Work">
+    <div class="container">
+      <a href="work.html" class="next-page-portal" id="next-page-portal" data-transition-label="01 // SELECTED WORK" data-reveal="scale" data-delay="0">
+        <div class="next-page-top">
+          <span class="next-page-kicker">NEXT CHAPTER · KEEP SCROLLING TO ENTER</span>
+          <span class="next-page-pct" id="next-page-pct">00%</span>
+        </div>
+        <div class="next-page-main">
+          <span class="next-page-title">01 — Selected Work</span>
+          <span class="next-page-arrow" aria-hidden="true">↗</span>
+        </div>
+        <div class="next-page-bar" aria-hidden="true">
+          <div class="next-page-bar-fill" id="next-page-bar-fill"></div>
+        </div>
+      </a>
+      <div class="footer-bottom" data-reveal="up-sm" data-delay="100">
+        <span>© 2026 AYOMIDE ENOCH — WEB DEVELOPER &amp; CYBERSECURITY ANALYST</span>
+        <div class="footer-links">
+          <a href="work.html" data-transition-label="01 // SELECTED WORK">Work</a>
+          <a href="security.html" data-transition-label="02 // SECURITY LAB">Security Lab</a>
+          <a href="about.html" data-transition-label="03 // ABOUT">About</a>
+          <a href="contact.html" data-transition-label="04 // CONTACT">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
