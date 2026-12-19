@@ -433,6 +433,8 @@
         const currentH = lerp(startH, stickyRect.height, expandT);
         const currentRadius = lerp(startR, 0, expandT);
 
+        const bgAlpha = easeInOutCubic(clamp01(p / 0.24));
+
         apertureFrame.style.position = 'absolute';
         apertureFrame.style.left = 'auto';
         apertureFrame.style.top = `${currentTop.toFixed(1)}px`;
@@ -440,6 +442,16 @@
         apertureFrame.style.width = `${currentW.toFixed(1)}px`;
         apertureFrame.style.height = `${currentH.toFixed(1)}px`;
         apertureFrame.style.borderRadius = `${currentRadius.toFixed(1)}px`;
+        apertureFrame.style.backgroundColor = `rgba(0, 0, 0, ${bgAlpha.toFixed(3)})`;
+        apertureFrame.style.boxShadow =
+          bgAlpha > 0.01
+            ? `0 24px 64px -16px rgba(0, 0, 0, ${(bgAlpha * 0.34).toFixed(3)})`
+            : 'none';
+        apertureFrame.style.borderColor =
+          bgAlpha > 0.01
+            ? `rgba(17, 17, 19, ${(bgAlpha * 0.14).toFixed(3)})`
+            : 'transparent';
+        apertureFrame.classList.toggle('is-dark-stage', bgAlpha > 0.45);
       }
 
       if (heroLeftCol && body.classList.contains('is-ready')) {
@@ -461,12 +473,11 @@
       }
 
       if (heroImage && body.classList.contains('is-ready')) {
-        heroImage.style.transform = `scale(${lerp(1.02, 1.1, p).toFixed(3)})`;
+        heroImage.style.transform = `scale(${lerp(1.0, 1.08, p).toFixed(3)})`;
       }
 
       if (apertureScrim) {
-        const baseScrim = isDesktop ? 0.14 : 0.42;
-        apertureScrim.style.opacity = lerp(baseScrim, 0.78, clamp01((p - 0.25) / 0.42)).toFixed(3);
+        apertureScrim.style.opacity = lerp(0, 0.72, clamp01((p - 0.22) / 0.4)).toFixed(3);
       }
 
       if (chapterTwo) {
@@ -1138,7 +1149,7 @@
       indicator.classList.toggle('is-at-bottom', isAtBottom);
 
       const indRect = indicator.getBoundingClientRect();
-      const darkSurfaces = document.querySelectorAll('#aperture-frame, .lab-banner');
+      const darkSurfaces = document.querySelectorAll('#aperture-frame.is-dark-stage, .lab-banner');
       let onDark = false;
       darkSurfaces.forEach((surface) => {
         const r = surface.getBoundingClientRect();
