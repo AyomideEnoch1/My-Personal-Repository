@@ -515,20 +515,126 @@
   }
 
   /* ========================================================================
-     4. WORK PAGE: CATEGORY FILTERS & INTERACTIVE CASE STUDY MODAL
+     4. WORK PAGE: ANIMATED CATEGORY FILTERS & INTERACTIVE CASE STUDY MODAL
      ======================================================================== */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const filterableCards = document.querySelectorAll('.project-card[data-category]');
+  const filterBar = document.querySelector('.filter-bar');
+  const filterBtns = filterBar ? Array.from(filterBar.querySelectorAll('.filter-btn')) : [];
+  const filterableCards = Array.from(document.querySelectorAll('.project-card[data-category]'));
+  let filterIndicator = null;
+  let filterTimer = null;
+
+  function positionFilterIndicator(activeBtn) {
+    if (!filterBar || !filterIndicator || !activeBtn || !filterBtns.length) return;
+    const firstTop = filterBtns[0].offsetTop;
+    const lastTop = filterBtns[filterBtns.length - 1].offsetTop;
+    const isSingleRow = Math.abs(firstTop - lastTop) <= 4;
+
+    if (!isSingleRow) {
+      filterBar.classList.remove('has-indicator');
+      return;
+    }
+
+    filterBar.classList.add('has-indicator');
+    filterIndicator.style.width = `${activeBtn.offsetWidth}px`;
+    filterIndicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+  }
+
+  if (filterBar && filterBtns.length) {
+    filterIndicator = document.createElement('span');
+    filterIndicator.className = 'filter-indicator';
+    filterIndicator.setAttribute('aria-hidden', 'true');
+    filterBar.prepend(filterIndicator);
+
+    const initialActive = filterBtns.find((b) => b.classList.contains('is-active')) || filterBtns[0];
+    requestAnimationFrame(() => positionFilterIndicator(initialActive));
+    window.addEventListener('resize', () => {
+      const current = filterBtns.find((b) => b.classList.contains('is-active')) || filterBtns[0];
+      positionFilterIndicator(current);
+    }, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        const current = filterBtns.find((b) => b.classList.contains('is-active')) || filterBtns[0];
+        positionFilterIndicator(current);
+      }).catch(() => {});
+    }
+  }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
+      if (btn.classList.contains('is-active')) return;
+      const filter = btn.dataset.filter || 'all';
       filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      positionFilterIndicator(btn);
+
+      if (filterTimer) {
+        clearTimeout(filterTimer);
+        filterTimer = null;
+      }
+
+      const toHide = [];
+      const toShow = [];
+
       filterableCards.forEach((card) => {
-        const match = filter === 'all' || card.dataset.category.includes(filter);
-        card.classList.toggle('is-hidden', !match);
+        const match = filter === 'all' || (card.dataset.category || '').includes(filter);
+        if (match) {
+          toShow.push(card);
+        } else if (!card.classList.contains('is-hidden')) {
+          toHide.push(card);
+        }
       });
-      scheduleRevealCheck();
+
+      if (prefersReducedMotion) {
+        toHide.forEach((card) => {
+          card.classList.remove('is-filtering-out', 'is-filter-enter');
+          card.classList.add('is-hidden');
+        });
+        toShow.forEach((card) => {
+          card.classList.remove('is-hidden', 'is-filtering-out');
+          card.classList.add('is-revealed');
+        });
+        openVisibleShutters();
+        scheduleRevealCheck();
+        return;
+      }
+
+      toHide.forEach((card) => {
+        card.classList.remove('is-filter-enter');
+        card.classList.add('is-filtering-out');
+      });
+
+      const swapCards = () => {
+        toHide.forEach((card) => {
+          card.classList.remove('is-filtering-out');
+          card.classList.add('is-hidden');
+        });
+
+        toShow.forEach((card, idx) => {
+          card.classList.remove('is-hidden', 'is-filtering-out', 'is-filter-enter');
+          card.classList.add('is-revealed');
+          card.querySelectorAll('[data-reveal]').forEach((child) => {
+            child.classList.add('is-revealed');
+          });
+          card.querySelectorAll('.has-media-shutter').forEach((sh) => {
+            sh.classList.add('is-shutter-open');
+          });
+          void card.offsetWidth;
+          card.style.animationDelay = `${idx * 55}ms`;
+          card.classList.add('is-filter-enter');
+          setTimeout(() => {
+            card.classList.remove('is-filter-enter');
+            card.style.animationDelay = '';
+          }, 520 + idx * 55);
+        });
+
+        openVisibleShutters();
+        scheduleRevealCheck();
+      };
+
+      if (toHide.length > 0) {
+        filterTimer = setTimeout(swapCards, 170);
+      } else {
+        swapCards();
+      }
     });
   });
 
@@ -643,6 +749,7 @@
   let revealsStarted = false;
   let revealObserver = null;
   let revealCheckScheduled = false;
+  let openVisibleShutters = () => {};
 
   function revealElement(el) {
     if (!el || el.classList.contains('is-revealed')) return;
@@ -718,17 +825,23 @@
       }
     }
 
-    // Defer by one frame so initial .js-reveal hidden state renders before transitioning
-    requestAnimationFrame(() => {
-      revealVisibleElements();
-      if (window.scrollY < window.innerHeight) {
-        document.querySelectorAll('.page-hero [data-reveal]:not(.is-revealed)').forEach(revealElement);
-      }
-    });
+      requestAnimationFrame(() => {
+        revealVisibleElements();
+        openVisibleShutters();
+        if (window.scrollY < window.innerHeight) {
+          document.querySelectorAll('.page-hero [data-reveal]:not(.is-revealed)').forEach(revealElement);
+        }
+      });
 
-    // Safety checks in case layout shifts after fonts/images load
-    setTimeout(revealVisibleElements, 400);
-    setTimeout(revealVisibleElements, 1200);
+      // Safety checks in case layout shifts after fonts/images load
+      setTimeout(() => {
+        revealVisibleElements();
+        openVisibleShutters();
+      }, 400);
+      setTimeout(() => {
+        revealVisibleElements();
+        openVisibleShutters();
+      }, 1200);
   }
 
   const metricVals = document.querySelectorAll('.metric-val');
@@ -1186,6 +1299,204 @@
     }
 
     requestAnimationFrame(tickScrollIndicator);
+  })();
+
+  /* ========================================================================
+     10. ARCHITECTURAL BODY-SECTION TRANSITIONS & CHOREOGRAPHY
+     ======================================================================== */
+  (() => {
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
+    // 10A. 2-Blade Architectural Split-Shutter Media Unveil
+    const shutterTargets = Array.from(
+      document.querySelectorAll('.project-media, .lab-banner, .about-portrait-wrap, .browser-frame:not(.browser-frame--lightbox)')
+    );
+    let shutterObserver = null;
+
+    function openShutter(el) {
+      if (!el || el.classList.contains('is-shutter-open')) return;
+      el.classList.add('is-shutter-open');
+      if (shutterObserver) shutterObserver.unobserve(el);
+    }
+
+    openVisibleShutters = () => {
+      if (prefersReducedMotion || !shutterTargets.length) return;
+      const viewH = window.innerHeight || document.documentElement.clientHeight || 800;
+      shutterTargets.forEach((el) => {
+        if (el.classList.contains('is-shutter-open') || el.closest('.is-hidden')) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) return;
+        if (rect.top <= viewH - 24) {
+          openShutter(el);
+        }
+      });
+    };
+
+    if (!prefersReducedMotion && shutterTargets.length) {
+      shutterTargets.forEach((el) => {
+        if (el.classList.contains('has-media-shutter')) return;
+        el.classList.add('has-media-shutter');
+
+        const isVertical =
+          el.classList.contains('lab-banner') ||
+          el.classList.contains('project-media--ui') ||
+          el.classList.contains('browser-frame');
+
+        const shutter = document.createElement('div');
+        shutter.className = isVertical ? 'media-shutter media-shutter--vertical' : 'media-shutter';
+        shutter.setAttribute('aria-hidden', 'true');
+
+        const bladeA = document.createElement('span');
+        bladeA.className = 'media-shutter-blade media-shutter-blade--a';
+        const bladeB = document.createElement('span');
+        bladeB.className = 'media-shutter-blade media-shutter-blade--b';
+
+        shutter.appendChild(bladeA);
+        shutter.appendChild(bladeB);
+        el.appendChild(shutter);
+      });
+
+      if ('IntersectionObserver' in window) {
+        shutterObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              openShutter(entry.target);
+            });
+          },
+          { threshold: 0.08 }
+        );
+        shutterTargets.forEach((el) => shutterObserver.observe(el));
+      }
+    }
+
+    // 10B. Scroll-Scrubbed Section Stage, Progress Rails, Media Parallax & TOC Sync
+    const bodySections = Array.from(document.querySelectorAll('main .section-pad'));
+    const railContainers = Array.from(document.querySelectorAll('.pipeline-grid, .timeline, .arch-diagram'));
+    const parallaxMedia = Array.from(
+      document.querySelectorAll('.project-media:not(.project-media--ui), .lab-banner, .about-portrait-wrap')
+    );
+    const tocInner = document.querySelector('.report-toc-inner');
+    const tocLinks = Array.from(document.querySelectorAll('.report-toc-link'));
+    const tocTargets = tocLinks
+      .map((link) => {
+        const href = link.getAttribute('href') || '';
+        const target = href.startsWith('#') ? document.querySelector(href) : null;
+        return target ? { link, target } : null;
+      })
+      .filter(Boolean);
+
+    let lastActiveTocLink = null;
+    let motionDirty = true;
+    let motionRaf = null;
+
+    function updateTocActive() {
+      if (!tocTargets.length) return;
+      let activeItem = tocTargets[0];
+      for (let i = 0; i < tocTargets.length; i++) {
+        if (tocTargets[i].target.getBoundingClientRect().top <= 160) {
+          activeItem = tocTargets[i];
+        }
+      }
+      tocTargets.forEach(({ link }) => {
+        link.classList.toggle('is-active', link === activeItem.link);
+      });
+
+      if (activeItem.link !== lastActiveTocLink) {
+        lastActiveTocLink = activeItem.link;
+        if (tocInner && tocInner.scrollWidth > tocInner.clientWidth) {
+          const targetLeft =
+            activeItem.link.offsetLeft -
+            (tocInner.clientWidth - activeItem.link.offsetWidth) / 2;
+          tocInner.scrollTo({
+            left: Math.max(0, targetLeft),
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          });
+        }
+      }
+    }
+
+    function updateBodyMotion() {
+      motionRaf = null;
+      if (!motionDirty) return;
+      motionDirty = false;
+
+      const viewH = window.innerHeight || document.documentElement.clientHeight || 800;
+      const isParallaxViewport = window.innerWidth > 768;
+
+      if (!prefersReducedMotion) {
+        openVisibleShutters();
+
+        bodySections.forEach((sec) => {
+          const rect = sec.getBoundingClientRect();
+          const span = Math.max(160, Math.min(viewH * 0.62, 460));
+          const raw = rect.top < viewH * 0.25 ? 1 : clamp01((viewH - rect.top) / span);
+          const eased = easeOutCubic(raw);
+          sec.style.setProperty('--sec-p', eased.toFixed(4));
+          sec.classList.toggle('is-sec-settled', eased >= 0.995);
+        });
+
+        railContainers.forEach((rail) => {
+          const rect = rail.getBoundingClientRect();
+          const railP = clamp01((viewH * 0.78 - rect.top) / Math.max(180, rect.height * 0.78));
+          rail.style.setProperty('--rail-p', railP.toFixed(4));
+
+          const steps = Array.from(rail.querySelectorAll('.pipeline-step, .timeline-item, .arch-node'));
+          if (steps.length) {
+            steps.forEach((step, idx) => {
+              const threshold = steps.length === 1 ? 0.12 : (idx / steps.length) * 0.85;
+              step.classList.toggle('is-step-lit', railP >= threshold + 0.04);
+            });
+          }
+        });
+
+        if (isParallaxViewport) {
+          parallaxMedia.forEach((media) => {
+            const rect = media.getBoundingClientRect();
+            if (rect.bottom < 0 || rect.top > viewH) return;
+            const center = rect.top + rect.height / 2;
+            const norm = Math.max(-1, Math.min(1, (center - viewH / 2) / (viewH / 2)));
+            media.style.setProperty('--media-py', `${(norm * 12).toFixed(2)}px`);
+          });
+        } else {
+          parallaxMedia.forEach((media) => {
+            media.style.setProperty('--media-py', '0px');
+          });
+        }
+      }
+
+      updateTocActive();
+    }
+
+    function markMotionDirty() {
+      motionDirty = true;
+      if (motionRaf === null) {
+        motionRaf = requestAnimationFrame(updateBodyMotion);
+      }
+    }
+
+    window.addEventListener('scroll', markMotionDirty, { passive: true });
+    window.addEventListener('resize', markMotionDirty, { passive: true });
+    window.addEventListener('load', markMotionDirty);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(markMotionDirty).catch(() => {});
+    }
+    markMotionDirty();
+
+    // 10C. Desktop Neutral Monochrome Cursor Surface Sheen
+    if (!prefersReducedMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const sheenCards = document.querySelectorAll(
+        '.project-card, .cap-panel, .pipeline-step, .spec-card, .contact-panel, .next-page-portal'
+      );
+      sheenCards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+          card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+        }, { passive: true });
+      });
+    }
   })();
 
   handlePageArrival();

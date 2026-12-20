@@ -5009,10 +5009,512 @@ body.is-ready .scroll-indicator {
   }
 }
 
+/* ==========================================================================
+   16. ARCHITECTURAL BODY-SECTION TRANSITIONS & CHOREOGRAPHY
+   ========================================================================== */
+
+/* 16.1 Continuous Scroll-Scrubbed Section Stage & Architectural Divider Draw */
+main .section-pad {
+  --sec-p: 1;
+  position: relative;
+}
+
+.js-reveal main .section-pad > .container {
+  transform: translate3d(0, calc((1 - var(--sec-p, 1)) * 26px), 0)
+    scale(calc(0.986 + var(--sec-p, 1) * 0.014));
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.js-reveal main .section-pad.is-sec-settled > .container {
+  will-change: auto;
+}
+
+.section-border-top {
+  position: relative;
+}
+
+.section-border-top::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--ink) 0%, var(--line-strong) 55%, transparent 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--sec-p, 1));
+  pointer-events: none;
+}
+
+main .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+main .section-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  background: var(--ink);
+  flex-shrink: 0;
+  transition: width 540ms var(--ease-expo), margin-right 540ms var(--ease-expo);
+}
+
+main .section-kicker.is-revealed::before {
+  width: 18px;
+  margin-right: 10px;
+}
+
+/* 16.2 Upgraded Editorial Reveal Motion inside <main> (no clip-path traps) */
+.js-reveal main [data-reveal="mask"] {
+  transition:
+    opacity 780ms var(--ease-expo),
+    transform 860ms var(--ease-expo),
+    filter 720ms var(--ease-expo);
+}
+
+.js-reveal main [data-reveal="mask"]:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+  filter: blur(5px);
+}
+
+.js-reveal main [data-reveal="mask"].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
+}
+
+.cap-list li {
+  position: relative;
+}
+
+.js-reveal .cap-list li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--ink);
+  opacity: 0.16;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 640ms var(--ease-expo) 120ms;
+  pointer-events: none;
+}
+
+.js-reveal .cap-list li.is-revealed::after {
+  transform: scaleX(1);
+}
+
+/* 16.3 2-Blade Architectural Split-Shutter Media Unveil */
+.has-media-shutter {
+  position: relative;
+  overflow: hidden;
+}
+
+.media-shutter {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  overflow: hidden;
+}
+
+.media-shutter--vertical {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(2, 1fr);
+}
+
+.media-shutter-blade {
+  background: var(--bg);
+  border-right: 1px solid var(--line);
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 820ms var(--ease-curtain),
+    opacity 220ms ease 620ms;
+  will-change: transform;
+}
+
+.media-shutter-blade--b {
+  background: var(--bg-alt);
+  border-right: none;
+}
+
+.media-shutter--vertical .media-shutter-blade {
+  border-right: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.media-shutter--vertical .media-shutter-blade--b {
+  border-bottom: none;
+}
+
+.has-media-shutter.is-shutter-open .media-shutter-blade--a {
+  transform: translate3d(-104%, 0, 0);
+  opacity: 0;
+}
+
+.has-media-shutter.is-shutter-open .media-shutter-blade--b {
+  transform: translate3d(104%, 0, 0);
+  opacity: 0;
+}
+
+.has-media-shutter.is-shutter-open .media-shutter--vertical .media-shutter-blade--a {
+  transform: translate3d(0, -104%, 0);
+  opacity: 0;
+}
+
+.has-media-shutter.is-shutter-open .media-shutter--vertical .media-shutter-blade--b {
+  transform: translate3d(0, 104%, 0);
+  opacity: 0;
+}
+
+.has-media-shutter > img,
+.has-media-shutter .project-img {
+  transition: transform 950ms var(--ease-expo);
+}
+
+.has-media-shutter:not(.is-shutter-open) > img,
+.has-media-shutter:not(.is-shutter-open) .project-img {
+  transform: scale(1.08);
+}
+
+.has-media-shutter.is-shutter-open > img,
+.has-media-shutter.is-shutter-open .project-img {
+  transform: translate3d(0, var(--media-py, 0px), 0) scale(1);
+}
+
+.project-card:hover .has-media-shutter.is-shutter-open .project-img {
+  transform: translate3d(0, var(--media-py, 0px), 0) scale(1.04);
+}
+
+/* 16.4 Scroll-Drawn Architectural Progress Rails */
+.pipeline-grid {
+  --rail-p: 0;
+  position: relative;
+  padding-top: 18px;
+}
+
+.pipeline-grid::before,
+.pipeline-grid::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  pointer-events: none;
+}
+
+.pipeline-grid::before {
+  background: var(--line);
+}
+
+.pipeline-grid::after {
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(var(--rail-p, 0));
+  transition: transform 140ms linear;
+}
+
+.pipeline-step {
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 360ms ease,
+    transform 420ms var(--ease-expo),
+    box-shadow 360ms ease;
+}
+
+.pipeline-step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 520ms var(--ease-expo);
+  pointer-events: none;
+}
+
+.pipeline-step.is-step-lit {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.pipeline-step.is-step-lit::before {
+  transform: scaleX(1);
+}
+
+/* Security advisories smooth inner reveal + crisp left ink indicator */
+.advisory-item {
+  transition: box-shadow 280ms ease;
+}
+
+.advisory-item.is-open {
+  box-shadow: inset 3px 0 0 var(--ink);
+}
+
+.advisory-inner {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 320ms ease, transform 360ms var(--ease-expo);
+}
+
+.advisory-item.is-open .advisory-inner {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* About timeline scroll-drawn vertical rail + horizontal tick (no circles) */
+.timeline {
+  --rail-p: 0;
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline::before,
+.timeline::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.timeline::before {
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.timeline::after {
+  width: 2px;
+  background: var(--ink);
+  transform-origin: top center;
+  transform: scaleY(var(--rail-p, 0));
+  transition: transform 140ms linear;
+}
+
+.timeline-item {
+  position: relative;
+  transition: border-color 320ms ease;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 31px;
+  width: 10px;
+  height: 2px;
+  background: var(--line-strong);
+  transition: width 360ms var(--ease-expo), background-color 320ms ease;
+  pointer-events: none;
+}
+
+.timeline-item.is-step-lit::before {
+  width: 16px;
+  background: var(--ink);
+}
+
+.timeline-item.is-step-lit {
+  border-bottom-color: var(--line-strong);
+}
+
+/* Project Report architecture node highlight & active TOC pill */
+.arch-diagram {
+  --rail-p: 0;
+}
+
+.arch-node {
+  position: relative;
+  transition:
+    border-color 360ms ease,
+    box-shadow 360ms ease,
+    transform 420ms var(--ease-expo);
+}
+
+.arch-node::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 520ms var(--ease-expo);
+  pointer-events: none;
+}
+
+.arch-node.is-step-lit {
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-lift);
+}
+
+.arch-node.is-step-lit::before {
+  transform: scaleX(1);
+}
+
+.report-toc-link {
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    transform 220ms var(--ease-expo);
+}
+
+.report-toc-link.is-active {
+  background: var(--ink);
+  color: var(--bg-elevated);
+  border-color: var(--ink);
+}
+
+/* 16.5 Work Page Animated Filter Indicator & Card Swap */
+.filter-bar {
+  position: relative;
+}
+
+.filter-bar .filter-indicator {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: calc(100% - 10px);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  box-shadow: 0 2px 10px rgba(11, 12, 15, 0.08);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition:
+    transform 340ms var(--ease-expo),
+    width 340ms var(--ease-expo),
+    opacity 200ms ease;
+}
+
+.filter-bar.has-indicator .filter-indicator {
+  opacity: 1;
+}
+
+.filter-bar.has-indicator .filter-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  box-shadow: none;
+}
+
+.project-card.is-filtering-out {
+  opacity: 0 !important;
+  transform: translateY(14px) scale(0.97) !important;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 200ms var(--ease-expo) !important;
+}
+
+@keyframes card-filter-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.project-card.is-filter-enter {
+  animation: card-filter-enter 460ms var(--ease-expo) both;
+}
+
+/* 16.6 Desktop Neutral Monochrome Cursor Surface Sheen */
+@media (hover: hover) and (pointer: fine) {
+  .project-card,
+  .cap-panel,
+  .pipeline-step,
+  .spec-card,
+  .contact-panel,
+  .next-page-portal {
+    position: relative;
+  }
+
+  .project-card::after,
+  .cap-panel::after,
+  .pipeline-step::after,
+  .spec-card::after,
+  .contact-panel::after,
+  .next-page-portal::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(24, 24, 27, 0.045),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 280ms ease;
+    z-index: 1;
+  }
+
+  .project-card:hover::after,
+  .cap-panel:hover::after,
+  .pipeline-step:hover::after,
+  .spec-card:hover::after,
+  .contact-panel:hover::after,
+  .next-page-portal:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .js-reveal main .section-pad > .container {
+    transform: translate3d(0, calc((1 - var(--sec-p, 1)) * 16px), 0)
+      scale(calc(0.992 + var(--sec-p, 1) * 0.008));
+  }
+
+  .timeline {
+    padding-left: 18px;
+  }
+
+  .timeline-item::before {
+    left: -18px;
+    width: 8px;
+  }
+
+  .timeline-item.is-step-lit::before {
+    width: 12px;
+  }
+
+  .media-shutter-blade {
+    transition:
+      transform 680ms var(--ease-curtain),
+      opacity 180ms ease 520ms;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .preloader, .page-transition { display: none !important; }
+  .preloader, .page-transition, .media-shutter, .filter-indicator { display: none !important; }
   body.is-loading { overflow: auto; }
   .hero-display-title { transform: none !important; }
   .scroll-orb-svg, .marquee-track { animation: none !important; }
-  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  main .section-pad { --sec-p: 1 !important; }
+  .js-reveal main .section-pad > .container { transform: none !important; will-change: auto !important; }
+  .pipeline-grid, .timeline, .arch-diagram { --rail-p: 1 !important; }
+  .project-card.is-filter-enter { animation: none !important; }
+  .has-media-shutter > img, .has-media-shutter .project-img { transform: none !important; transition: none !important; }
+  .advisory-inner { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
