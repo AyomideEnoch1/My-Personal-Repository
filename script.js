@@ -399,6 +399,7 @@
       if (progressFill) progressFill.style.width = `${(p * 100).toFixed(2)}%`;
 
       const isDesktop = window.innerWidth > 1024;
+      const isPhone = window.innerWidth <= 580;
       const expandT = easeInOutCubic(clamp01(p / 0.54));
 
       if (apertureFrame && heroSticky && heroRightCol) {
@@ -413,9 +414,13 @@
         let startH = colRect.height;
         let startR = 18;
 
-        if (!isDesktop) {
-          const cs = getComputedStyle(heroRightCol);
-          const padT = parseFloat(cs.paddingTop) || 0;
+        const cs = getComputedStyle(heroRightCol);
+        const padT = parseFloat(cs.paddingTop) || 0;
+
+        if (isDesktop) {
+          startTop = padT;
+          startH = Math.max(140, colRect.height - padT);
+        } else {
           const padL = parseFloat(cs.paddingLeft) || 0;
           const padR = parseFloat(cs.paddingRight) || 0;
           const padB = parseFloat(cs.paddingBottom) || 0;
@@ -424,7 +429,7 @@
           startRight = padR;
           startW = Math.max(100, colRect.width - padL - padR);
           startH = Math.max(140, colRect.height - padT - padB);
-          startR = window.innerWidth <= 580 ? 24 : 28;
+          startR = isPhone ? 24 : 28;
         }
 
         const currentTop = lerp(startTop, -topOffset, expandT);
@@ -473,7 +478,12 @@
       }
 
       if (heroImage && body.classList.contains('is-ready')) {
-        heroImage.style.transform = `scale(${lerp(1.05, 1.13, p).toFixed(3)})`;
+        const imgScale = isDesktop
+          ? lerp(1.0, 1.08, p)
+          : isPhone
+            ? lerp(1.08, 1.0, p)
+            : lerp(1.04, 1.08, p);
+        heroImage.style.transform = `scale(${imgScale.toFixed(3)})`;
       }
 
       if (apertureScrim) {
