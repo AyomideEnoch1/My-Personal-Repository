@@ -371,6 +371,9 @@
     const plateCaption = document.getElementById('plate-caption');
     const heroMobileIdentity = document.getElementById('hero-mobile-identity');
     const chapterTwo = document.getElementById('hero-chapter-two');
+    const chapterLinks = chapterTwo
+      ? Array.from(chapterTwo.querySelectorAll('a.chapter-spec-cell'))
+      : [];
     const progressFill = document.getElementById('hero-progress-fill');
 
     let smoothProgress = 0;
@@ -465,7 +468,7 @@
           ? `translate3d(${(expandT * -72).toFixed(1)}px, 0, 0)`
           : `translate3d(0, ${(expandT * 48).toFixed(1)}px, 0)`;
         heroLeftCol.style.opacity = leftOp.toFixed(3);
-        heroLeftCol.style.pointerEvents = expandT > 0.35 ? 'none' : '';
+        heroLeftCol.style.pointerEvents = leftOp < 0.15 ? 'none' : '';
       }
 
       if (plateCaption) {
@@ -495,9 +498,14 @@
         const ch2Out = clamp01((p - 0.88) / 0.12);
         const ch2Opacity = ch2In * (1 - ch2Out * 0.45);
         const ch2Y = lerp(48, 0, ch2In) - ch2Out * 24;
+        const ch2Interactive = ch2Opacity >= 0.35;
         chapterTwo.style.opacity = ch2Opacity.toFixed(3);
         chapterTwo.style.transform = `translate3d(0, ${ch2Y.toFixed(1)}px, 0)`;
+        chapterTwo.classList.toggle('is-interactive', ch2Interactive);
         chapterTwo.setAttribute('aria-hidden', ch2Opacity < 0.1 ? 'true' : 'false');
+        chapterLinks.forEach((link) => {
+          link.tabIndex = ch2Interactive ? 0 : -1;
+        });
       }
 
       requestAnimationFrame(tickHero);
