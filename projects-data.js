@@ -574,12 +574,551 @@ window.PORTFOLIO_PROJECTS = [
     },
   },
   {
-    id: 'aegispay',
+    id: 'bundaset',
     index: '03',
+    title: 'Bundaset Junior School — Decoupled School & Parent Portal',
+    shortTitle: 'Bundaset School',
+    transitionLabel: 'CASE // BUNDASET',
+    kicker: 'CASE STUDY 03 / EDTECH & EDGE CMS · 2026',
+    status: 'COMPLETED · PRODUCTION',
+    category: 'web sec',
+    liveUrl: 'https://bundaset-school.ayomidenoch15.workers.dev',
+    liveLabel: 'bundaset-school.ayomidenoch15.workers.dev',
+    tagline:
+      'Decoupled 3-tier school platform, live Admin CMS, and authenticated Parent & Guardian Portal deployed on Cloudflare Workers + D1 SQLite — with drop-in portability to standalone Node.js, Docker, and PostgreSQL.',
+    meta: [
+      { label: 'Role', value: 'Full-Stack & Edge Engineer' },
+      { label: 'Year', value: '2026' },
+      { label: 'Discipline', value: 'EdTech × Edge Architecture' },
+      { label: 'Status', value: 'Completed / Live on Workers' },
+      { label: 'Scale', value: '9 Views · 22+ APIs · 9 Tables' },
+    ],
+    metrics: [
+      { value: '9', suffix: '', label: 'Web & Portal Views' },
+      { value: '22', suffix: '+', label: 'REST API Routes' },
+      { value: '9', suffix: '', label: 'Relational Tables' },
+      { value: '3', suffix: '', label: 'Storage Drivers' },
+    ],
+    gallery: [
+      {
+        title: 'Public School Website & Hero Carousel',
+        route: 'bundaset-school.ayomidenoch15.workers.dev/',
+        badge: 'LIVE SCREENSHOT',
+        caption:
+          'Primary school storefront with live CMS hydration, admissions callouts, multi-slide campus carousel, and utility navigation to News & Events and the Parent Login portal.',
+        kind: 'image',
+        src: 'assets/project-bundaset.jpg',
+        alt: 'Bundaset Junior School homepage interface',
+        fit: 'ui',
+      },
+      {
+        title: 'Parent & Guardian Portal',
+        route: 'bundaset-school.ayomidenoch15.workers.dev/parent-portal.html',
+        badge: 'UI PREVIEW',
+        caption:
+          'Authenticated multi-child family portal covering attendance summaries, term academic progress reports, fee statements, notices & calendar, and direct messaging with the school office.',
+        kind: 'mockup',
+        mockup: {
+          layout: 'dashboard',
+          brand: 'BUNDASET // PARENT PORTAL',
+          nav: ['Overview', 'Attendance', 'Academics', 'Fees', 'Messages'],
+          heading: 'Family Snapshot & Progress',
+          subheading: 'Isolated HttpOnly parent session · Multi-child switcher',
+          kpis: [
+            { label: 'Portal Modules', value: '7 Tabs', note: 'Overview to Account Settings' },
+            { label: 'Data Store', value: 'D1 SQLite', note: 'Postgres & JSON portable' },
+            { label: 'Session Scope', value: '24h TTL', note: 'ON DELETE CASCADE cleanup' },
+          ],
+          items: [
+            { title: 'Attendance & Daily Updates', meta: 'Present/late summaries plus recent classroom notes per child', tag: 'ATTENDANCE', value: 'Live DB' },
+            { title: 'Term Report Cards & Fees', meta: 'Structured subject evaluations, teacher comments & fee ledger', tag: 'ACADEMICS', value: 'Synced' },
+            { title: 'Parent-Office Messaging', meta: 'Direct threaded notes routed to school administration', tag: 'MESSAGES', value: 'Audited' },
+          ],
+        },
+      },
+      {
+        title: 'Admin CMS & Submissions Console',
+        route: 'bundaset-school.ayomidenoch15.workers.dev/admin.html',
+        badge: 'UI PREVIEW',
+        caption:
+          'Browser-based CMS editor managing site content documents, admissions/contact/newsletter intake queues, student & parent records, message replies, and validated media uploads.',
+        kind: 'mockup',
+        mockup: {
+          layout: 'table',
+          brand: 'BUNDASET // ADMIN CMS',
+          nav: ['CMS Editor', 'Submissions', 'Portal Records', 'Media'],
+          heading: 'School Operations & Publishing',
+          subheading: 'Protected by dedicated bundaset_admin_session cookie',
+          items: [
+            { title: 'PUT /api/admin/cms', meta: 'Updates cms_documents JSON payload for instant public hydration', tag: 'CMS', value: 'Live' },
+            { title: 'PATCH /api/admin/submissions/*', meta: 'Triage admissions, contact & newsletter queues with status & notes', tag: 'INTAKE', value: 'Tracked' },
+            { title: 'POST /api/admin/upload', meta: 'Validates MIME allowlist, base64 format & 5 MB cap into uploaded_media', tag: 'MEDIA', value: '5 MB Cap' },
+            { title: 'POST /api/admin/portal/*', meta: 'Create/update students, parents & replies across 9 normalized tables', tag: 'PORTAL', value: 'RBAC' },
+          ],
+        },
+      },
+      {
+        title: 'Cloudflare Workers + D1 Edge Runtime',
+        route: 'bundaset-school.ayomidenoch15.workers.dev/api/health',
+        badge: 'UI PREVIEW',
+        caption:
+          'Unified edge Worker serving static frontend assets alongside /api/* REST routes and D1 SQLite persistence, with zero lock-in thanks to matching Node.js, Docker, and PostgreSQL drivers.',
+        kind: 'mockup',
+        mockup: {
+          layout: 'checkout',
+          brand: 'BUNDASET // EDGE RUNTIME',
+          nav: ['Cloudflare D1', 'Node.js API', 'PostgreSQL', 'JSON Local'],
+          heading: 'Portable Multi-Platform Backend',
+          subheading: 'wrangler.jsonc routes /api/*, /uploads/* & /health to the Worker first.',
+          panel: {
+            title: 'Production Edge Configuration',
+            rows: [
+              { k: 'Edge Runtime', v: 'Cloudflare Workers (nodejs_compat)' },
+              { k: 'Primary Database', v: 'Cloudflare D1 (SQLite · 9 tables)' },
+              { k: 'Password Hashing', v: 'PBKDF2-SHA256 (100k) + scrypt compat' },
+              { k: 'Split-Host Fallback', v: 'Node.js + pg Driver + Dockerfile' },
+              { k: 'Observability', v: 'Invocation Logs & Traces Enabled' },
+            ],
+            code: 'DB_DRIVER: CLOUDFLARE-D1 · HEALTH OK',
+            action: 'Inspect Live Deployment ->',
+          },
+        },
+      },
+    ],
+    overview: {
+      challenge:
+        'A growing junior school needed a single platform combining an inviting public website, an online admissions & contact pipeline, a non-technical Admin CMS, and a secure Parent & Guardian Portal—without locking hosting into one expensive vendor or sacrificing edge performance.',
+      solution:
+        'Engineered a clean 3-tier decoupled monorepo (frontend/, backend/, database/) paired with a native Cloudflare Worker + D1 edge entrypoint (cloudflare/worker.js + wrangler.jsonc). The exact same static frontend hydrates live from either Cloudflare D1 at the edge or a containerized Node.js + PostgreSQL API.',
+      objectives: [
+        'Run public pages, Admin CMS, Parent Portal, and REST APIs seamlessly on Cloudflare Workers + D1',
+        'Maintain drop-in portability to split 3-platform hosting (Vercel/Netlify + Render/Docker + Postgres)',
+        'Separate admin and parent authentication planes with dedicated HttpOnly session cookies',
+        'Provide safe, validated image uploads and persistent admissions/contact triage queues',
+      ],
+    },
+    architecture: {
+      summary:
+        'Dual-runtime architecture: Cloudflare Workers Static Assets serve 9 HTML views with /api/* routed through cloudflare/worker.js to D1 SQLite, mirrored by a standalone Node.js API server supporting PostgreSQL and local JSON persistence.',
+      layers: [
+        {
+          tag: '01 · PRESENTATION TIER',
+          title: '9 Static HTML Views & Hydrator',
+          desc: 'Public pages (Home, About, Academics, Facilities, Admissions, Gallery, Contact) plus Admin CMS and Parent Portal consuming /api/cms.',
+        },
+        {
+          tag: '02 · EDGE / API TIER',
+          title: 'Workers Router & Node.js Server',
+          desc: '22+ REST endpoints covering auth, CMS publishing, admissions/contact/newsletter intake, media uploads, and parent messaging.',
+        },
+        {
+          tag: '03 · STORAGE ADAPTERS',
+          title: 'D1 SQLite, PostgreSQL & JSON',
+          desc: 'Unified 9-table schema supporting Cloudflare D1 in production, pg-backed Postgres for split hosting, and JSON for offline dev.',
+        },
+        {
+          tag: '04 · OBSERVABILITY',
+          title: 'Edge Logging & Health Probe',
+          desc: 'Enabled Workers logs and traces with /api/health verifying live driver readiness and structured JSON error reporting.',
+        },
+      ],
+      lifecycle: [
+        'Browser requests static route; Cloudflare Workers Assets serves HTML/CSS/JS while routing /api/* to worker.js.',
+        'Public pages fetch GET /api/cms and hydrate content safely using esc() HTML escaping.',
+        'Parents or admins authenticate via dedicated login endpoints issuing isolated 24-hour HttpOnly session cookies.',
+        'Mutations persist to parameterized D1 SQLite statements with ON DELETE CASCADE session cleanup.',
+        'Optional split hosting swaps apiBaseUrl to the Dockerized Node.js + PostgreSQL service with CORS allowlisting.',
+      ],
+    },
+    security: {
+      summary:
+        'Defense-in-depth tailored for a school platform storing family records, admissions inquiries, and CMS controls across both Cloudflare edge and Node.js runtimes.',
+      controls: [
+        {
+          tag: 'CRYPTOGRAPHY',
+          title: 'PBKDF2-SHA256 & Timing-Safe Checks',
+          desc: 'Hashes passwords via Web Crypto PBKDF2-SHA256 (100,000 iterations, 16-byte random salt) with scrypt compatibility and crypto.subtle.timingSafeEqual.',
+        },
+        {
+          tag: 'SESSION ISOLATION',
+          title: 'Dual HttpOnly Session Cookies',
+          desc: 'Separates bundaset_admin_session and bundaset_parent_session with SameSite=Lax, HTTPS Secure flag, 24h TTL, and Bearer token option.',
+        },
+        {
+          tag: 'UPLOAD & CORS GUARDS',
+          title: '5 MB Image Check & Origin Allowlist',
+          desc: 'Restricts uploads to PNG/JPG/WEBP/GIF under 5 MB with strict filename sanitization, while CORS echoes only same-origin or FRONTEND_ORIGINS entries.',
+        },
+        {
+          tag: 'DATA INTEGRITY',
+          title: 'Parameterized SQL & Output Escaping',
+          desc: 'Every D1 and PostgreSQL query binds parameters separately; frontend CMS hydration escapes dynamic values via esc() to block XSS.',
+        },
+      ],
+      threatMatrix: [
+        { threat: 'Privilege Escalation (Parent -> Admin)', mitigation: 'Distinct cookie names, tables (admin_sessions vs parent_sessions), and per-route validation.', status: 'MITIGATED' },
+        { threat: 'Timing Attacks on Password Verify', mitigation: 'SHA-256 digest comparison through crypto.subtle.timingSafeEqual on constant-length buffers.', status: 'MITIGATED' },
+        { threat: 'Malicious File Upload / Oversized Payload', mitigation: 'Data-URL regex, extension allowlist, 5 MB decoded-byte cap, and stripped filenames.', status: 'MITIGATED' },
+        { threat: 'Cross-Site Scripting in CMS Fields', mitigation: 'All dynamic CMS strings pass through esc() HTML entity encoding before DOM rendering.', status: 'MITIGATED' },
+        { threat: 'Cross-Origin Credential Abuse', mitigation: 'Vary: Origin with explicit FRONTEND_ORIGINS allowlist; no wildcard reflection with credentials.', status: 'MITIGATED' },
+      ],
+    },
+    stack: [
+      {
+        group: 'Frontend & Hydrator',
+        items: [
+          { name: 'HTML5 / CSS3 / Vanilla JS', detail: 'Zero-build 9-page UI + modals' },
+          { name: 'Admin CMS & Portal UIs', detail: 'Dedicated admin.css & portal.css' },
+          { name: 'Live CMS Hydration', detail: 'esc()-safe /api/cms rendering' },
+        ],
+      },
+      {
+        group: 'Edge & Backend Runtime',
+        items: [
+          { name: 'Cloudflare Workers', detail: 'nodejs_compat + Assets binding' },
+          { name: 'Node.js >= 18 API', detail: 'Standalone server + Dockerfile' },
+          { name: 'Wrangler Observability', detail: 'Logs, traces & /api/health probe' },
+        ],
+      },
+      {
+        group: 'Data & Portability',
+        items: [
+          { name: 'Cloudflare D1 (SQLite)', detail: '9 normalized tables + indexes' },
+          { name: 'PostgreSQL (pg driver)', detail: 'Split-host production option' },
+          { name: 'Local JSON Driver', detail: 'Zero-dependency dev persistence' },
+        ],
+      },
+      {
+        group: 'Security Controls',
+        items: [
+          { name: 'Web Crypto PBKDF2', detail: '100k iterations + random salt' },
+          { name: 'timingSafeEqual', detail: 'Constant-time credential verify' },
+          { name: 'CORS & Media Guards', detail: 'Origin allowlist + 5 MB image cap' },
+        ],
+      },
+    ],
+    features: {
+      modules: [
+        {
+          tag: 'PUBLIC SITE & CMS',
+          title: 'School Storefront & Live Editing',
+          bullets: [
+            '7 responsive public pages covering Academics, Facilities, Admissions & Gallery',
+            'Interactive hero carousel, search modal, news dialog, and admission inquiry flow',
+            'Instant Admin CMS updates stored in cms_documents with reset support',
+          ],
+        },
+        {
+          tag: 'FAMILY PORTAL',
+          title: 'Multi-Child Parent Workspace',
+          bullets: [
+            'Child switcher showing attendance counts, daily classroom updates & term grades',
+            'Fee statement visibility and school notice/calendar feeds',
+            'Threaded parent-to-school messaging with admin reply status tracking',
+          ],
+        },
+        {
+          tag: 'MULTI-HOSTING',
+          title: 'All-in-One Edge or Split 3-Tier',
+          bullets: [
+            'Single-command Cloudflare Workers + D1 deployment via wrangler.jsonc',
+            'Complete Node.js + Postgres + Dockerfile path for Render, Railway, or VPS',
+            'Seed script safely populates schema without overwriting existing custom rows',
+          ],
+        },
+      ],
+      roles: [
+        { role: 'VISITOR / PROSPECTIVE PARENT', scope: 'Public Website & Forms', capabilities: 'Browse campus programs, submit admissions enquiries, contact notes, and newsletter signups.' },
+        { role: 'PARENT / GUARDIAN', scope: 'Parent Portal', capabilities: 'Switch between linked children, review attendance, reports & fees, send messages, update password.' },
+        { role: 'SCHOOL ADMIN', scope: 'Admin CMS & Operations', capabilities: 'Edit site content, upload validated media, triage submissions, manage students/parents, reply to messages.' },
+      ],
+    },
+    outcomes: {
+      summary:
+        'Delivered a complete, live-deployed school web platform, Admin CMS, and Parent Portal on Cloudflare Workers + D1 — engineered cleanly enough to run globally at the edge or split across standalone Node.js and PostgreSQL hosts without rewriting the frontend.',
+      highlights: [
+        '9 HTML views, 22+ REST API routes, and 9 relational database tables live on Cloudflare Workers + D1',
+        '3 storage drivers (Cloudflare D1, PostgreSQL, and local JSON) keeping infrastructure fully portable',
+        'Isolated HttpOnly admin and parent sessions, PBKDF2-SHA256 hashing, timing-safe comparison, and 5 MB upload guards',
+      ],
+    },
+  },
+  {
+    id: 'yomi-ajibodu',
+    index: '04',
+    title: 'Yomi Ajibodu, M.Ed. — Curriculum Portfolio & Hardened PHP CMS',
+    shortTitle: 'Yomi Ajibodu',
+    transitionLabel: 'CASE // YOMI AJIBODU',
+    kicker: 'CASE STUDY 04 / EDITORIAL CMS & APPSEC · 2026',
+    status: 'COMPLETED · PRODUCTION',
+    category: 'web sec',
+    liveUrl: 'https://yomiajibodu.com',
+    liveLabel: 'yomiajibodu.com',
+    tagline:
+      'Editorial portfolio and custom Content Studio built for a Curriculum & Learning Designer (M.Ed.), powered by a zero-dependency PHP 7.4/8.x JSON API with bcrypt auth, constant-time CSRF verification, IP rate limiting, and atomic backup-backed publishing.',
+    meta: [
+      { label: 'Role', value: 'Full-Stack & AppSec Developer' },
+      { label: 'Year', value: '2026' },
+      { label: 'Discipline', value: 'Editorial CMS × AppSec' },
+      { label: 'Status', value: 'Completed / Live at yomiajibodu.com' },
+      { label: 'Scale', value: '12 Pages · 12 CMS Modules' },
+    ],
+    metrics: [
+      { value: '12', suffix: '', label: 'Public Portfolio Pages' },
+      { value: '12', suffix: '', label: 'CMS Studio Modules' },
+      { value: '20', suffix: '', label: 'Rolling JSON Backups' },
+      { value: '0', suffix: '', label: 'Backend Dependencies' },
+    ],
+    gallery: [
+      {
+        title: 'Curriculum Designer Hero & Portfolio Showcase',
+        route: 'yomiajibodu.com/',
+        badge: 'LIVE SCREENSHOT',
+        caption:
+          'Personal brand homepage featuring bespoke vector grid background, dynamic typing headline, portrait composition, trust bar, and direct routes to 6 instructional design case studies and resume.',
+        kind: 'image',
+        src: 'assets/project-yomi.jpg',
+        alt: 'Yomi Ajibodu Curriculum and Learning Designer homepage interface',
+        fit: 'ui',
+      },
+      {
+        title: 'Content Studio Admin Dashboard',
+        route: 'yomiajibodu.com/admin/',
+        badge: 'UI PREVIEW',
+        caption:
+          'Custom 12-tab Content Studio allowing non-technical editing of theme settings, global branding, home page copy, portfolio case studies, testimonials, biography, expertise, resume, FAQs, media library, and SEO.',
+        kind: 'mockup',
+        mockup: {
+          layout: 'dashboard',
+          brand: 'YOMI AJIBODU // STUDIO',
+          nav: ['Overview', 'Theme', 'Portfolio', 'Testimonials', 'Media'],
+          heading: 'Live Website Content Studio',
+          subheading: 'Authenticated via hardened YOMI_CMS_SESSION + CSRF header',
+          kpis: [
+            { label: 'Admin Tabs', value: '12 Modules', note: 'Full site control without code' },
+            { label: 'Auth Hash', value: 'bcrypt 11', note: 'Stored in server-side PHP config' },
+            { label: 'Backups', value: '20 Latest', note: 'Auto-snapshot before every save' },
+          ],
+          items: [
+            { title: 'Portfolio & Case Study Manager', meta: 'Manage 6 instructional design studies with live badge counts', tag: 'PORTFOLIO', value: 'Live JSON' },
+            { title: 'Media Library & Uploads', meta: 'Browse image/uploads, image/portfolio & root assets safely', tag: 'MEDIA', value: 'Allowlisted' },
+            { title: 'SEO, Backups & Credentials', meta: 'Rotate passwords, review snapshot history & inspect PHP health', tag: 'SETTINGS', value: 'Hardened' },
+          ],
+        },
+      },
+      {
+        title: 'Live Theme & Typography Engine',
+        route: 'yomiajibodu.com/cms/cms-loader.js',
+        badge: 'UI PREVIEW',
+        caption:
+          'Runtime frontend hydrator reading site-data.json to apply font pairings, corner-radius tokens, testimonials, and page copy seamlessly across every public page without rebuilding HTML.',
+        kind: 'mockup',
+        mockup: {
+          layout: 'catalog',
+          brand: 'YOMI CMS // LOADER',
+          nav: ['Poppins', 'Plus Jakarta', 'DM Sans', 'Playfair'],
+          heading: 'Zero-Build Design Token Engine',
+          subheading: 'Instant theme switching via cms/data/site-data.json hydration.',
+          items: [
+            { title: '5 Font Pairings', meta: 'Poppins, Plus Jakarta Sans, DM Sans, Playfair Display & Montserrat', tag: 'TYPOGRAPHY', value: 'Dynamic' },
+            { title: '3 Radius Presets', meta: 'Sharp, Balanced & Soft design tokens pushed to CSS variables', tag: 'TOKENS', value: 'Live' },
+            { title: '6 Case Studies', meta: 'Teacher PD, Onboarding, Early Literacy, Curriculum, Job Aid & eLearning', tag: 'CONTENT', value: '6 Pages' },
+            { title: 'XSS-Safe Escaping', meta: 'esc() sanitizes dynamic text across testimonials & content blocks', tag: 'SAFETY', value: 'Enforced' },
+          ],
+        },
+      },
+      {
+        title: 'Hardened PHP API & Atomic Persistence',
+        route: 'yomiajibodu.com/cms/api.php',
+        badge: 'UI PREVIEW',
+        caption:
+          'Zero-dependency PHP 7.4/8.x backend engineered for shared Apache/Hostinger hosting with strict security headers, brute-force lockout, constant-time CSRF checks, and atomic file replacement.',
+        kind: 'mockup',
+        mockup: {
+          layout: 'checkout',
+          brand: 'YOMI CMS // API.PHP',
+          nav: ['Auth', 'CSRF', 'Rate Limit', 'Backups'],
+          heading: 'Security-Hardened Flat-File API',
+          subheading: 'Zero Composer packages · Atomic LOCK_EX temp-file rename writes.',
+          panel: {
+            title: 'Active API Safeguards',
+            rows: [
+              { k: 'Password Hashing', v: 'password_hash (bcrypt cost 11)' },
+              { k: 'CSRF Verification', v: '256-bit token + hash_equals()' },
+              { k: 'Brute-Force Defense', v: '6 fails / 10 min -> HTTP 429 lockout' },
+              { k: 'Atomic Writes', v: 'site-data.json.tmp + LOCK_EX + rename()' },
+              { k: 'Response Headers', v: 'nosniff · SAMEORIGIN · no-store' },
+            ],
+            code: 'YOMI_CMS_SESSION · HTTPONLY · SAMESITE=LAX',
+            action: 'Visit Live Portfolio ->',
+          },
+        },
+      },
+    ],
+    overview: {
+      challenge:
+        'An instructional designer with 20+ years of experience needed a polished, SEO-ready portfolio website showcasing 6 detailed case studies and a downloadable resume—plus the freedom to edit text, testimonials, fonts, and imagery live on Hostinger shared hosting without maintaining a fragile WordPress install or database server.',
+      solution:
+        'Built a bespoke 12-page Bootstrap 5 editorial website paired with a custom zero-dependency PHP + JSON Content Studio (/admin/ & cms/api.php). Content changes write atomically with rolling backups and hydrate live across all public pages via cms-loader.js, while clean Apache rewrite rules handle HTTPS enforcement and extensionless URLs.',
+      objectives: [
+        'Deliver a fast, responsive portfolio showcasing 6 full instructional design case studies and resume.pdf',
+        'Eliminate third-party CMS bloat with a zero-dependency PHP 7.4/8.x backend & JSON store',
+        'Protect the /admin/ studio with bcrypt, CSRF tokens, session regeneration, and IP lockout',
+        'Prevent corrupted saves through atomic temp-file writes and automatic 20-snapshot backup rotation',
+      ],
+    },
+    architecture: {
+      summary:
+        'Lightweight flat-file CMS architecture: static HTML pages hydrate live from site-data.json via cms-loader.js, while authenticated studio edits pass through a hardened PHP API (cms/api.php) behind Apache .htaccess routing.',
+      layers: [
+        {
+          tag: '01 · PUBLIC PORTFOLIO',
+          title: '12 Responsive Pages & Sitemap',
+          desc: '6 core pages (Home, Portfolio, Expertise, About, Resume, Contact) plus 6 deep case studies under /portfolio/, robots.txt & sitemap.xml.',
+        },
+        {
+          tag: '02 · HYDRATION & THEME',
+          title: 'cms-loader.js Token Engine',
+          desc: 'Fetches cms/data/site-data.json to dynamically swap Google Font pairings, border-radius presets, testimonials, and page copy.',
+        },
+        {
+          tag: '03 · CONTENT STUDIO',
+          title: '12-Tab Admin Interface',
+          desc: 'Dedicated /admin/ SPA covering Overview, Theme, Global Brand, Home, Portfolio, Testimonials, About, Expertise, Resume, Contact, Media & Settings.',
+        },
+        {
+          tag: '04 · PHP & APACHE LAYER',
+          title: 'api.php + .htaccess Rules',
+          desc: 'Zero-dependency JSON API with action routing, automatic backups, HTTPS 301 redirects, clean URLs, and 1-month/1-year static asset caching.',
+        },
+      ],
+      lifecycle: [
+        'Apache enforces HTTPS via 301 redirect and maps extensionless paths to .html files (skipping /cms/).',
+        'Public pages render immediately and cms-loader.js hydrates theme tokens, copy, and testimonials from site-data.json.',
+        'Owner signs in at /admin/; api.php verifies bcrypt hash, checks IP rate limits, and regenerates the session ID.',
+        'Edits submit JSON with X-CSRF-Token; api.php snapshots a rolling backup, writes .tmp under LOCK_EX, and renames atomically.',
+        'Browser immediately reflects published changes across the entire live site with zero rebuild step.',
+      ],
+    },
+    security: {
+      summary:
+        'Flat-file CMS engineered from first principles to resist common shared-hosting attacks including credential stuffing, CSRF, session fixation, unsafe uploads, and partial-write corruption.',
+      controls: [
+        {
+          tag: 'AUTH & LOCKOUT',
+          title: 'bcrypt Cost 11 & IP Rate Limit',
+          desc: 'Stores credentials in server-side PHP config (auth.php), verifies with password_verify() & hash_equals(), and blocks IPs after 6 failures in 10 minutes (HTTP 429).',
+        },
+        {
+          tag: 'SESSION & CSRF',
+          title: 'Regenerated Sessions & hash_equals',
+          desc: 'Uses YOMI_CMS_SESSION with httponly, SameSite=Lax, and HTTPS secure flags; regenerates ID on auth and validates 256-bit CSRF tokens via hash_equals().',
+        },
+        {
+          tag: 'ATOMIC STORAGE',
+          title: 'LOCK_EX Writes & 20 Backups',
+          desc: 'Creates timestamped backup snapshots before every save (retaining latest 20), writes to .tmp with LOCK_EX, and atomically swaps via rename().',
+        },
+        {
+          tag: 'HEADERS & MEDIA',
+          title: 'Security Headers & Upload Allowlist',
+          desc: 'Emits X-Content-Type-Options: nosniff, X-Frame-Options: SAMEORIGIN, and no-store cache control; restricts media listing/uploads to safe extensions & sanitized filenames.',
+        },
+      ],
+      threatMatrix: [
+        { threat: 'Brute-Force / Credential Stuffing', mitigation: 'IP-scoped failure tracking in ratelimit.json locking out after 6 attempts in 10 minutes.', status: 'MITIGATED' },
+        { threat: 'Cross-Site Request Forgery (CSRF)', mitigation: 'Per-session 256-bit token verified with constant-time hash_equals() on every mutating POST.', status: 'MITIGATED' },
+        { threat: 'Session Fixation & Cookie Theft', mitigation: 'session_regenerate_id(true) on login/setup; httponly, SameSite=Lax, and HTTPS secure flags.', status: 'MITIGATED' },
+        { threat: 'JSON Corruption During Concurrent Save', mitigation: 'Atomic LOCK_EX temp-file write + rename() paired with 20 rolling backup snapshots.', status: 'MITIGATED' },
+        { threat: 'Direct Auth Exposure / Path Traversal', mitigation: 'Credentials kept in executable PHP return config (auth.php) with strict filename sanitization.', status: 'MITIGATED' },
+      ],
+    },
+    stack: [
+      {
+        group: 'Frontend & Styling',
+        items: [
+          { name: 'Bootstrap 5 + Icons', detail: 'Responsive 12-page editorial layout' },
+          { name: 'Custom CSS & Vector BG', detail: 'SVG grid, wave divider & animations' },
+          { name: 'cms-loader.js', detail: 'Dynamic theme & content hydration' },
+        ],
+      },
+      {
+        group: 'Admin Content Studio',
+        items: [
+          { name: '12-Tab Studio UI', detail: 'Pages, case studies, resume & FAQs' },
+          { name: 'Live Theme Picker', detail: '5 font pairs & 3 radius presets' },
+          { name: 'Media Library', detail: 'Organized uploads & portfolio assets' },
+        ],
+      },
+      {
+        group: 'Backend & Hosting',
+        items: [
+          { name: 'PHP 7.4 / 8.x API', detail: 'Zero-dependency flat-file JSON router' },
+          { name: 'Apache .htaccess', detail: 'HTTPS 301, clean URLs & caching' },
+          { name: 'SEO & Sitemap', detail: 'robots.txt, sitemap.xml & resume.pdf' },
+        ],
+      },
+      {
+        group: 'Security & Resilience',
+        items: [
+          { name: 'bcrypt + hash_equals', detail: 'Cost-11 auth & timing-safe CSRF' },
+          { name: 'IP Rate Limiter', detail: '6-attempt lockout (HTTP 429)' },
+          { name: 'Atomic Backups', detail: 'LOCK_EX writes + 20-file retention' },
+        ],
+      },
+    ],
+    features: {
+      modules: [
+        {
+          tag: 'PORTFOLIO SHOWCASE',
+          title: '6 Deep Instructional Case Studies',
+          bullets: [
+            'Dedicated pages for Teacher PD, Employee Onboarding, Early Literacy & Curriculum Design',
+            'Interactive Job Aid & eLearning/Microlearning project showcases',
+            'Integrated resume page with downloadable resume.pdf and FAQ contact flow',
+          ],
+        },
+        {
+          tag: 'CONTENT STUDIO',
+          title: 'No-Code Publishing for Owner',
+          bullets: [
+            'Edit brand copy, testimonials, ratings, biography & SEO fields in one dashboard',
+            'Switch between 5 curated Google Font pairings and 3 UI corner-radius styles live',
+            'First-time guided setup flow with credential rotation and writable-directory diagnostics',
+          ],
+        },
+        {
+          tag: 'RELIABILITY & SEO',
+          title: 'Production Hostinger Readiness',
+          bullets: [
+            'Clean extensionless URLs plus automatic /admin -> /admin/ normalization',
+            'Long-lived browser cache headers for images, stylesheets, scripts & PDFs',
+            'Full XML sitemap covering core pages, 6 case studies, and downloadable CV',
+          ],
+        },
+      ],
+      roles: [
+        { role: 'VISITOR / RECRUITER', scope: 'Public Portfolio & Resume', capabilities: 'Explore 6 instructional design case studies, expertise, testimonials, download resume.pdf & contact.' },
+        { role: 'SITE OWNER (ADMIN)', scope: 'Content Studio (/admin/)', capabilities: 'Authenticate securely, edit all 12 content modules, swap themes, upload media & manage backups.' },
+      ],
+    },
+    outcomes: {
+      summary:
+        'Launched a fast, SEO-indexed portfolio and self-hosted Content Studio at yomiajibodu.com — eliminating WordPress maintenance overhead while protecting admin workflows with bcrypt authentication, CSRF checks, IP rate limiting, and atomic backups.',
+      highlights: [
+        '12 responsive public pages (including 6 detailed instructional design case studies) live at yomiajibodu.com',
+        '12-module Content Studio with live theme switching (5 font pairings, 3 radius presets) and zero backend dependencies',
+        'Hardened PHP API enforcing bcrypt cost 11, 256-bit CSRF verification, 6-attempt IP lockouts, and 20 rolling atomic backups',
+      ],
+    },
+  },
+  {
+    id: 'aegispay',
+    index: '05',
     title: 'AegisPay — Zero-Trust Treasury Portal',
     shortTitle: 'AegisPay',
     transitionLabel: 'CASE // AEGISPAY',
-    kicker: 'CASE STUDY 03 / FINTECH ARCHITECTURE · 2026',
+    kicker: 'CASE STUDY 05 / FINTECH ARCHITECTURE · 2026',
     status: 'COMPLETED · AUDITED',
     category: 'web sec',
     liveUrl: null,
@@ -793,11 +1332,11 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: 'sentinel',
-    index: '04',
+    index: '06',
     title: 'Sentinel — Attack Surface Monitor',
     shortTitle: 'Sentinel',
     transitionLabel: 'CASE // SENTINEL',
-    kicker: 'CASE STUDY 04 / SECURITY TOOLING · 2026',
+    kicker: 'CASE STUDY 06 / SECURITY TOOLING · 2026',
     status: 'COMPLETED · ACTIVE LAB',
     category: 'sec',
     liveUrl: null,
@@ -1004,11 +1543,11 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: 'kinetix',
-    index: '05',
+    index: '07',
     title: 'Kinetix — Motion UI System',
     shortTitle: 'Kinetix',
     transitionLabel: 'CASE // KINETIX',
-    kicker: 'CASE STUDY 05 / DESIGN SYSTEM · 2025',
+    kicker: 'CASE STUDY 07 / DESIGN SYSTEM · 2025',
     status: 'COMPLETED · OPEN SPEC',
     category: 'web',
     liveUrl: null,
@@ -1225,11 +1764,11 @@ window.PORTFOLIO_PROJECTS = [
   },
   {
     id: 'vanguard',
-    index: '06',
+    index: '08',
     title: 'Vanguard — OAuth 2.1 & Session Gateway',
     shortTitle: 'Vanguard',
     transitionLabel: 'CASE // VANGUARD',
-    kicker: 'CASE STUDY 06 / IDENTITY & IAM · 2025',
+    kicker: 'CASE STUDY 08 / IDENTITY & IAM · 2025',
     status: 'COMPLETED · HARDENED',
     category: 'web sec',
     liveUrl: null,
