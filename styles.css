@@ -5947,6 +5947,137 @@ body.has-bottom-dock .site-footer {
   }
 }
 
+/* ==========================================================================
+   19. BRANDED SOCIAL PROFILE BUTTONS (CONTACT PAGE)
+   ========================================================================== */
+.social-profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 12px;
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  min-width: 0;
+  transition: transform 240ms var(--ease-expo), background-color 200ms ease, box-shadow 240ms var(--ease-expo), border-color 200ms ease;
+}
+
+.social-btn-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.social-btn-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.social-btn-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.social-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.78;
+  flex-shrink: 0;
+  transition: transform 240ms var(--ease-expo), opacity 200ms ease;
+}
+
+.social-btn--github {
+  background: #24292F;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 20px -8px rgba(36, 41, 47, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.social-btn--github:hover,
+.social-btn--github:focus-visible {
+  background: #1B1F23;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(36, 41, 47, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.social-btn--linkedin {
+  background: #0A66C2;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px -8px rgba(10, 102, 194, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.social-btn--linkedin:hover,
+.social-btn--linkedin:focus-visible {
+  background: #004182;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(10, 102, 194, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.social-btn--x {
+  background: #0B0B0D;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.social-btn--x:hover,
+.social-btn--x:focus-visible {
+  background: #181A1F;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -8px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.social-btn--default {
+  background: var(--bg-elevated);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+}
+
+.social-btn--default .social-btn-icon {
+  background: var(--bg-alt);
+}
+
+.social-btn:hover .social-btn-arrow,
+.social-btn:focus-visible .social-btn-arrow {
+  opacity: 1;
+  transform: translate(1.5px, -1.5px);
+}
+
+.social-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .social-profiles {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .preloader, .page-transition, .media-shutter, .filter-indicator { display: none !important; }
   body.is-loading { overflow: auto; }

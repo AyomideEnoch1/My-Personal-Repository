@@ -731,12 +731,95 @@
         setText('label', c.channels.profilesLabel, fields[2]);
         const linksWrap = fields[2].querySelector('div');
         if (linksWrap && Array.isArray(c.channels.profiles)) {
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const detectSocialBrand = (label, url) => {
+            const l = String(label || '').toLowerCase().trim();
+            const u = String(url || '').toLowerCase();
+            if (u.includes('github') || l.includes('github')) return 'github';
+            if (u.includes('linkedin') || l.includes('linkedin')) return 'linkedin';
+            if (u.includes('x.com') || u.includes('twitter') || l.includes('twitter') || /^x\b/.test(l)) return 'x';
+            return 'default';
+          };
+          const buildSocialSvg = (brand) => {
+            const svg = document.createElementNS(svgNS, 'svg');
+            svg.setAttribute('viewBox', '0 0 24 24');
+            if (brand === 'github') {
+              svg.setAttribute('width', '17');
+              svg.setAttribute('height', '17');
+              svg.setAttribute('fill', 'currentColor');
+              const p = document.createElementNS(svgNS, 'path');
+              p.setAttribute('d', 'M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a11.02 11.02 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z');
+              svg.appendChild(p);
+            } else if (brand === 'linkedin') {
+              svg.setAttribute('width', '16');
+              svg.setAttribute('height', '16');
+              svg.setAttribute('fill', 'currentColor');
+              const p = document.createElementNS(svgNS, 'path');
+              p.setAttribute('d', 'M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM2.85 9.8h4.26V21H2.85V9.8Zm6.9 0h4.08v1.53h.06c.57-1.08 1.96-2.22 4.03-2.22 4.31 0 5.1 2.84 5.1 6.53V21h-4.25v-4.76c0-1.14-.02-2.6-1.59-2.6-1.59 0-1.83 1.24-1.83 2.52V21H9.75V9.8Z');
+              svg.appendChild(p);
+            } else if (brand === 'x') {
+              svg.setAttribute('width', '15');
+              svg.setAttribute('height', '15');
+              svg.setAttribute('fill', 'currentColor');
+              const p = document.createElementNS(svgNS, 'path');
+              p.setAttribute('d', 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77Z');
+              svg.appendChild(p);
+            } else {
+              svg.setAttribute('width', '15');
+              svg.setAttribute('height', '15');
+              svg.setAttribute('fill', 'none');
+              svg.setAttribute('stroke', 'currentColor');
+              svg.setAttribute('stroke-width', '1.8');
+              svg.setAttribute('stroke-linecap', 'round');
+              svg.setAttribute('stroke-linejoin', 'round');
+              const c1 = document.createElementNS(svgNS, 'circle');
+              c1.setAttribute('cx', '12');
+              c1.setAttribute('cy', '12');
+              c1.setAttribute('r', '9');
+              const p1 = document.createElementNS(svgNS, 'path');
+              p1.setAttribute('d', 'M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18');
+              svg.appendChild(c1);
+              svg.appendChild(p1);
+            }
+            return svg;
+          };
+
+          linksWrap.className = 'social-profiles';
+          linksWrap.removeAttribute('style');
           linksWrap.textContent = '';
           c.channels.profiles.forEach((p) => {
-            const a = el('a', 'btn btn-outline', p.label || '');
+            const brand = detectSocialBrand(p.label, p.url);
+            const cleanLabel = String(p.label || '').replace(/\s*↗\s*$/, '').trim();
+            const a = el('a', `social-btn social-btn--${brand}`);
             a.setAttribute('href', safeHref(p.url, 'https://github.com'));
             a.setAttribute('target', '_blank');
             a.setAttribute('rel', 'noopener noreferrer');
+
+            const lead = el('span', 'social-btn-lead');
+            const iconWrap = el('span', 'social-btn-icon');
+            iconWrap.setAttribute('aria-hidden', 'true');
+            iconWrap.appendChild(buildSocialSvg(brand));
+            lead.appendChild(iconWrap);
+            lead.appendChild(el('span', 'social-btn-label', cleanLabel));
+            a.appendChild(lead);
+
+            const arrowWrap = el('span', 'social-btn-arrow');
+            arrowWrap.setAttribute('aria-hidden', 'true');
+            const arrowSvg = document.createElementNS(svgNS, 'svg');
+            arrowSvg.setAttribute('viewBox', '0 0 16 16');
+            arrowSvg.setAttribute('width', '13');
+            arrowSvg.setAttribute('height', '13');
+            arrowSvg.setAttribute('fill', 'none');
+            arrowSvg.setAttribute('stroke', 'currentColor');
+            arrowSvg.setAttribute('stroke-width', '1.8');
+            arrowSvg.setAttribute('stroke-linecap', 'round');
+            arrowSvg.setAttribute('stroke-linejoin', 'round');
+            const arrowPath = document.createElementNS(svgNS, 'path');
+            arrowPath.setAttribute('d', 'M4.5 11.5L11.5 4.5M6 4.5h5.5V10');
+            arrowSvg.appendChild(arrowPath);
+            arrowWrap.appendChild(arrowSvg);
+            a.appendChild(arrowWrap);
+
             linksWrap.appendChild(a);
           });
         }
