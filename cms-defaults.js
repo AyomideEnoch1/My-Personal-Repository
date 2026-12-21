@@ -190,6 +190,7 @@
         secondaryCtaHref: 'security.html',
         portraitSrc: 'assets/hero-portrait.png',
         portraitAlt: 'Ayomide Enoch — Web Developer and Cybersecurity Analyst',
+        transitionBgSrc: 'assets/project-fintech.jpg',
         mobilePill: 'Web & Security',
         mobileName: 'Ayomide Enoch',
         plateCaptionLeft: 'AYOMIDE ENOCH // 2026',

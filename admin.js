@@ -1127,6 +1127,13 @@
     hg.appendChild(fieldInput('Secondary CTA Label', h.hero.secondaryCtaLabel, (v) => { h.hero.secondaryCtaLabel = v; }));
     hg.appendChild(fieldInput('Secondary CTA Link', h.hero.secondaryCtaHref, (v) => { h.hero.secondaryCtaHref = v; }));
     hg.appendChild(fieldImage('Hero Portrait (Transparent PNG recommended)', h.hero.portraitSrc, (v) => { h.hero.portraitSrc = v; }));
+    hg.appendChild(
+      fieldImage(
+        'Hero Transition Backdrop Image (Revealed on Scroll)',
+        h.hero.transitionBgSrc || 'assets/project-fintech.jpg',
+        (v) => { h.hero.transitionBgSrc = v; }
+      )
+    );
     hg.appendChild(fieldInput('Mobile Pill Label', h.hero.mobilePill, (v) => { h.hero.mobilePill = v; }));
     hg.appendChild(fieldInput('Mobile Name Badge', h.hero.mobileName, (v) => { h.hero.mobileName = v; }));
     hg.appendChild(fieldInput('Plate Caption Left', h.hero.plateCaptionLeft, (v) => { h.hero.plateCaptionLeft = v; }));

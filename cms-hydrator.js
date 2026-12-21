@@ -344,6 +344,10 @@
         heroImg.setAttribute('src', h.hero.portraitSrc);
         if (h.hero.portraitAlt) heroImg.setAttribute('alt', h.hero.portraitAlt);
       }
+      const apertureBgImg = document.getElementById('aperture-bg-img');
+      if (apertureBgImg && h.hero.transitionBgSrc) {
+        apertureBgImg.setAttribute('src', h.hero.transitionBgSrc);
+      }
       setText('.hero-mobile-pill', h.hero.mobilePill);
       setText('.hero-mobile-name', h.hero.mobileName);
 

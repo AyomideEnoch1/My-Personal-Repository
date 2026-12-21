@@ -366,6 +366,8 @@
     const heroRightCol = heroTrack.querySelector('.hero-right-col');
     const heroLeftCol = document.getElementById('hero-left-col');
     const apertureFrame = document.getElementById('aperture-frame');
+    const apertureBg = document.getElementById('aperture-bg');
+    const apertureBgImg = document.getElementById('aperture-bg-img');
     const heroImage = document.getElementById('hero-image');
     const apertureScrim = document.getElementById('aperture-scrim');
     const plateCaption = document.getElementById('plate-caption');
@@ -450,7 +452,7 @@
         apertureFrame.style.width = `${currentW.toFixed(1)}px`;
         apertureFrame.style.height = `${currentH.toFixed(1)}px`;
         apertureFrame.style.borderRadius = `${currentRadius.toFixed(1)}px`;
-        apertureFrame.style.backgroundColor = `rgba(0, 0, 0, ${bgAlpha.toFixed(3)})`;
+        apertureFrame.style.backgroundColor = `rgba(6, 7, 10, ${bgAlpha.toFixed(3)})`;
         apertureFrame.style.boxShadow =
           bgAlpha > 0.01
             ? `0 24px 64px -16px rgba(0, 0, 0, ${(bgAlpha * 0.34).toFixed(3)})`
@@ -460,6 +462,14 @@
             ? `rgba(17, 17, 19, ${(bgAlpha * 0.14).toFixed(3)})`
             : 'transparent';
         apertureFrame.classList.toggle('is-dark-stage', bgAlpha > 0.45);
+
+        if (apertureBg) {
+          apertureBg.style.opacity = bgAlpha.toFixed(3);
+        }
+        if (apertureBgImg) {
+          const bgScale = prefersReducedMotion ? 1 : lerp(1.12, 1.02, expandT);
+          apertureBgImg.style.transform = `scale(${bgScale.toFixed(3)})`;
+        }
       }
 
       if (heroLeftCol && body.classList.contains('is-ready')) {
@@ -490,7 +500,7 @@
       }
 
       if (apertureScrim) {
-        apertureScrim.style.opacity = lerp(0, 0.72, clamp01((p - 0.22) / 0.4)).toFixed(3);
+        apertureScrim.style.opacity = lerp(0, 0.56, clamp01((p - 0.22) / 0.4)).toFixed(3);
       }
 
       if (chapterTwo) {
