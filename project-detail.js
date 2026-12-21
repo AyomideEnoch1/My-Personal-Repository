@@ -1,9 +1,17 @@
 (() => {
   'use strict';
 
+  let activeLightboxRender = null;
+  let activeLightboxClose = null;
+  let activeLightboxPrev = null;
+  let activeLightboxNext = null;
+  let lightboxListenersBound = false;
+
+  function renderProjectReport() {
   const projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
   const root = document.getElementById('project-root');
   if (!root || projects.length === 0) return;
+  root.textContent = '';
 
   const params = new URLSearchParams(window.location.search);
   const requestedId = (params.get('id') || '').trim().toLowerCase();
@@ -330,19 +338,27 @@
     document.body.style.overflow = '';
   }
 
-  if (lbPrev) lbPrev.addEventListener('click', () => renderLightboxSlide(activeSlide - 1));
-  if (lbNext) lbNext.addEventListener('click', () => renderLightboxSlide(activeSlide + 1));
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    window.addEventListener('keydown', (e) => {
-      if (!lightbox.classList.contains('is-open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') renderLightboxSlide(activeSlide - 1);
-      if (e.key === 'ArrowRight') renderLightboxSlide(activeSlide + 1);
-    });
+  activeLightboxRender = renderLightboxSlide;
+  activeLightboxClose = closeLightbox;
+  activeLightboxPrev = () => renderLightboxSlide(activeSlide - 1);
+  activeLightboxNext = () => renderLightboxSlide(activeSlide + 1);
+
+  if (!lightboxListenersBound) {
+    lightboxListenersBound = true;
+    if (lbPrev) lbPrev.addEventListener('click', () => activeLightboxPrev && activeLightboxPrev());
+    if (lbNext) lbNext.addEventListener('click', () => activeLightboxNext && activeLightboxNext());
+    if (lbClose) lbClose.addEventListener('click', () => activeLightboxClose && activeLightboxClose());
+    if (lightbox) {
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox && activeLightboxClose) activeLightboxClose();
+      });
+      window.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape' && activeLightboxClose) activeLightboxClose();
+        if (e.key === 'ArrowLeft' && activeLightboxPrev) activeLightboxPrev();
+        if (e.key === 'ArrowRight' && activeLightboxNext) activeLightboxNext();
+      });
+    }
   }
 
   function buildGalleryCard(item, idx, isPrimary) {
@@ -720,4 +736,11 @@
   outCont.appendChild(outPanel);
   outSec.appendChild(outCont);
   root.appendChild(outSec);
+  if (root.querySelectorAll) {
+    root.querySelectorAll('[data-reveal]').forEach((node) => node.classList.add('is-revealed'));
+  }
+  }
+
+  window.renderPortfolioProjectReport = renderProjectReport;
+  renderProjectReport();
 })();

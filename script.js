@@ -300,32 +300,32 @@
     });
   }
 
-  document.querySelectorAll('a[data-transition-label]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      if (!href || href.startsWith('mailto:') || href.startsWith('http')) return;
+  document.addEventListener('click', (e) => {
+    const link = e.target && e.target.closest ? e.target.closest('a[data-transition-label]') : null;
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('mailto:') || href.startsWith('http')) return;
 
-      if (href.startsWith('#')) {
-        const targetEl = document.querySelector(href);
-        if (targetEl) {
-          e.preventDefault();
-          targetEl.scrollIntoView({ behavior: 'smooth' });
-        }
-        return;
-      }
-
-      const activeFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
-      if (href.toLowerCase() === activeFile && !window.location.search) {
+    if (href.startsWith('#')) {
+      const targetEl = document.querySelector(href);
+      if (targetEl) {
         e.preventDefault();
-        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-        return;
+        targetEl.scrollIntoView({ behavior: 'smooth' });
       }
+      return;
+    }
 
-      if (isTransitioning || prefersReducedMotion || !pageTransition) return;
-
+    const activeFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    if (href.toLowerCase() === activeFile && !window.location.search) {
       e.preventDefault();
-      navigateWithCurtain(href, link.dataset.transitionLabel);
-    });
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      return;
+    }
+
+    if (isTransitioning || prefersReducedMotion || !pageTransition) return;
+
+    e.preventDefault();
+    navigateWithCurtain(href, link.dataset.transitionLabel);
   });
 
   /* ========================================================================
@@ -519,7 +519,6 @@
      ======================================================================== */
   const filterBar = document.querySelector('.filter-bar');
   const filterBtns = filterBar ? Array.from(filterBar.querySelectorAll('.filter-btn')) : [];
-  const filterableCards = Array.from(document.querySelectorAll('.project-card[data-category]'));
   let filterIndicator = null;
   let filterTimer = null;
 
@@ -573,8 +572,9 @@
 
       const toHide = [];
       const toShow = [];
+      const liveCards = Array.from(document.querySelectorAll('.project-card[data-category]'));
 
-      filterableCards.forEach((card) => {
+      liveCards.forEach((card) => {
         const match = filter === 'all' || (card.dataset.category || '').includes(filter);
         if (match) {
           toShow.push(card);
@@ -669,30 +669,32 @@
   }
 
   /* ========================================================================
-     5. SECURITY PAGE: INTERACTIVE ADVISORY ACCORDION
+     5. SECURITY PAGE: INTERACTIVE ADVISORY ACCORDION (Delegated for CMS)
      ======================================================================== */
-  document.querySelectorAll('.advisory-trigger').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const item = trigger.closest('.advisory-item');
-      if (!item) return;
-      const isOpen = item.classList.toggle('is-open');
-      trigger.setAttribute('aria-expanded', String(isOpen));
-    });
+  document.addEventListener('click', (e) => {
+    const trigger = e.target && e.target.closest ? e.target.closest('.advisory-trigger') : null;
+    if (!trigger) return;
+    const item = trigger.closest('.advisory-item');
+    if (!item) return;
+    const isOpen = item.classList.toggle('is-open');
+    trigger.setAttribute('aria-expanded', String(isOpen));
   });
 
   /* ========================================================================
-     6. CONTACT PAGE: SCOPE PILLS, PGP COPY & FORM FEEDBACK
+     6. CONTACT PAGE: SCOPE PILLS, PGP COPY & LIVE D1 FORM SUBMISSION
      ======================================================================== */
-  document.querySelectorAll('.scope-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      pill.classList.toggle('is-selected');
-    });
+  document.addEventListener('click', (e) => {
+    const pill = e.target && e.target.closest ? e.target.closest('.scope-pill') : null;
+    if (!pill) return;
+    pill.classList.toggle('is-selected');
   });
 
   const copyPgpBtn = document.getElementById('copy-pgp');
   if (copyPgpBtn) {
     copyPgpBtn.addEventListener('click', () => {
-      const key = '8F4C 92B1 D30E 441A 7C12  E09B 55D8 3A11 6F04 9A21';
+      const codeEl = document.querySelector('.pgp-code');
+      const key = (codeEl && codeEl.textContent ? codeEl.textContent.trim() : '') ||
+        '8F4C 92B1 D30E 441A 7C12  E09B 55D8 3A11 6F04 9A21';
       if (navigator.clipboard) navigator.clipboard.writeText(key).catch(() => {});
       const prev = copyPgpBtn.textContent;
       copyPgpBtn.textContent = 'COPIED ✓';
@@ -703,10 +705,42 @@
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
   if (contactForm && formStatus) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      formStatus.textContent = 'TRANSMISSION VERIFIED — MESSAGE QUEUED. I WILL RESPOND WITHIN 24 HOURS.';
-      contactForm.reset();
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      const nameVal = (contactForm.querySelector('[name="name"]')?.value || '').trim();
+      const emailVal = (contactForm.querySelector('[name="email"]')?.value || '').trim();
+      const messageVal = (contactForm.querySelector('[name="message"]')?.value || '').trim();
+      const scopes = Array.from(contactForm.querySelectorAll('.scope-pill.is-selected')).map((el) =>
+        el.textContent.trim()
+      );
+      const okMsg =
+        contactForm.dataset.successMessage ||
+        'TRANSMISSION VERIFIED — MESSAGE RECEIVED. I WILL RESPOND WITHIN 24 HOURS.';
+
+      if (submitBtn) submitBtn.disabled = true;
+      formStatus.textContent = 'SENDING TRANSMISSION...';
+
+      try {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          const res = await fetch('/api/inquiries', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: nameVal, email: emailVal, scopes, message: messageVal }),
+          });
+          const payload = await res.json().catch(() => null);
+          if (!res.ok || !payload?.ok) {
+            formStatus.textContent = (payload && payload.error) || 'Could not send message. Please try emailing directly.';
+            return;
+          }
+        }
+        formStatus.textContent = okMsg;
+        contactForm.reset();
+      } catch {
+        formStatus.textContent = 'Network unavailable — please email directly.';
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 
@@ -1482,6 +1516,12 @@
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(markMotionDirty).catch(() => {});
     }
+    window.addEventListener('ae:cms-updated', () => {
+      motionDirty = true;
+      markMotionDirty();
+      scheduleRevealCheck();
+      openVisibleShutters();
+    });
     markMotionDirty();
 
     // 10C. Desktop Neutral Monochrome Cursor Surface Sheen
