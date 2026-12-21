@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="styles.css" />
   <script>try{if(sessionStorage.getItem('ae_portfolio_transition_label')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){document.documentElement.classList.add('is-arriving');if(sessionStorage.getItem('ae_portfolio_transition_dir')==='up')document.documentElement.classList.add('is-arriving-up');}}catch(e){}</script>
 </head>
-<body class="is-loading">
+<body class="is-loading has-bottom-dock">
   <div class="studio-glow" aria-hidden="true"></div>
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
@@ -108,37 +108,60 @@
     </div>
   </div>
 
-  <!-- SLEEK TRANSLUCENT STUDIO HEADER -->
-  <header class="site-nav">
-    <a href="index.html" class="nav-brand" data-transition-label="00 // HOME">
-      <span class="nav-wordmark">ayomide<span>.</span></span>
-      <span class="nav-subbrand">/ web &amp; security</span>
+  <!-- FLOATING OBSIDIAN CAPSULE BOTTOM NAVIGATION DOCK -->
+  <nav class="bottom-dock" id="bottom-dock" aria-label="Primary Navigation">
+    <a href="index.html" class="dock-item is-active" data-nav-key="home" data-dock-label="Home" data-transition-label="00 // HOME" aria-label="Home" aria-current="page">
+      <span class="dock-core" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M12 2.2c.65 4.9 4.9 9.15 9.8 9.8-4.9.65-9.15 4.9-9.8 9.8-.65-4.9-4.9-9.15-9.8-9.8 4.9-.65 9.15-4.9 9.8-9.8Z" />
+        </svg>
+      </span>
     </a>
 
-    <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="index.html" class="nav-item is-active" data-transition-label="00 // HOME">Home</a>
-      <a href="work.html" class="nav-item" data-transition-label="01 // SELECTED WORK">Work</a>
-      <a href="security.html" class="nav-item" data-transition-label="02 // SECURITY LAB">Security</a>
-      <a href="about.html" class="nav-item" data-transition-label="03 // ABOUT">About</a>
-      <a href="contact.html" class="nav-item" data-transition-label="04 // CONTACT">Contact</a>
-    </nav>
+    <a href="work.html" class="dock-item" data-nav-key="work" data-dock-label="Work" data-transition-label="01 // SELECTED WORK" aria-label="Selected Work">
+      <span class="dock-core" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <rect x="3" y="3" width="8" height="8" rx="2" />
+          <rect x="13" y="3" width="8" height="8" rx="2" />
+          <rect x="3" y="13" width="8" height="8" rx="2" />
+          <rect x="13" y="13" width="8" height="8" rx="2" />
+        </svg>
+      </span>
+    </a>
 
-    <div class="nav-actions">
-      <button type="button" class="nav-replay" id="replay-intro" title="Replay entry curtain">↻ Intro</button>
-      <a href="contact.html" class="nav-cta" data-transition-label="04 // CONTACT">Let's Talk ↗</a>
-      <button type="button" class="nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-    </div>
-  </header>
+    <a href="security.html" class="dock-item" data-nav-key="security" data-dock-label="Security" data-transition-label="02 // SECURITY LAB" aria-label="Security Lab">
+      <span class="dock-core" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M12 2.5 4.5 5.8v5.5c0 4.85 3.2 9.35 7.5 10.7 4.3-1.35 7.5-5.85 7.5-10.7V5.8L12 2.5Zm-1.1 13.1-3.1-3.1 1.4-1.4 1.7 1.7 4-4 1.4 1.4-5.4 5.4Z" />
+        </svg>
+      </span>
+    </a>
 
-  <div class="mobile-drawer" id="mobile-drawer">
-    <a href="index.html" class="is-active" data-transition-label="00 // HOME">Home</a>
-    <a href="work.html" data-transition-label="01 // SELECTED WORK">Work</a>
-    <a href="security.html" data-transition-label="02 // SECURITY LAB">Security Lab</a>
-    <a href="about.html" data-transition-label="03 // ABOUT">About</a>
-    <a href="contact.html" data-transition-label="04 // CONTACT">Contact</a>
-  </div>
+    <a href="about.html" class="dock-item" data-nav-key="about" data-dock-label="About" data-transition-label="03 // ABOUT" aria-label="About">
+      <span class="dock-core" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4.5 19.5c0-3.6 3.36-6 7.5-6s7.5 2.4 7.5 6v.5h-15v-.5Z" />
+        </svg>
+      </span>
+    </a>
+
+    <a href="contact.html" class="dock-item" data-nav-key="contact" data-dock-label="Contact" data-transition-label="04 // CONTACT" aria-label="Contact">
+      <span class="dock-core" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+          <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2.2.3L12 11.7l6.8-4.9a.7.7 0 0 0-.3-.1h-13a.7.7 0 0 0-.3.1Zm13.8 2-6.4 4.6a1 1 0 0 1-1.2 0L5 8.8v8.7c0 .28.22.5.5.5h13a.5.5 0 0 0 .5-.5V8.8Z" />
+        </svg>
+      </span>
+    </a>
+
+    <button type="button" class="dock-item dock-item--ring" id="replay-intro" data-dock-label="Replay Intro" aria-label="Replay introduction">
+      <span class="dock-core" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" style="margin-left:1.5px;">
+          <path d="M7.5 5.2c0-.9.98-1.45 1.75-.98l10.2 6.3a1.15 1.15 0 0 1 0 1.96l-10.2 6.3A1.15 1.15 0 0 1 7.5 17.8V5.2Z" />
+        </svg>
+      </span>
+    </button>
+  </nav>
 
   <!-- MODERN ASYMMETRIC STUDIO HERO + SCROLL-EXPANSION PORTRAIT -->
   <section class="hero-track" id="hero" aria-label="Hero" data-guide-label="Hero">

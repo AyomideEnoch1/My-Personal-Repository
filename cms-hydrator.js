@@ -228,6 +228,18 @@
         a.setAttribute('href', safeHref(item.href, a.getAttribute('href')));
         if (item.transitionLabel) a.dataset.transitionLabel = item.transitionLabel;
       });
+      g.nav.forEach((item) => {
+        if (!item || !item.key) return;
+        const dockLink = document.querySelector(`.bottom-dock .dock-item[data-nav-key="${item.key}"]`);
+        if (!dockLink) return;
+        dockLink.setAttribute('href', safeHref(item.href, dockLink.getAttribute('href')));
+        if (item.transitionLabel) dockLink.dataset.transitionLabel = item.transitionLabel;
+        const lbl = item.label || item.drawerLabel;
+        if (lbl) {
+          dockLink.setAttribute('data-dock-label', lbl);
+          dockLink.setAttribute('aria-label', lbl);
+        }
+      });
     }
 
     const footerSpan = document.querySelector('.footer-bottom > span');

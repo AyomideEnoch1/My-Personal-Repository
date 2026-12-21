@@ -5506,6 +5506,217 @@ main .section-kicker.is-revealed::before {
   }
 }
 
+/* ==========================================================================
+   17. FLOATING OBSIDIAN CAPSULE BOTTOM DOCK (HOME PAGE)
+   Modeled on the concentric dual-ring circular icon capsule aesthetic
+   ========================================================================== */
+.bottom-dock {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
+  z-index: 118;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 999px;
+  background: #0a0a0c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 20px 48px -12px rgba(0, 0, 0, 0.48),
+    0 2px 10px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transform: translate3d(-50%, 22px, 0);
+  transition:
+    opacity 560ms var(--ease-expo) 140ms,
+    transform 620ms var(--ease-expo) 140ms;
+  will-change: transform, opacity;
+}
+
+body.is-ready .bottom-dock {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.dock-item {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #262629;
+  color: #121215;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 240ms var(--ease-expo),
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.dock-core {
+  width: 31px;
+  height: 31px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #737378;
+  color: #121215;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    transform 240ms var(--ease-expo);
+}
+
+.dock-item svg {
+  display: block;
+}
+
+/* Active Medallion — solid slate circle with pure-white sparkle icon */
+.dock-item.is-active {
+  background: #76767c;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.dock-item.is-active .dock-core {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  color: #ffffff;
+}
+
+/* Rightmost Replay Ring Medallion — dark base with circular stroke ring + play icon */
+.dock-item--ring {
+  background: #141417;
+}
+
+.dock-item--ring .dock-core {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 2px solid #76767c;
+  color: #8c8c92;
+}
+
+.dock-item:focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock-item::after {
+    content: attr(data-dock-label);
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    transform: translate(-50%, 6px);
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #111113;
+    color: #fafafa;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.4);
+    font-family: var(--font-ui);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 180ms ease, transform 220ms var(--ease-expo);
+  }
+
+  .dock-item:hover,
+  .dock-item:focus-visible {
+    transform: translateY(-3px) scale(1.05);
+  }
+
+  .dock-item:hover::after,
+  .dock-item:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .dock-item:not(.is-active):not(.dock-item--ring):hover .dock-core {
+    background: #a1a1aa;
+    color: #09090b;
+  }
+
+  .dock-item--ring:hover .dock-core {
+    border-color: #ffffff;
+    color: #ffffff;
+  }
+
+  .dock-item.is-active:hover {
+    background: #8a8a91;
+  }
+}
+
+/* Home Page Layout Spacing with Bottom Dock */
+body.has-bottom-dock .hero-sticky {
+  padding-top: 24px;
+  padding-bottom: 92px;
+}
+
+body.has-bottom-dock .hero-chapter-two {
+  inset: 0 0 88px 0;
+}
+
+body.has-bottom-dock .site-footer {
+  padding-bottom: max(124px, calc(104px + env(safe-area-inset-bottom, 0px)));
+}
+
+@media (max-width: 1024px) {
+  body.has-bottom-dock .hero-sticky {
+    padding-top: max(18px, env(safe-area-inset-top, 0px));
+    padding-bottom: 84px;
+  }
+
+  body.has-bottom-dock .hero-chapter-two {
+    inset: 0 0 84px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  body.has-bottom-dock .scroll-indicator {
+    top: max(14px, env(safe-area-inset-top, 0px));
+    left: 14px;
+    bottom: auto;
+  }
+}
+
+@media (max-width: 580px) {
+  body.has-bottom-dock .bottom-dock {
+    padding: 5px;
+    gap: 6px;
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  }
+
+  body.has-bottom-dock .dock-item {
+    width: 44px;
+    height: 44px;
+  }
+
+  body.has-bottom-dock .dock-core {
+    width: 28px;
+    height: 28px;
+  }
+
+  body.has-bottom-dock .dock-item.is-active .dock-core {
+    width: 100%;
+    height: 100%;
+  }
+
+  body.has-bottom-dock .dock-item--ring .dock-core {
+    width: 29px;
+    height: 29px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .preloader, .page-transition, .media-shutter, .filter-indicator { display: none !important; }
   body.is-loading { overflow: auto; }
@@ -5518,4 +5729,5 @@ main .section-kicker.is-revealed::before {
   .project-card.is-filter-enter { animation: none !important; }
   .has-media-shutter > img, .has-media-shutter .project-img { transform: none !important; transition: none !important; }
   .advisory-inner { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .bottom-dock { opacity: 1 !important; transform: translateX(-50%) !important; transition: none !important; }
 }
