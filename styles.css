@@ -6555,6 +6555,24 @@ main .section-kicker::before {
   }
 }
 
+/* Lenis smooth scroll base integration */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .preloader, .page-transition, .media-shutter, .filter-indicator { display: none !important; }
   body.is-loading { overflow: auto; }

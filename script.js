@@ -3,6 +3,11 @@
 
   const body = document.body;
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const getScrollY = () => (window.PORTFOLIO_SCROLL ? window.PORTFOLIO_SCROLL.getScrollY() : window.scrollY);
+  const getScrollLimit = () =>
+    window.PORTFOLIO_SCROLL
+      ? window.PORTFOLIO_SCROLL.getLimit()
+      : Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   const TRANSITION_KEY = 'ae_portfolio_transition_label';
   const TRANSITION_DIR_KEY = 'ae_portfolio_transition_dir';
 
@@ -200,7 +205,12 @@
     safeStorage.remove(TRANSITION_DIR_KEY);
 
     const scrollToBottom = () => {
-      window.scrollTo(0, Math.max(0, document.documentElement.scrollHeight - window.innerHeight));
+      const limit = getScrollLimit();
+      if (window.PORTFOLIO_SCROLL) {
+        window.PORTFOLIO_SCROLL.scrollTo(limit, { immediate: true });
+      } else {
+        window.scrollTo(0, limit);
+      }
     };
 
     if (incomingDir === 'up') {
@@ -668,10 +678,15 @@
         modalArch.textContent = trigger.dataset.arch || '';
         modalSec.textContent = trigger.dataset.sec || '';
         modalBackdrop.classList.add('is-open');
+        if (window.PORTFOLIO_SCROLL) window.PORTFOLIO_SCROLL.stop();
       });
     });
 
-    const closeModal = () => modalBackdrop.classList.remove('is-open');
+    const closeModal = () => {
+      if (!modalBackdrop.classList.contains('is-open')) return;
+      modalBackdrop.classList.remove('is-open');
+      if (window.PORTFOLIO_SCROLL) window.PORTFOLIO_SCROLL.start();
+    };
     if (modalClose) modalClose.addEventListener('click', closeModal);
     modalBackdrop.addEventListener('click', (e) => {
       if (e.target === modalBackdrop) closeModal();
@@ -957,8 +972,7 @@
     let lastPushTime = 0;
     let lastTouchY = null;
 
-    const isAtPageBottom = () =>
-      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+    const isAtPageBottom = () => getScrollY() >= getScrollLimit() - 8;
 
     function pushCharge(amount) {
       if (isBlocked() || !isAtPageBottom()) return;
@@ -1102,7 +1116,7 @@
     let lastPrevPushTime = 0;
     let lastPrevTouchY = null;
 
-    const isAtPageTop = () => window.scrollY <= 6;
+    const isAtPageTop = () => getScrollY() <= 6;
 
     function pushPrevCharge(amount) {
       if (isBlocked() || !isAtPageTop()) return;
@@ -1287,6 +1301,8 @@
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
           block: 'start',
         });
+      } else if (window.PORTFOLIO_SCROLL) {
+        window.PORTFOLIO_SCROLL.scrollTo(getScrollY() + window.innerHeight * 0.82);
       } else {
         window.scrollBy({
           top: window.innerHeight * 0.82,
@@ -1296,8 +1312,9 @@
     });
 
     function tickScrollIndicator() {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const targetRatio = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      const scrollY = getScrollY();
+      const maxScroll = Math.max(1, getScrollLimit());
+      const targetRatio = Math.max(0, Math.min(1, scrollY / maxScroll));
 
       displayRatio = prefersReducedMotion
         ? targetRatio
@@ -1309,14 +1326,12 @@
       progressCircle.style.strokeDashoffset = (CIRCUMFERENCE * (1 - displayRatio)).toFixed(2);
       pctEl.textContent = `${pct}%`;
 
-      isAtBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 14 ||
-        pct >= 98;
+      isAtBottom = scrollY >= maxScroll - 14 || pct >= 98;
 
       if (isAtBottom) {
         labelEl.textContent = 'Next page';
         arrowEl.textContent = '→';
-      } else if (window.scrollY < 48 && pct < 12) {
+      } else if (scrollY < 48 && pct < 12) {
         labelEl.textContent = 'Scroll';
         arrowEl.textContent = '↓';
       } else {
