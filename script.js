@@ -373,9 +373,7 @@
     const plateCaption = document.getElementById('plate-caption');
     const heroMobileIdentity = document.getElementById('hero-mobile-identity');
     const chapterTwo = document.getElementById('hero-chapter-two');
-    const chapterLinks = chapterTwo
-      ? Array.from(chapterTwo.querySelectorAll('a.chapter-spec-cell'))
-      : [];
+    let lastCh2Interactive = null;
     const progressFill = document.getElementById('hero-progress-fill');
 
     let smoothProgress = 0;
@@ -513,9 +511,12 @@
         chapterTwo.style.transform = `translate3d(0, ${ch2Y.toFixed(1)}px, 0)`;
         chapterTwo.classList.toggle('is-interactive', ch2Interactive);
         chapterTwo.setAttribute('aria-hidden', ch2Opacity < 0.1 ? 'true' : 'false');
-        chapterLinks.forEach((link) => {
-          link.tabIndex = ch2Interactive ? 0 : -1;
-        });
+        if (ch2Interactive !== lastCh2Interactive) {
+          lastCh2Interactive = ch2Interactive;
+          chapterTwo.querySelectorAll('a.chapter-spec-cell').forEach((link) => {
+            link.tabIndex = ch2Interactive ? 0 : -1;
+          });
+        }
       }
 
       requestAnimationFrame(tickHero);

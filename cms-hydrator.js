@@ -375,11 +375,34 @@
       const chSpecs = document.querySelector('.chapter-specs');
       if (chSpecs && Array.isArray(h.chapterTwo.links)) {
         chSpecs.textContent = '';
-        h.chapterTwo.links.forEach((lnk) => {
-          const a = el('a', 'chapter-spec-cell', lnk.label || '');
+        const svgNS = 'http://www.w3.org/2000/svg';
+        h.chapterTwo.links.forEach((lnk, idx) => {
+          const variant = idx === 0 ? 'chapter-spec-cell--primary' : 'chapter-spec-cell--glass';
+          const a = el('a', `chapter-spec-cell ${variant}`);
           a.setAttribute('href', safeHref(lnk.href, 'work.html'));
           if (lnk.transitionLabel) a.dataset.transitionLabel = lnk.transitionLabel;
           a.tabIndex = -1;
+
+          const cleanLabel = String(lnk.label || '').replace(/\s*↗\s*$/, '').trim();
+          a.appendChild(el('span', 'chapter-spec-label', cleanLabel));
+
+          const iconWrap = el('span', 'chapter-spec-icon');
+          iconWrap.setAttribute('aria-hidden', 'true');
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 16 16');
+          svg.setAttribute('width', '14');
+          svg.setAttribute('height', '14');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '1.8');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          const path = document.createElementNS(svgNS, 'path');
+          path.setAttribute('d', 'M4.5 11.5L11.5 4.5M6 4.5h5.5V10');
+          svg.appendChild(path);
+          iconWrap.appendChild(svg);
+          a.appendChild(iconWrap);
+
           chSpecs.appendChild(a);
         });
       }
