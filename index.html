@@ -108,7 +108,28 @@
     </div>
   </div>
 
-  <!-- FLOATING OBSIDIAN CAPSULE BOTTOM NAVIGATION DOCK -->
+  <!-- SLEEK TRANSLUCENT STUDIO HEADER (LARGE SCREENS) -->
+  <header class="site-nav">
+    <a href="index.html" class="nav-brand" data-transition-label="00 // HOME">
+      <span class="nav-wordmark">ayomide<span>.</span></span>
+      <span class="nav-subbrand">/ web &amp; security</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="index.html" class="nav-item is-active" data-transition-label="00 // HOME">Home</a>
+      <a href="work.html" class="nav-item" data-transition-label="01 // SELECTED WORK">Work</a>
+      <a href="security.html" class="nav-item" data-transition-label="02 // SECURITY LAB">Security</a>
+      <a href="about.html" class="nav-item" data-transition-label="03 // ABOUT">About</a>
+      <a href="contact.html" class="nav-item" data-transition-label="04 // CONTACT">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button type="button" class="nav-replay" id="replay-intro" data-replay-intro title="Replay entry curtain">↻ Intro</button>
+      <a href="contact.html" class="nav-cta" data-transition-label="04 // CONTACT">Let's Talk ↗</a>
+    </div>
+  </header>
+
+  <!-- FLOATING OBSIDIAN CAPSULE BOTTOM NAVIGATION DOCK (TABLET & MOBILE) -->
   <nav class="bottom-dock" id="bottom-dock" aria-label="Primary Navigation">
     <a href="index.html" class="dock-item is-active" data-nav-key="home" data-dock-label="Home" data-transition-label="00 // HOME" aria-label="Home" aria-current="page">
       <span class="dock-core" aria-hidden="true">
@@ -154,7 +175,7 @@
       </span>
     </a>
 
-    <button type="button" class="dock-item dock-item--ring" id="replay-intro" data-dock-label="Replay Intro" aria-label="Replay introduction">
+    <button type="button" class="dock-item dock-item--ring" id="dock-replay-intro" data-replay-intro data-dock-label="Replay Intro" aria-label="Replay introduction">
       <span class="dock-core" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" style="margin-left:1.5px;">
           <path d="M7.5 5.2c0-.9.98-1.45 1.75-.98l10.2 6.3a1.15 1.15 0 0 1 0 1.96l-10.2 6.3A1.15 1.15 0 0 1 7.5 17.8V5.2Z" />

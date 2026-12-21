@@ -38,7 +38,7 @@
   const preloaderPhase = document.getElementById('preloader-phase');
   const preloaderSkip = document.getElementById('preloader-skip');
   const preloaderTeleRows = preloader ? Array.from(preloader.querySelectorAll('.preloader-tele-row')) : [];
-  const replayBtn = document.getElementById('replay-intro');
+  const replayBtns = document.querySelectorAll('#replay-intro, [data-replay-intro]');
 
   let isTransitioning = false;
   let scrollGateReady = false;
@@ -292,11 +292,13 @@
     }
   });
 
-  if (replayBtn && preloader) {
-    replayBtn.addEventListener('click', () => {
-      scrollCharge = 0;
-      prevCharge = 0;
-      runPreloader();
+  if (replayBtns.length && preloader) {
+    replayBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        scrollCharge = 0;
+        prevCharge = 0;
+        runPreloader();
+      });
     });
   }
 

@@ -5597,7 +5597,7 @@ main .section-kicker.is-revealed::before {
   left: 50%;
   bottom: max(18px, calc(12px + env(safe-area-inset-bottom, 0px)));
   z-index: 118;
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 8px;
   padding: 6px;
@@ -5738,21 +5738,16 @@ body.is-ready .bottom-dock {
   }
 }
 
-/* Home Page Layout Spacing with Bottom Dock */
-body.has-bottom-dock .hero-sticky {
-  padding-top: 24px;
-  padding-bottom: 92px;
-}
-
-body.has-bottom-dock .hero-chapter-two {
-  inset: 0 0 88px 0;
-}
-
-body.has-bottom-dock .site-footer {
-  padding-bottom: max(124px, calc(104px + env(safe-area-inset-bottom, 0px)));
-}
-
+/* Home Page Layout Spacing with Bottom Dock (Tablet & Mobile Only) */
 @media (max-width: 1024px) {
+  body.has-bottom-dock .site-nav {
+    display: none;
+  }
+
+  body.has-bottom-dock .bottom-dock {
+    display: inline-flex;
+  }
+
   body.has-bottom-dock .hero-sticky {
     padding-top: max(18px, env(safe-area-inset-top, 0px));
     padding-bottom: 84px;
@@ -5760,6 +5755,10 @@ body.has-bottom-dock .site-footer {
 
   body.has-bottom-dock .hero-chapter-two {
     inset: 0 0 84px 0;
+  }
+
+  body.has-bottom-dock .site-footer {
+    padding-bottom: max(124px, calc(104px + env(safe-area-inset-bottom, 0px)));
   }
 }
 
