@@ -34,6 +34,10 @@
 
   --shadow-card: 0 12px 34px -14px rgba(23, 31, 34, 0.10), 0 2px 6px rgba(23, 31, 34, 0.04);
   --shadow-lift: 0 24px 58px -16px rgba(23, 31, 34, 0.18), 0 4px 14px -6px rgba(116, 139, 145, 0.18);
+  --shadow-3d: 0 2px 4px rgba(23, 31, 34, 0.04), 0 12px 26px -8px rgba(23, 31, 34, 0.12), 0 32px 64px -20px rgba(23, 31, 34, 0.18);
+  --shadow-3d-hover: 0 4px 10px rgba(23, 31, 34, 0.06), 0 22px 44px -10px rgba(23, 31, 34, 0.18), 0 46px 88px -22px rgba(23, 31, 34, 0.26);
+  --bevel-light: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(23, 31, 34, 0.04);
+  --bevel-dark: inset 0 1px 0 rgba(248, 251, 251, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.28);
 
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -6781,6 +6785,486 @@ body.is-in-pinned .scroll-indicator {
 
   .metric-item:last-child {
     border-bottom: none;
+  }
+}
+
+/* ==========================================================================
+   23. SCULPTURAL 3D CARDS & ADVANCED HOVER CHOREOGRAPHY
+   Inspired by floating rounded 3D stacks, inset media frames & glass depth
+   ========================================================================== */
+
+/* Unified 3D elevated shell across body section cards on every page */
+.project-card,
+.cap-panel,
+.pipeline-step,
+.advisory-list,
+.contact-panel,
+.about-portrait-wrap,
+.page-hero-meta,
+.pinned-step,
+.pinned-media-stage,
+.spec-card,
+.arch-node,
+.objective-card,
+.gallery-card,
+.outcome-panel,
+.report-toc {
+  border-radius: 24px;
+  background: linear-gradient(180deg, #FBFDFD 0%, #EFF5F5 100%);
+  border: 1px solid rgba(23, 31, 34, 0.08);
+  box-shadow: var(--shadow-3d), var(--bevel-light);
+  transition:
+    box-shadow 420ms var(--ease-expo),
+    border-color 280ms ease,
+    background 280ms ease;
+}
+
+.lab-banner {
+  border-radius: 24px;
+  border: 1px solid rgba(23, 31, 34, 0.10);
+  box-shadow: var(--shadow-3d);
+}
+
+/* Reference-inspired Project Cards (Home & Work) */
+.project-card {
+  border-radius: 26px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.project-card .project-media {
+  margin: 12px 12px 0;
+  border-radius: 18px;
+  border: 1px solid rgba(23, 31, 34, 0.08);
+  box-shadow: 0 10px 24px -12px rgba(23, 31, 34, 0.22);
+  overflow: hidden;
+}
+
+.project-card .project-media--ui {
+  background: #F8FBFB;
+  border-bottom: 1px solid rgba(23, 31, 34, 0.08);
+}
+
+.project-card--full .project-media {
+  margin: 12px 0 12px 12px;
+  height: calc(100% - 24px);
+}
+
+.project-card--full .project-media--ui {
+  border-right: 1px solid rgba(23, 31, 34, 0.08);
+}
+
+.project-card .project-body {
+  padding: 22px 26px 26px;
+}
+
+.project-plate-tag {
+  border-radius: 999px;
+  background: rgba(248, 251, 251, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 16px -6px rgba(23, 31, 34, 0.24);
+  transition: transform 320ms var(--ease-expo), background-color 220ms ease;
+}
+
+.project-card:hover .project-plate-tag {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.tech-tag {
+  border-radius: 999px;
+  padding: 5px 12px;
+  transition: transform 240ms var(--ease-expo), background-color 200ms ease, box-shadow 240ms ease, border-color 200ms ease;
+}
+
+.tech-tag:hover {
+  transform: translateY(-2px);
+  background: rgba(193, 209, 207, 0.72);
+  border-color: rgba(116, 139, 145, 0.38);
+  box-shadow: 0 6px 14px -6px rgba(23, 31, 34, 0.18);
+}
+
+/* Smoked Carbon-Teal Contrast Card (Reference Image 2 Depth Inspiration) */
+.cap-panel .cap-index,
+.pipeline-step .section-kicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--mist-soft);
+  color: var(--steel-deep);
+  border: 1px solid rgba(116, 139, 145, 0.22);
+}
+
+.cap-panel--porcelain {
+  background: linear-gradient(155deg, #28383E 0%, #171F22 100%);
+  color: #F8FBFB;
+  border: 1px solid rgba(193, 209, 207, 0.16);
+  box-shadow: var(--shadow-3d), var(--bevel-dark);
+}
+
+.cap-panel--porcelain .cap-index {
+  background: rgba(193, 209, 207, 0.14);
+  color: #C1D1CF;
+  border-color: rgba(193, 209, 207, 0.22);
+}
+
+.cap-panel--porcelain .project-title {
+  color: #F8FBFB;
+}
+
+.cap-panel--porcelain .cap-list {
+  border-top-color: rgba(193, 209, 207, 0.14);
+}
+
+.cap-panel--porcelain .cap-list li {
+  border-bottom-color: rgba(193, 209, 207, 0.12);
+}
+
+.cap-panel--porcelain .cap-list li span:first-child {
+  color: #F8FBFB;
+}
+
+.cap-panel--porcelain .cap-list li span:last-child {
+  color: #C1D1CF;
+}
+
+/* Advisory cards & pills */
+.advisory-list {
+  overflow: hidden;
+}
+
+.sev-tag,
+.advisory-status,
+.advisory-year,
+.report-status {
+  border-radius: 999px;
+  transition: transform 240ms var(--ease-expo), box-shadow 220ms ease;
+}
+
+.advisory-trigger {
+  transition: background-color 240ms ease;
+}
+
+.advisory-trigger .project-title {
+  transition: transform 280ms var(--ease-expo);
+}
+
+.advisory-trigger:hover {
+  background: rgba(193, 209, 207, 0.24);
+}
+
+.advisory-trigger:hover .project-title {
+  transform: translateX(4px);
+}
+
+.advisory-trigger:hover .sev-tag,
+.advisory-trigger:hover .advisory-status {
+  transform: scale(1.04);
+}
+
+/* Full pill buttons with diagonal specular glass gloss sweep */
+.btn,
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.btn::before,
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.26) 46%,
+    rgba(255, 255, 255, 0.08) 56%,
+    transparent 74%
+  );
+  transform: translateX(-130%);
+  transition: transform 620ms var(--ease-expo);
+  pointer-events: none;
+}
+
+.btn-outline::before {
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(116, 139, 145, 0.20) 48%,
+    transparent 74%
+  );
+}
+
+.btn:hover::before,
+.nav-cta:hover::before,
+.btn:focus-visible::before,
+.nav-cta:focus-visible::before {
+  transform: translateX(130%);
+}
+
+.btn:active,
+.nav-cta:active {
+  transform: scale(0.985) !important;
+}
+
+/* Smooth pill bloom on navigation items & footer links */
+.nav-item {
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: color 200ms ease, background-color 220ms ease, transform 220ms var(--ease-expo);
+}
+
+.footer-links a {
+  display: inline-flex;
+  padding: 5px 10px;
+  border-radius: 999px;
+  transition: color 200ms ease, background-color 220ms ease, transform 220ms var(--ease-expo);
+}
+
+/* Next-page portal 3D shadow elevation */
+.next-page-portal {
+  border-radius: 24px;
+  box-shadow: var(--shadow-3d), var(--bevel-dark);
+  transition:
+    box-shadow 420ms var(--ease-expo),
+    background 280ms ease,
+    border-color 280ms ease;
+}
+
+.next-page-arrow {
+  transition: transform 320ms var(--ease-expo), color 220ms ease;
+}
+
+/* Interactive list row glide */
+.cap-list li,
+.pinned-spec-list li {
+  border-radius: 10px;
+  transition: transform 260ms var(--ease-expo), background-color 220ms ease, padding-left 260ms var(--ease-expo);
+}
+
+.timeline-item {
+  border-radius: 16px;
+  transition: transform 300ms var(--ease-expo), background-color 260ms ease, box-shadow 300ms var(--ease-expo);
+}
+
+/* Desktop Advanced Pointer Glare, 3D Shadow Lift & Hover Responses */
+@media (hover: hover) and (pointer: fine) {
+  .nav-item:not(.is-active):hover {
+    background: rgba(193, 209, 207, 0.34);
+    transform: translateY(-1px);
+  }
+
+  .footer-links a:hover {
+    background: rgba(193, 209, 207, 0.36);
+    color: var(--ink);
+    transform: translateY(-1px);
+  }
+
+  .project-card,
+  .cap-panel,
+  .pipeline-step,
+  .spec-card,
+  .arch-node,
+  .objective-card,
+  .gallery-card,
+  .contact-panel,
+  .about-portrait-wrap,
+  .page-hero-meta,
+  .next-page-portal,
+  .pinned-media-stage {
+    position: relative;
+  }
+
+  .project-card::after,
+  .cap-panel::after,
+  .pipeline-step::after,
+  .spec-card::after,
+  .arch-node::after,
+  .objective-card::after,
+  .gallery-card::after,
+  .contact-panel::after,
+  .about-portrait-wrap::after,
+  .page-hero-meta::after,
+  .next-page-portal::after,
+  .pinned-media-stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.52),
+      rgba(193, 209, 207, 0.18) 38%,
+      transparent 68%
+    );
+    opacity: 0;
+    transition: opacity 280ms ease;
+    z-index: 2;
+  }
+
+  .cap-panel--porcelain::after,
+  .next-page-portal::after {
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(193, 209, 207, 0.22),
+      rgba(116, 139, 145, 0.10) 40%,
+      transparent 68%
+    );
+  }
+
+  .project-card:hover::after,
+  .cap-panel:hover::after,
+  .pipeline-step:hover::after,
+  .spec-card:hover::after,
+  .arch-node:hover::after,
+  .objective-card:hover::after,
+  .gallery-card:hover::after,
+  .contact-panel:hover::after,
+  .about-portrait-wrap:hover::after,
+  .page-hero-meta:hover::after,
+  .next-page-portal:hover::after,
+  .pinned-media-stage:hover::after {
+    opacity: 1;
+  }
+
+  .project-card:hover,
+  .cap-panel:hover,
+  .pipeline-step:hover,
+  .spec-card:hover,
+  .arch-node:hover,
+  .objective-card:hover,
+  .gallery-card:hover,
+  .contact-panel:hover,
+  .about-portrait-wrap:hover,
+  .page-hero-meta:hover {
+    border-color: rgba(116, 139, 145, 0.34);
+    box-shadow: var(--shadow-3d-hover), var(--bevel-light);
+  }
+
+  .cap-panel--porcelain:hover,
+  .next-page-portal:hover {
+    border-color: rgba(193, 209, 207, 0.34);
+    box-shadow: var(--shadow-3d-hover), var(--bevel-dark);
+  }
+
+  .cap-list li:hover,
+  .pinned-spec-list li:hover {
+    transform: translateX(5px);
+    padding-left: 10px;
+    background: rgba(193, 209, 207, 0.24);
+  }
+
+  .cap-panel--porcelain .cap-list li:hover {
+    background: rgba(193, 209, 207, 0.10);
+  }
+
+  .timeline-item:hover {
+    transform: translateX(6px);
+    background: rgba(248, 251, 251, 0.72);
+    box-shadow: 0 10px 26px -14px rgba(23, 31, 34, 0.16);
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .next-page-portal:hover .next-page-arrow {
+    transform: translate(4px, -4px);
+    color: #F8FBFB;
+  }
+
+  .metric-item {
+    transition: transform 280ms var(--ease-expo);
+  }
+
+  .metric-item:hover {
+    transform: translateY(-4px);
+  }
+
+  .scope-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px -8px rgba(23, 31, 34, 0.20);
+  }
+}
+
+/* Mobile & Tablet 3D proportions */
+@media (max-width: 900px) {
+  .project-card,
+  .cap-panel,
+  .pipeline-step,
+  .advisory-list,
+  .contact-panel,
+  .about-portrait-wrap,
+  .page-hero-meta,
+  .pinned-step,
+  .pinned-media-stage,
+  .spec-card,
+  .arch-node,
+  .objective-card,
+  .gallery-card,
+  .outcome-panel,
+  .report-toc,
+  .lab-banner,
+  .next-page-portal {
+    border-radius: 20px;
+  }
+
+  .project-card .project-media {
+    margin: 10px 10px 0;
+    border-radius: 14px;
+  }
+
+  .project-card--full .project-media {
+    margin: 10px 10px 0;
+    height: auto;
+  }
+
+  .project-card .project-body {
+    padding: 18px 20px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::before,
+  .nav-cta::before,
+  .project-card::after,
+  .cap-panel::after,
+  .pipeline-step::after,
+  .spec-card::after,
+  .arch-node::after,
+  .objective-card::after,
+  .gallery-card::after,
+  .contact-panel::after,
+  .about-portrait-wrap::after,
+  .page-hero-meta::after,
+  .next-page-portal::after,
+  .pinned-media-stage::after {
+    display: none !important;
+  }
+
+  .project-card,
+  .cap-panel,
+  .pipeline-step,
+  .spec-card,
+  .arch-node,
+  .objective-card,
+  .gallery-card,
+  .contact-panel,
+  .about-portrait-wrap,
+  .page-hero-meta,
+  .next-page-portal,
+  .pinned-media-stage,
+  .cap-list li,
+  .timeline-item,
+  .metric-item,
+  .tech-tag,
+  .advisory-trigger .project-title {
+    transform: none !important;
+    transition: none !important;
   }
 }
 

@@ -303,6 +303,9 @@
             }
           },
           onUpdate: (self) => {
+            if (document.body) {
+              document.body.classList.toggle('is-in-pinned', Boolean(self.isActive));
+            }
             const p = self.progress;
             if (progressFill) window.gsap.set(progressFill, { scaleX: p });
             const curTime = p * masterTl.duration();
@@ -439,7 +442,111 @@
     });
   }
 
+  // Pointer-tracked 3D card tilt, glass glare & magnetic pill pulls (desktop fine pointer only)
+  const hoverBound = new WeakSet();
+  const hoverCleanups = [];
+
+  function initInteractiveHoverEffects() {
+    if (!hasGsap || cfg.device.prefersReducedMotion || cfg.device.isCoarsePointer) return;
+
+    const tiltSelector = [
+      '.project-card',
+      '.cap-panel',
+      '.pipeline-step',
+      '.spec-card',
+      '.arch-node',
+      '.objective-card',
+      '.gallery-card',
+      '.contact-panel',
+      '.about-portrait-wrap',
+      '.page-hero-meta',
+      '.next-page-portal',
+      '.pinned-media-stage',
+    ].join(', ');
+
+    document.querySelectorAll(tiltSelector).forEach((card) => {
+      if (hoverBound.has(card)) return;
+      hoverBound.add(card);
+
+      const isWide =
+        card.classList.contains('project-card--wide') ||
+        card.classList.contains('project-card--full') ||
+        card.classList.contains('cap-panel') ||
+        card.classList.contains('contact-panel') ||
+        card.classList.contains('next-page-portal');
+      const maxTilt = isWide ? 2.4 : 4.2;
+      const liftY = isWide ? -4 : -7;
+
+      const rotXTo = window.gsap.quickTo(card, 'rotateX', { duration: 0.42, ease: 'power3.out' });
+      const rotYTo = window.gsap.quickTo(card, 'rotateY', { duration: 0.42, ease: 'power3.out' });
+      const yTo = window.gsap.quickTo(card, 'y', { duration: 0.42, ease: 'power3.out' });
+
+      window.gsap.set(card, { transformPerspective: 1100, transformOrigin: 'center center' });
+
+      const onMove = (e) => {
+        if (card.hasAttribute('data-reveal') && !card.classList.contains('is-revealed')) return;
+        const rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+        card.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+        rotYTo((px - 0.5) * 2 * maxTilt);
+        rotXTo((0.5 - py) * 2 * maxTilt);
+        yTo(liftY);
+      };
+
+      const onReset = () => {
+        rotXTo(0);
+        rotYTo(0);
+        yTo(0);
+      };
+
+      card.addEventListener('pointermove', onMove, { passive: true });
+      card.addEventListener('pointerleave', onReset, { passive: true });
+      card.addEventListener('blur', onReset, true);
+      hoverCleanups.push(() => {
+        card.removeEventListener('pointermove', onMove);
+        card.removeEventListener('pointerleave', onReset);
+        card.removeEventListener('blur', onReset, true);
+      });
+    });
+
+    const magSelector = '.btn-primary, .btn-outline, .nav-cta, .pinned-step-btn, .scope-pill, .social-btn, .scroll-orb';
+    document.querySelectorAll(magSelector).forEach((el) => {
+      if (hoverBound.has(el)) return;
+      hoverBound.add(el);
+
+      const xTo = window.gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' });
+      const yTo = window.gsap.quickTo(el, 'y', { duration: 0.35, ease: 'power3.out' });
+      const strength = el.classList.contains('scroll-orb') ? 7 : 4;
+
+      const onMove = (e) => {
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        xTo(px * strength * 2);
+        yTo(py * strength * 2);
+      };
+
+      const onLeave = () => {
+        xTo(0);
+        yTo(0);
+      };
+
+      el.addEventListener('pointermove', onMove, { passive: true });
+      el.addEventListener('pointerleave', onLeave, { passive: true });
+      hoverCleanups.push(() => {
+        el.removeEventListener('pointermove', onMove);
+        el.removeEventListener('pointerleave', onLeave);
+      });
+    });
+  }
+
   initPinnedSections();
+  initInteractiveHoverEffects();
+  window.addEventListener('ae:cms-updated', initInteractiveHoverEffects);
 
   // Clean up listeners, ticker callback, ScrollTrigger & Lenis on page exit
   function destroy() {
@@ -447,6 +554,9 @@
     destroyed = true;
     if (refreshTimer) window.clearTimeout(refreshTimer);
     if (classObserver) classObserver.disconnect();
+    window.removeEventListener('ae:cms-updated', initInteractiveHoverEffects);
+    hoverCleanups.forEach((fn) => fn());
+    hoverCleanups.length = 0;
     if (pinnedMM && typeof pinnedMM.revert === 'function') pinnedMM.revert();
     if (hasGsap) window.gsap.ticker.remove(tickUnified);
     if (fallbackRaf !== null) window.cancelAnimationFrame(fallbackRaf);
