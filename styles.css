@@ -6014,6 +6014,425 @@ pre,
   font-weight: 600;
 }
 
+/* ==========================================================================
+   21. PINNED WORKFLOW SECTION (GSAP SCROLLTRIGGER)
+   Progressive fallback: stacked cards by default; pinned deck when active
+   ========================================================================== */
+.pinned-section {
+  position: relative;
+  width: 100%;
+  background: var(--bg);
+}
+
+.pinned-viewport {
+  width: 100%;
+  padding: clamp(68px, 10vh, 112px) 0;
+}
+
+.pinned-shell {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 4vh, 40px);
+}
+
+.pinned-top-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.pinned-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin-top: 8px;
+}
+
+.pinned-counter {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Fallback layout (no JS / reduced motion): all 4 cards visible in a clean grid */
+.pinned-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.pinned-copy-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pinned-step {
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.pinned-step-tag {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.pinned-step-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.pinned-step-desc {
+  font-family: var(--font-ui);
+  font-size: clamp(0.92rem, 1.15vw, 1.02rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+  max-width: 52ch;
+}
+
+.pinned-spec-list {
+  list-style: none;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.pinned-spec-list li {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-ui);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pinned-spec-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.pinned-media-stage {
+  display: none;
+}
+
+.pinned-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pinned-progress-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.pinned-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform-origin: left center;
+  transform: scaleX(1);
+  will-change: transform;
+}
+
+.pinned-step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pinned-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms var(--ease-expo);
+}
+
+.pinned-step-btn:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.pinned-step-btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.pinned-step-btn.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg-elevated);
+}
+
+.pinned-step-num {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
+}
+
+/* Active GSAP ScrollTrigger Pinned Mode */
+.pinned-section.is-pinned-ready .pinned-viewport {
+  min-height: 100svh;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 84px 0 34px;
+  overflow: hidden;
+}
+
+.pinned-section.is-pinned-ready .pinned-shell {
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+  gap: clamp(16px, 2.6vh, 30px);
+}
+
+.pinned-section.is-pinned-ready .pinned-grid {
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(24px, 3.8vw, 56px);
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+}
+
+.pinned-section.is-pinned-ready .pinned-copy-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  min-height: 300px;
+}
+
+.pinned-section.is-pinned-ready .pinned-step {
+  grid-area: 1 / 1;
+  padding: clamp(22px, 2.8vw, 34px);
+  will-change: transform, opacity, clip-path;
+}
+
+.pinned-section.is-pinned-ready .pinned-step:not(.is-step-active) {
+  pointer-events: none;
+}
+
+.pinned-section.is-pinned-ready .pinned-media-stage {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: min(52vh, 460px);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lift);
+}
+
+.pinned-media-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  will-change: transform, opacity, clip-path;
+}
+
+.pinned-media-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.pinned-media-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  max-width: calc(100% - 28px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.pinned-section.is-pinned-ready .pinned-progress-fill {
+  transform: scaleX(0);
+}
+
+@media (max-width: 1024px) {
+  .pinned-section.is-pinned-ready .pinned-viewport {
+    padding: max(20px, env(safe-area-inset-top, 0px)) 0 88px;
+  }
+}
+
+@media (max-width: 900px) {
+  .pinned-copy-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-viewport {
+    padding: max(18px, env(safe-area-inset-top, 0px)) 0 84px;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-shell {
+    gap: 14px;
+  }
+
+  .pinned-heading {
+    font-size: clamp(1.38rem, 5.2vw, 1.85rem);
+    margin-top: 4px;
+  }
+
+  .pinned-counter {
+    font-size: 0.78rem;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    align-content: center;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-media-stage {
+    order: -1;
+    aspect-ratio: 16 / 9;
+    max-height: 26svh;
+    border-radius: 14px;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-copy-stage {
+    min-height: 205px;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-step {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .pinned-step-title {
+    font-size: 1.32rem;
+  }
+
+  .pinned-step-desc {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .pinned-spec-list li {
+    padding: 7px 0;
+    font-size: 0.82rem;
+  }
+
+  .pinned-step-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .pinned-step-btn {
+    justify-content: center;
+    padding: 7px 6px;
+    font-size: 0.72rem;
+    gap: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pinned-step-num {
+    display: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .pinned-section.is-pinned-ready .pinned-media-stage {
+    max-height: 23svh;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-spec-list li:nth-child(3) {
+    display: none;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-copy-stage {
+    min-height: 175px;
+  }
+
+  .pinned-media-caption {
+    left: 10px;
+    bottom: 10px;
+    font-size: 0.68rem;
+    padding: 5px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pinned-section.is-pinned-ready .pinned-viewport {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-copy-stage {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-step {
+    grid-area: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    pointer-events: auto !important;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-media-stage {
+    display: none !important;
+  }
+}
+
 /* Lenis smooth scroll base integration */
 html.lenis,
 html.lenis body {
