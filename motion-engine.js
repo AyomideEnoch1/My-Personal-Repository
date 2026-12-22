@@ -221,62 +221,41 @@
   window.addEventListener('load', refresh, { passive: true });
   window.addEventListener('ae:cms-updated', refresh);
 
-  // ScrollTrigger pinned sections (desktop + mobile + reduced-motion via gsap.matchMedia)
+  // ScrollTrigger pinned workflow section (desktop + mobile + reduced-motion via gsap.matchMedia)
   let pinnedMM = null;
-  const pinnedBound = new WeakSet();
-  const activePinnedSet = new Set();
-
-  function initPinnedSections(forceRebuild = false) {
+  function initPinnedSections() {
     if (!hasGsap || !hasST) return;
-    const pinnedEls = Array.from(document.querySelectorAll('.pinned-section'));
-    if (!pinnedEls.length) return;
+    const pinnedEl = document.getElementById('process-pinned');
+    if (!pinnedEl) return;
 
-    const needsBuild =
-      forceRebuild ||
-      pinnedEls.some((el) => !pinnedBound.has(el) || el.dataset.pinnedDirty === '1');
-    if (!needsBuild) return;
+    const steps = Array.from(pinnedEl.querySelectorAll('.pinned-step'));
+    const mediaSlides = Array.from(pinnedEl.querySelectorAll('.pinned-media-slide'));
+    const stepBtns = Array.from(pinnedEl.querySelectorAll('.pinned-step-btn'));
+    const progressFill = document.getElementById('pinned-progress-fill');
+    const counterEl = document.getElementById('pinned-counter');
+    if (!steps.length) return;
 
-    if (pinnedMM && typeof pinnedMM.revert === 'function') {
-      pinnedMM.revert();
-      pinnedMM = null;
+    let activeIdx = -1;
+    function setActiveUI(idx) {
+      if (idx === activeIdx) return;
+      activeIdx = idx;
+      if (counterEl) counterEl.textContent = `Step ${idx + 1} of ${steps.length}`;
+      stepBtns.forEach((btn, i) => {
+        const isActive = i === idx;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+      });
+      steps.forEach((step, i) => {
+        const isActive = i === idx;
+        step.classList.toggle('is-step-active', isActive);
+        step.setAttribute('aria-hidden', String(!isActive));
+      });
+      mediaSlides.forEach((slide, i) => {
+        slide.classList.toggle('is-slide-active', i === idx);
+      });
     }
-    activePinnedSet.clear();
-    if (document.body) document.body.classList.remove('is-in-pinned');
 
-    function syncBodyPinnedState() {
-      if (document.body) {
-        document.body.classList.toggle('is-in-pinned', activePinnedSet.size > 0);
-      }
-    }
-
-    function bindPinnedInstance(pinnedEl, { isMobile }) {
-      const steps = Array.from(pinnedEl.querySelectorAll('.pinned-step'));
-      const mediaSlides = Array.from(pinnedEl.querySelectorAll('.pinned-media-slide'));
-      const stepBtns = Array.from(pinnedEl.querySelectorAll('.pinned-step-btn'));
-      const progressFill = pinnedEl.querySelector('.pinned-progress-fill');
-      const counterEl = pinnedEl.querySelector('.pinned-counter');
-      if (!steps.length) return () => {};
-
-      let activeIdx = -1;
-      function setActiveUI(idx) {
-        if (idx === activeIdx) return;
-        activeIdx = idx;
-        if (counterEl) counterEl.textContent = `Step ${idx + 1} of ${steps.length}`;
-        stepBtns.forEach((btn, i) => {
-          const isActive = i === idx;
-          btn.classList.toggle('is-active', isActive);
-          btn.setAttribute('aria-selected', String(isActive));
-        });
-        steps.forEach((step, i) => {
-          const isActive = i === idx;
-          step.classList.toggle('is-step-active', isActive);
-          step.setAttribute('aria-hidden', String(!isActive));
-        });
-        mediaSlides.forEach((slide, i) => {
-          slide.classList.toggle('is-slide-active', i === idx);
-        });
-      }
-
+    function buildPinnedTimeline({ isMobile }) {
       pinnedEl.classList.add('is-pinned-ready');
       activeIdx = -1;
 
@@ -319,20 +298,14 @@
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onToggle: (self) => {
-            if (self.isActive) {
-              activePinnedSet.add(pinnedEl);
-            } else {
-              activePinnedSet.delete(pinnedEl);
+            if (document.body) {
+              document.body.classList.toggle('is-in-pinned', Boolean(self.isActive));
             }
-            syncBodyPinnedState();
           },
           onUpdate: (self) => {
-            if (self.isActive) {
-              activePinnedSet.add(pinnedEl);
-            } else {
-              activePinnedSet.delete(pinnedEl);
+            if (document.body) {
+              document.body.classList.toggle('is-in-pinned', Boolean(self.isActive));
             }
-            syncBodyPinnedState();
             const p = self.progress;
             if (progressFill) window.gsap.set(progressFill, { scaleX: p });
             const curTime = p * masterTl.duration();
@@ -434,58 +407,38 @@
       return () => {
         cleanups.forEach((fn) => fn());
         pinnedEl.classList.remove('is-pinned-ready');
-        activePinnedSet.delete(pinnedEl);
-        syncBodyPinnedState();
+        if (document.body) document.body.classList.remove('is-in-pinned');
       };
     }
 
-    pinnedEls.forEach((el) => {
-      delete el.dataset.pinnedDirty;
-      pinnedBound.add(el);
-    });
-
     pinnedMM = window.gsap.matchMedia();
 
-    pinnedMM.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () => {
-      const teardowns = pinnedEls.map((el) => bindPinnedInstance(el, { isMobile: false }));
-      return () => teardowns.forEach((fn) => fn());
-    });
+    pinnedMM.add('(min-width: 901px) and (prefers-reduced-motion: no-preference)', () =>
+      buildPinnedTimeline({ isMobile: false })
+    );
 
-    pinnedMM.add('(max-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
-      const teardowns = pinnedEls.map((el) => bindPinnedInstance(el, { isMobile: true }));
-      return () => teardowns.forEach((fn) => fn());
-    });
+    pinnedMM.add('(max-width: 900px) and (prefers-reduced-motion: no-preference)', () =>
+      buildPinnedTimeline({ isMobile: true })
+    );
 
     pinnedMM.add('(prefers-reduced-motion: reduce)', () => {
-      const teardowns = pinnedEls.map((pinnedEl) => {
-        const steps = Array.from(pinnedEl.querySelectorAll('.pinned-step'));
-        const stepBtns = Array.from(pinnedEl.querySelectorAll('.pinned-step-btn'));
-        const progressFill = pinnedEl.querySelector('.pinned-progress-fill');
-        const counterEl = pinnedEl.querySelector('.pinned-counter');
-        pinnedEl.classList.remove('is-pinned-ready');
-        steps.forEach((step) => {
-          window.gsap.set(step, { clearProps: 'all' });
-          step.removeAttribute('aria-hidden');
-        });
-        if (progressFill) window.gsap.set(progressFill, { scaleX: 1 });
-        const cleanups = stepBtns.map((btn, idx) => {
-          const handler = () => {
-            const target = steps[idx];
-            if (!target) return;
-            scrollTo(target, { offset: -84, immediate: true });
-            if (counterEl) counterEl.textContent = `Step ${idx + 1} of ${steps.length}`;
-            stepBtns.forEach((b, i) => {
-              const isActive = i === idx;
-              b.classList.toggle('is-active', isActive);
-              b.setAttribute('aria-selected', String(isActive));
-            });
-          };
-          btn.addEventListener('click', handler);
-          return () => btn.removeEventListener('click', handler);
-        });
-        return () => cleanups.forEach((fn) => fn());
+      pinnedEl.classList.remove('is-pinned-ready');
+      steps.forEach((step) => {
+        window.gsap.set(step, { clearProps: 'all' });
+        step.removeAttribute('aria-hidden');
       });
-      return () => teardowns.forEach((fn) => fn());
+      if (progressFill) window.gsap.set(progressFill, { scaleX: 1 });
+      const cleanups = stepBtns.map((btn, idx) => {
+        const handler = () => {
+          const target = steps[idx];
+          if (!target) return;
+          scrollTo(target, { offset: -84, immediate: true });
+          setActiveUI(idx);
+        };
+        btn.addEventListener('click', handler);
+        return () => btn.removeEventListener('click', handler);
+      });
+      return () => cleanups.forEach((fn) => fn());
     });
   }
 
@@ -591,15 +544,9 @@
     });
   }
 
-  function handleCmsUpdated() {
-    initPinnedSections(false);
-    initInteractiveHoverEffects();
-    refresh();
-  }
-
-  initPinnedSections(false);
+  initPinnedSections();
   initInteractiveHoverEffects();
-  window.addEventListener('ae:cms-updated', handleCmsUpdated);
+  window.addEventListener('ae:cms-updated', initInteractiveHoverEffects);
 
   // Clean up listeners, ticker callback, ScrollTrigger & Lenis on page exit
   function destroy() {
@@ -607,7 +554,7 @@
     destroyed = true;
     if (refreshTimer) window.clearTimeout(refreshTimer);
     if (classObserver) classObserver.disconnect();
-    window.removeEventListener('ae:cms-updated', handleCmsUpdated);
+    window.removeEventListener('ae:cms-updated', initInteractiveHoverEffects);
     hoverCleanups.forEach((fn) => fn());
     hoverCleanups.length = 0;
     if (pinnedMM && typeof pinnedMM.revert === 'function') pinnedMM.revert();
@@ -635,7 +582,6 @@
     stop,
     start,
     refresh,
-    rebuildPinned: () => initPinnedSections(true),
     addTick,
     removeTick,
     destroy,

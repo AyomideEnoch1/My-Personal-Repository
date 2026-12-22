@@ -6340,91 +6340,6 @@ pre,
   color: var(--ink);
 }
 
-/* Sculptural Carbon-Teal diagnostic slide for text/process pinned sections */
-.pinned-visual-slide {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: clamp(20px, 2.8vw, 34px);
-  background: linear-gradient(145deg, #171F22 0%, #202E33 58%, #2A3B42 100%);
-  color: #F8FBFB;
-}
-
-.pinned-visual-badge {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  max-width: 100%;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(193, 209, 207, 0.14);
-  border: 1px solid rgba(193, 209, 207, 0.24);
-  color: #C1D1CF;
-  font-family: var(--font-ui);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.pinned-visual-body {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.pinned-visual-metric {
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.8vw, 2.35rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  color: #F8FBFB;
-}
-
-.pinned-visual-sub {
-  font-family: var(--font-ui);
-  font-size: clamp(0.84rem, 1.05vw, 0.94rem);
-  line-height: 1.5;
-  color: #C1D1CF;
-  max-width: 40ch;
-}
-
-.pinned-visual-rows {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border-top: 1px solid rgba(193, 209, 207, 0.18);
-  padding-top: 14px;
-}
-
-.pinned-visual-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
-}
-
-.pinned-visual-row span:first-child {
-  color: #93A8AE;
-}
-
-.pinned-visual-row span:last-child {
-  color: #F8FBFB;
-  font-weight: 600;
-  text-align: right;
-}
-
-.pinned-step-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 4px;
-}
-
 .pinned-section.is-pinned-ready .pinned-progress-fill {
   transform: scaleX(0);
 }
@@ -6482,27 +6397,8 @@ body.is-in-pinned .scroll-indicator {
   }
 
   .pinned-section.is-pinned-ready .pinned-step {
-    padding: 16px 18px;
+    padding: 18px;
     gap: 10px;
-  }
-
-  .pinned-visual-slide {
-    padding: 14px 16px;
-    gap: 6px;
-    justify-content: center;
-  }
-
-  .pinned-visual-metric {
-    font-size: clamp(1.15rem, 4.6vw, 1.45rem);
-  }
-
-  .pinned-visual-sub {
-    font-size: 0.82rem;
-    line-height: 1.4;
-  }
-
-  .pinned-visual-rows {
-    display: none;
   }
 
   .pinned-step-title {
@@ -6521,21 +6417,8 @@ body.is-in-pinned .scroll-indicator {
 
   .pinned-step-nav {
     display: grid;
-    grid-template-columns: repeat(var(--pinned-cols, 4), minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
-  }
-
-  .pinned-step-nav[data-cols="5"],
-  .pinned-step-nav[data-cols="6"] {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .pinned-step-nav[data-cols="5"] .pinned-step-btn,
-  .pinned-step-nav[data-cols="6"] .pinned-step-btn {
-    flex: 1 1 calc(33.33% - 6px);
-    min-width: 82px;
   }
 
   .pinned-step-btn {
@@ -6571,13 +6454,6 @@ body.is-in-pinned .scroll-indicator {
     bottom: 10px;
     font-size: 0.68rem;
     padding: 5px 10px;
-  }
-}
-
-@media (max-width: 420px) {
-  .pinned-step-nav[data-cols="5"] .pinned-step-btn,
-  .pinned-step-nav[data-cols="6"] .pinned-step-btn {
-    flex: 1 1 calc(50% - 6px);
   }
 }
 
@@ -7417,9 +7293,7 @@ section.page-hero {
 
 /* 1. Glacier Mist Band (#C1D1CF — Swatch 2) */
 #capabilities,
-#work-pinned,
 #advisories,
-#engagement-pinned,
 #brief,
 #stack {
   background-color: #C1D1CF;
@@ -7429,11 +7303,7 @@ section.page-hero {
 }
 
 #capabilities .section-kicker,
-#work-pinned .section-kicker,
-#work-pinned .pinned-counter,
 #advisories .section-kicker,
-#engagement-pinned .section-kicker,
-#engagement-pinned .pinned-counter,
 #brief .section-kicker,
 #stack .section-kicker {
   color: #2D4147;
@@ -7450,37 +7320,8 @@ section.page-hero {
   color: #3D4B4E;
 }
 
-#work-pinned .pinned-progress-track,
-#engagement-pinned .pinned-progress-track {
-  background: rgba(23, 31, 34, 0.16);
-}
-
-#work-pinned .pinned-step-btn,
-#engagement-pinned .pinned-step-btn {
-  background: rgba(248, 251, 251, 0.84);
-  border-color: rgba(23, 31, 34, 0.14);
-  color: #243338;
-}
-
-#work-pinned .pinned-step-btn:hover,
-#engagement-pinned .pinned-step-btn:hover {
-  background: #F8FBFB;
-  border-color: rgba(23, 31, 34, 0.28);
-  color: #171F22;
-}
-
-#work-pinned .pinned-step-btn.is-active,
-#engagement-pinned .pinned-step-btn.is-active {
-  background: #171F22;
-  border-color: #171F22;
-  color: #F8FBFB;
-}
-
 /* 2. Carbon-Teal Obsidian Band (#171F22 — Swatch 5) */
-#process-pinned,
-#methodology,
-#lifecycle-pinned,
-#career-pinned {
+#process-pinned {
   background-color: #171F22;
   background-image: linear-gradient(160deg, #171F22 0%, #1E2A2E 58%, #141B1E 100%);
   border-top: 1px solid rgba(193, 209, 207, 0.14);
@@ -7488,91 +7329,54 @@ section.page-hero {
 }
 
 #process-pinned .section-kicker,
-#process-pinned .pinned-counter,
-#methodology .section-kicker,
-#methodology .pinned-counter,
-#lifecycle-pinned .section-kicker,
-#lifecycle-pinned .pinned-counter,
-#career-pinned .section-kicker,
-#career-pinned .pinned-counter {
+#process-pinned .pinned-counter {
   color: #C1D1CF;
 }
 
-#process-pinned .pinned-heading,
-#methodology .pinned-heading,
-#lifecycle-pinned .pinned-heading,
-#career-pinned .pinned-heading {
+#process-pinned .pinned-heading {
   color: #F8FBFB;
 }
 
-#process-pinned .pinned-step,
-#methodology .pinned-step,
-#lifecycle-pinned .pinned-step,
-#career-pinned .pinned-step {
+#process-pinned .pinned-step {
   background: #F8FBFB;
   color: #171F22;
   border-color: rgba(255, 255, 255, 0.85);
   box-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.52);
 }
 
-#process-pinned .pinned-media-stage,
-#methodology .pinned-media-stage,
-#lifecycle-pinned .pinned-media-stage,
-#career-pinned .pinned-media-stage {
+#process-pinned .pinned-media-stage {
   border-color: rgba(193, 209, 207, 0.24);
   background: #233237;
   box-shadow: 0 24px 52px -18px rgba(0, 0, 0, 0.56);
 }
 
-#process-pinned .pinned-visual-slide,
-#methodology .pinned-visual-slide,
-#lifecycle-pinned .pinned-visual-slide,
-#career-pinned .pinned-visual-slide {
-  background: linear-gradient(145deg, #233237 0%, #2D3F45 100%);
-}
-
-#process-pinned .pinned-progress-track,
-#methodology .pinned-progress-track,
-#lifecycle-pinned .pinned-progress-track,
-#career-pinned .pinned-progress-track {
+#process-pinned .pinned-progress-track {
   background: rgba(193, 209, 207, 0.20);
 }
 
-#process-pinned .pinned-progress-fill,
-#methodology .pinned-progress-fill,
-#lifecycle-pinned .pinned-progress-fill,
-#career-pinned .pinned-progress-fill {
+#process-pinned .pinned-progress-fill {
   background: linear-gradient(90deg, #748B91 0%, #C1D1CF 100%);
 }
 
-#process-pinned .pinned-step-btn,
-#methodology .pinned-step-btn,
-#lifecycle-pinned .pinned-step-btn,
-#career-pinned .pinned-step-btn {
+#process-pinned .pinned-step-btn {
   background: rgba(193, 209, 207, 0.10);
   border-color: rgba(193, 209, 207, 0.22);
   color: #C1D1CF;
 }
 
-#process-pinned .pinned-step-btn:hover,
-#methodology .pinned-step-btn:hover,
-#lifecycle-pinned .pinned-step-btn:hover,
-#career-pinned .pinned-step-btn:hover {
+#process-pinned .pinned-step-btn:hover {
   background: rgba(193, 209, 207, 0.20);
   border-color: rgba(193, 209, 207, 0.38);
   color: #F8FBFB;
 }
 
-#process-pinned .pinned-step-btn.is-active,
-#methodology .pinned-step-btn.is-active,
-#lifecycle-pinned .pinned-step-btn.is-active,
-#career-pinned .pinned-step-btn.is-active {
+#process-pinned .pinned-step-btn.is-active {
   background: #F8FBFB;
   border-color: #F8FBFB;
   color: #171F22;
 }
 
-/* 4. Mineral Sage-Stone & Graphite Soft Bands (#666B64 & #636467) */
+/* 3. Mineral Sage-Stone & Graphite Soft Bands (#666B64 & #636467) */
 #security {
   background-color: #DDE2DC;
   background-image: linear-gradient(180deg, #E2E6E1 0%, #D9DED8 100%);
@@ -7591,35 +7395,15 @@ footer.site-footer {
   border-top: 1px solid rgba(99, 100, 103, 0.14);
 }
 
-/* Breathing room above light minimalist .metrics-strip after Steel Slate band */
+/* Breathing room above light minimalist .metrics-strip after dark pinned band */
 #metrics {
   padding-top: clamp(56px, 7vw, 88px) !important;
 }
 
 /* ==========================================================================
-   25. LARGE-SCREEN HORIZONTAL COLUMN REVERSAL
-   Home Hero (>1024px): Portrait on left, text on right
-   Pinned Sections (>=901px): Media/visual panel on left, text card on right
+   25. LARGE-SCREEN PINNED SECTION COLUMN ORDER
+   Home #process-pinned (>=901px): Media panel on left, text card on right
    ========================================================================== */
-
-@media (min-width: 1025px) {
-  .hero-sticky {
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  }
-
-  .hero-right-col {
-    order: -1;
-  }
-
-  .hero-left-col {
-    order: 1;
-  }
-
-  .aperture-frame {
-    left: 0;
-    right: auto;
-  }
-}
 
 @media (min-width: 901px) {
   .pinned-section.is-pinned-ready .pinned-grid {

@@ -536,107 +536,32 @@
 
     const methSec = document.getElementById('methodology');
     if (methSec && s.pipelineHeader) {
-      if (methSec.classList.contains('pinned-section')) {
-        setText('.pinned-top-bar .section-kicker', s.pipelineHeader.kicker, methSec);
-        const hText = `${s.pipelineHeader.titleMain || ''}${s.pipelineHeader.titleMuted || ''}`.trim();
-        if (hText) setText('.pinned-heading', hText, methSec);
-      } else {
-        const hdr = methSec.querySelector('.section-header-row');
-        if (hdr) {
-          setText('.section-kicker', s.pipelineHeader.kicker, hdr);
-          setAccentHeading(
-            hdr.querySelector('.section-title'),
-            s.pipelineHeader.titleMain,
-            s.pipelineHeader.titleMuted,
-            '',
-            'text-muted'
-          );
-        }
+      const hdr = methSec.querySelector('.section-header-row');
+      if (hdr) {
+        setText('.section-kicker', s.pipelineHeader.kicker, hdr);
+        setAccentHeading(
+          hdr.querySelector('.section-title'),
+          s.pipelineHeader.titleMain,
+          s.pipelineHeader.titleMuted,
+          '',
+          'text-muted'
+        );
       }
     }
 
-    if (methSec && methSec.classList.contains('pinned-section') && Array.isArray(s.pipeline)) {
-      const pSteps = Array.from(methSec.querySelectorAll('.pinned-step'));
-      const pSlides = Array.from(methSec.querySelectorAll('.pinned-media-slide'));
-      const pBtns = Array.from(methSec.querySelectorAll('.pinned-step-btn'));
-      if (pSteps.length === s.pipeline.length && s.pipeline.length > 0) {
-        s.pipeline.forEach((step, idx) => {
-          setText('.pinned-step-tag', step.kicker || '', pSteps[idx]);
-          setText('.pinned-step-title', step.title || '', pSteps[idx]);
-          setText('.pinned-step-desc', step.desc || '', pSteps[idx]);
-          if (pSlides[idx]) {
-            setText('.pinned-visual-badge', `Stage ${String(idx + 1).padStart(2, '0')}`, pSlides[idx]);
-            setText('.pinned-visual-metric', step.title || '', pSlides[idx]);
-          }
-          if (pBtns[idx]) {
-            const labelSpan = pBtns[idx].querySelector('span:last-child');
-            if (labelSpan) labelSpan.textContent = step.kicker || step.title || `Step ${idx + 1}`;
-          }
-        });
-      } else if (s.pipeline.length > 0) {
-        const copyStage = methSec.querySelector('.pinned-copy-stage');
-        const mediaStage = methSec.querySelector('.pinned-media-stage');
-        const navWrap = methSec.querySelector('.pinned-step-nav');
-        if (copyStage && mediaStage && navWrap) {
-          copyStage.textContent = '';
-          mediaStage.textContent = '';
-          navWrap.textContent = '';
-          navWrap.style.setProperty('--pinned-cols', String(Math.min(s.pipeline.length, 4)));
-          navWrap.setAttribute('data-cols', String(s.pipeline.length));
-          s.pipeline.forEach((step, idx) => {
-            const isFirst = idx === 0;
-            const art = el('article', isFirst ? 'pinned-step is-step-active' : 'pinned-step');
-            art.dataset.stepIndex = String(idx);
-            art.setAttribute('role', 'tabpanel');
-            art.id = `sec-pinned-panel-${idx}`;
-            art.setAttribute('aria-labelledby', `sec-pinned-tab-${idx}`);
-            art.appendChild(el('span', 'pinned-step-tag', step.kicker || ''));
-            art.appendChild(el('h3', 'pinned-step-title', step.title || ''));
-            art.appendChild(el('p', 'pinned-step-desc', step.desc || ''));
-            copyStage.appendChild(art);
-
-            const slide = el(
-              'div',
-              isFirst ? 'pinned-media-slide pinned-visual-slide is-slide-active' : 'pinned-media-slide pinned-visual-slide'
-            );
-            slide.dataset.stepIndex = String(idx);
-            slide.appendChild(el('span', 'pinned-visual-badge', `Stage ${String(idx + 1).padStart(2, '0')}`));
-            const vBody = el('div', 'pinned-visual-body');
-            vBody.appendChild(el('div', 'pinned-visual-metric', step.title || ''));
-            vBody.appendChild(el('p', 'pinned-visual-sub', step.desc || ''));
-            slide.appendChild(vBody);
-            mediaStage.appendChild(slide);
-
-            const btn = el('button', isFirst ? 'pinned-step-btn is-active' : 'pinned-step-btn');
-            btn.type = 'button';
-            btn.id = `sec-pinned-tab-${idx}`;
-            btn.dataset.stepTarget = String(idx);
-            btn.setAttribute('role', 'tab');
-            btn.setAttribute('aria-selected', String(isFirst));
-            btn.setAttribute('aria-controls', `sec-pinned-panel-${idx}`);
-            btn.appendChild(el('span', 'pinned-step-num', String(idx + 1)));
-            btn.appendChild(el('span', '', step.kicker || `Step ${idx + 1}`));
-            navWrap.appendChild(btn);
-          });
-          setText('.pinned-counter', `Step 1 of ${s.pipeline.length}`, methSec);
-          methSec.dataset.pinnedDirty = '1';
-        }
-      }
-    } else {
-      const pipeGrid = document.querySelector('.pipeline-grid');
-      if (pipeGrid && Array.isArray(s.pipeline)) {
-        pipeGrid.textContent = '';
-        s.pipeline.forEach((step, idx) => {
-          const card = el('div', 'pipeline-step is-step-lit');
-          card.setAttribute('data-reveal', 'up');
-          card.setAttribute('data-delay', String(idx * 80));
-          card.classList.add('is-revealed');
-          card.appendChild(el('span', 'section-kicker is-revealed', step.kicker || ''));
-          card.appendChild(el('h3', 'project-title', step.title || ''));
-          card.appendChild(el('p', 'project-desc', step.desc || ''));
-          pipeGrid.appendChild(card);
-        });
-      }
+    const pipeGrid = document.querySelector('.pipeline-grid');
+    if (pipeGrid && Array.isArray(s.pipeline)) {
+      pipeGrid.textContent = '';
+      s.pipeline.forEach((step, idx) => {
+        const card = el('div', 'pipeline-step is-step-lit');
+        card.setAttribute('data-reveal', 'up');
+        card.setAttribute('data-delay', String(idx * 80));
+        card.classList.add('is-revealed');
+        card.appendChild(el('span', 'section-kicker is-revealed', step.kicker || ''));
+        card.appendChild(el('h3', 'project-title', step.title || ''));
+        card.appendChild(el('p', 'project-desc', step.desc || ''));
+        pipeGrid.appendChild(card);
+      });
     }
 
     const advSec = document.getElementById('advisories');
@@ -716,7 +641,7 @@
 
     const profileCol = document.querySelector('#profile .about-grid > div:nth-child(2)');
     if (profileCol) {
-      const storyBlock = document.getElementById('about-story') || profileCol.children[0];
+      const storyBlock = profileCol.children[0];
       if (storyBlock && a.story) {
         setText('.section-kicker', a.story.kicker, storyBlock);
         setAccentHeading(
@@ -735,88 +660,6 @@
         });
       }
 
-      const stackGrid = profileCol.querySelector('.cap-grid');
-      if (stackGrid && Array.isArray(a.stacks)) {
-        hydrateCapPanels(stackGrid, a.stacks);
-        stackGrid.querySelectorAll('.cap-panel').forEach((p) => {
-          p.style.padding = '26px';
-        });
-      }
-    }
-
-    const careerSec = document.getElementById('career-pinned');
-    if (careerSec) {
-      if (a.timelineKicker) setText('.pinned-top-bar .section-kicker', a.timelineKicker, careerSec);
-      if (Array.isArray(a.timeline) && a.timeline.length > 0) {
-        const cSteps = Array.from(careerSec.querySelectorAll('.pinned-step'));
-        const cSlides = Array.from(careerSec.querySelectorAll('.pinned-media-slide'));
-        const cBtns = Array.from(careerSec.querySelectorAll('.pinned-step-btn'));
-        if (cSteps.length === a.timeline.length) {
-          a.timeline.forEach((item, idx) => {
-            setText('.pinned-step-tag', item.year || '', cSteps[idx]);
-            setText('.pinned-step-title', item.title || '', cSteps[idx]);
-            setText('.pinned-step-desc', item.desc || '', cSteps[idx]);
-            if (cSlides[idx]) {
-              setText('.pinned-visual-badge', item.year || '', cSlides[idx]);
-            }
-            if (cBtns[idx] && item.year) {
-              const shortYear = String(item.year).replace(/to\s+present/i, 'Now').replace(/to\s+20(\d\d)/i, '$1').trim();
-              const labelSpan = cBtns[idx].querySelector('span:last-child');
-              if (labelSpan && shortYear) labelSpan.textContent = shortYear;
-            }
-          });
-        } else {
-          const copyStage = careerSec.querySelector('.pinned-copy-stage');
-          const mediaStage = careerSec.querySelector('.pinned-media-stage');
-          const navWrap = careerSec.querySelector('.pinned-step-nav');
-          if (copyStage && mediaStage && navWrap) {
-            copyStage.textContent = '';
-            mediaStage.textContent = '';
-            navWrap.textContent = '';
-            navWrap.style.setProperty('--pinned-cols', String(Math.min(a.timeline.length, 4)));
-            navWrap.setAttribute('data-cols', String(a.timeline.length));
-            a.timeline.forEach((item, idx) => {
-              const isFirst = idx === 0;
-              const art = el('article', isFirst ? 'pinned-step is-step-active' : 'pinned-step');
-              art.dataset.stepIndex = String(idx);
-              art.setAttribute('role', 'tabpanel');
-              art.id = `career-pinned-panel-${idx}`;
-              art.setAttribute('aria-labelledby', `career-pinned-tab-${idx}`);
-              art.appendChild(el('span', 'pinned-step-tag', item.year || ''));
-              art.appendChild(el('h3', 'pinned-step-title', item.title || ''));
-              art.appendChild(el('p', 'pinned-step-desc', item.desc || ''));
-              copyStage.appendChild(art);
-
-              const slide = el(
-                'div',
-                isFirst ? 'pinned-media-slide pinned-visual-slide is-slide-active' : 'pinned-media-slide pinned-visual-slide'
-              );
-              slide.dataset.stepIndex = String(idx);
-              slide.appendChild(el('span', 'pinned-visual-badge', item.year || ''));
-              const vBody = el('div', 'pinned-visual-body');
-              vBody.appendChild(el('div', 'pinned-visual-metric', item.title || ''));
-              vBody.appendChild(el('p', 'pinned-visual-sub', item.desc || ''));
-              slide.appendChild(vBody);
-              mediaStage.appendChild(slide);
-
-              const btn = el('button', isFirst ? 'pinned-step-btn is-active' : 'pinned-step-btn');
-              btn.type = 'button';
-              btn.id = `career-pinned-tab-${idx}`;
-              btn.dataset.stepTarget = String(idx);
-              btn.setAttribute('role', 'tab');
-              btn.setAttribute('aria-selected', String(isFirst));
-              btn.setAttribute('aria-controls', `career-pinned-panel-${idx}`);
-              btn.appendChild(el('span', 'pinned-step-num', String(idx + 1)));
-              const shortYear = String(item.year || `Step ${idx + 1}`).replace(/to\s+present/i, 'Now').replace(/to\s+20(\d\d)/i, '$1').trim();
-              btn.appendChild(el('span', '', shortYear));
-              navWrap.appendChild(btn);
-            });
-            setText('.pinned-counter', `Step 1 of ${a.timeline.length}`, careerSec);
-            careerSec.dataset.pinnedDirty = '1';
-          }
-        }
-      }
-    } else if (profileCol) {
       const timeBlock = profileCol.children[1];
       if (timeBlock) {
         if (a.timelineKicker) setText('.section-kicker', a.timelineKicker, timeBlock);
@@ -837,6 +680,14 @@
             tl.appendChild(row);
           });
         }
+      }
+
+      const stackGrid = profileCol.querySelector('.cap-grid');
+      if (stackGrid && Array.isArray(a.stacks)) {
+        hydrateCapPanels(stackGrid, a.stacks);
+        stackGrid.querySelectorAll('.cap-panel').forEach((p) => {
+          p.style.padding = '26px';
+        });
       }
     }
 
