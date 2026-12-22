@@ -297,6 +297,11 @@
           scrub: isMobile ? 0.5 : 0.65,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          onToggle: (self) => {
+            if (document.body) {
+              document.body.classList.toggle('is-in-pinned', Boolean(self.isActive));
+            }
+          },
           onUpdate: (self) => {
             const p = self.progress;
             if (progressFill) window.gsap.set(progressFill, { scaleX: p });
@@ -399,6 +404,7 @@
       return () => {
         cleanups.forEach((fn) => fn());
         pinnedEl.classList.remove('is-pinned-ready');
+        if (document.body) document.body.classList.remove('is-in-pinned');
       };
     }
 

@@ -6302,6 +6302,13 @@ pre,
   transform: scaleX(0);
 }
 
+/* Fade redundant fixed scroll pill while pinned section shows its own step bar */
+body.is-in-pinned .scroll-indicator {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(10px) !important;
+}
+
 @media (max-width: 1024px) {
   .pinned-section.is-pinned-ready .pinned-viewport {
     padding: max(20px, env(safe-area-inset-top, 0px)) 0 88px;
