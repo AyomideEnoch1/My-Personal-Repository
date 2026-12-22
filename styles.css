@@ -6569,30 +6569,6 @@ body.is-in-pinned .scroll-indicator {
   color: #C1D1CF;
 }
 
-.metrics-strip {
-  background: linear-gradient(135deg, #171F22 0%, #202C30 62%, #29383D 100%);
-  border: 1px solid rgba(193, 209, 207, 0.14);
-  border-radius: 18px;
-  padding: clamp(28px, 3.8vw, 44px) clamp(20px, 3.2vw, 36px);
-  box-shadow: var(--shadow-lift);
-}
-
-.metric-item {
-  border-right-color: rgba(193, 209, 207, 0.14);
-}
-
-.metric-val {
-  color: #F8FBFB;
-}
-
-.metric-val span {
-  color: #748B91;
-}
-
-.metric-label {
-  color: #C1D1CF;
-}
-
 .next-page-portal {
   background: linear-gradient(135deg, #171F22 0%, #223035 100%);
   border: 1px solid rgba(193, 209, 207, 0.18);
@@ -6766,31 +6742,6 @@ body.is-in-pinned .scroll-indicator {
   background: transparent;
   border-color: #C1D1CF;
   color: #C1D1CF;
-}
-
-@media (max-width: 1024px) {
-  .metrics-strip {
-    padding: 24px;
-  }
-
-  .metric-item {
-    border-bottom-color: rgba(193, 209, 207, 0.14);
-  }
-}
-
-@media (max-width: 580px) {
-  .metrics-strip {
-    padding: 12px 20px;
-    border-radius: 16px;
-  }
-
-  .metric-item {
-    border-bottom: 1px solid rgba(193, 209, 207, 0.14);
-  }
-
-  .metric-item:last-child {
-    border-bottom: none;
-  }
 }
 
 /* ==========================================================================
