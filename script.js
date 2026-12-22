@@ -501,12 +501,16 @@
       }
 
       if (heroImage && body.classList.contains('is-ready')) {
+        const portraitFade = easeInOutCubic(clamp01((p - 0.08) / 0.28));
+        const portraitOp = clamp01(1 - portraitFade);
         const imgScale = isDesktop
-          ? lerp(1.0, 1.08, p)
+          ? lerp(1.0, 1.06, portraitFade)
           : isPhone
-            ? lerp(1.08, 1.0, p)
-            : lerp(1.04, 1.08, p);
-        heroImage.style.transform = `scale(${imgScale.toFixed(3)})`;
+            ? lerp(1.08, 1.0, portraitFade)
+            : lerp(1.04, 1.06, portraitFade);
+        heroImage.style.opacity = portraitOp.toFixed(3);
+        heroImage.style.visibility = portraitOp < 0.01 ? 'hidden' : 'visible';
+        heroImage.style.transform = `translate3d(0, ${(portraitFade * 24).toFixed(1)}px, 0) scale(${imgScale.toFixed(3)})`;
       }
 
       if (apertureScrim) {
