@@ -1833,6 +1833,25 @@ body.is-ready .hero-image {
   color: var(--ink-muted);
 }
 
+.project-meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+
+.project-scope-label {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
 .project-title-row {
   display: flex;
   align-items: center;

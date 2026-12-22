@@ -135,16 +135,18 @@
       mediaLink.appendChild(plate);
     }
     media.appendChild(mediaLink);
-    if (proj.plateTag) {
-      media.appendChild(el('span', 'project-plate-tag', proj.plateTag));
-    }
     card.appendChild(media);
 
     const body = el('div', 'project-body');
+    const metaRow = el('div', 'project-meta-row');
+    metaRow.setAttribute('data-reveal', 'up-sm');
+    metaRow.classList.add('is-revealed');
     const kicker = el('span', 'project-kicker', proj.cardKicker || proj.kicker || '');
-    kicker.setAttribute('data-reveal', 'up-sm');
-    kicker.classList.add('is-revealed');
-    body.appendChild(kicker);
+    metaRow.appendChild(kicker);
+    if (proj.plateTag) {
+      metaRow.appendChild(el('span', 'project-scope-label', proj.plateTag));
+    }
+    body.appendChild(metaRow);
 
     const titleEl = el(isWorkPage ? 'h2' : 'h3', 'project-title', proj.cardTitle || proj.title || '');
     titleEl.setAttribute('data-reveal', 'up-sm');

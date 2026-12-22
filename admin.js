@@ -1474,7 +1474,7 @@
       g.appendChild(fieldInput('Project ID (URL slug)', proj.id, (v) => { proj.id = slugify(v); state.activeProjectId = proj.id; }));
       g.appendChild(fieldInput('Short Title', proj.shortTitle, (v) => { proj.shortTitle = v; renderProjectListItems(); }));
       g.appendChild(fieldInput('Card Kicker', proj.cardKicker, (v) => { proj.cardKicker = v; }));
-      g.appendChild(fieldInput('Plate Overlay Badge', proj.plateTag, (v) => { proj.plateTag = v; }));
+      g.appendChild(fieldInput('Project Scope Label', proj.plateTag, (v) => { proj.plateTag = v; }));
       g.appendChild(fieldInput('Card Title', proj.cardTitle, (v) => { proj.cardTitle = v; }, { full: true }));
       g.appendChild(fieldTextarea('Card Description', proj.cardDesc, (v) => { proj.cardDesc = v; }, { full: true }));
       g.appendChild(fieldSelect('Filter Category', proj.category || 'web sec', [
