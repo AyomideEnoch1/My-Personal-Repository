@@ -522,25 +522,129 @@
     archCont.appendChild(subGrid);
   }
 
-  if (Array.isArray(project.architecture.flowSteps) && project.architecture.flowSteps.length) {
-    const flowWrap = el('div', 'flow-wrap');
-    flowWrap.appendChild(el('span', 'section-kicker', project.architecture.flowTitle || 'REQUEST LIFECYCLE'));
-    const flowGrid = el('div', 'flow-grid');
-    project.architecture.flowSteps.forEach((step, idx) => {
-      const cell = el('div', 'pipeline-step');
-      cell.setAttribute('data-reveal', 'up');
-      cell.setAttribute('data-delay', String(idx * 70));
-      cell.appendChild(el('span', 'pipeline-num', `STEP ${step.step}`));
-      cell.appendChild(el('h3', 'pipeline-title', step.title));
-      cell.appendChild(el('p', 'pipeline-desc', step.detail));
-      flowGrid.appendChild(cell);
-    });
-    flowWrap.appendChild(flowGrid);
-    archCont.appendChild(flowWrap);
-  }
-
   archSec.appendChild(archCont);
   root.appendChild(archSec);
+
+  if (Array.isArray(project.architecture.flowSteps) && project.architecture.flowSteps.length) {
+    const flowSteps = project.architecture.flowSteps;
+    const layers = Array.isArray(project.architecture.layers) ? project.architecture.layers : [];
+    const lifecycleSec = el('section', 'pinned-section section-border-top');
+    lifecycleSec.id = 'lifecycle-pinned';
+    lifecycleSec.setAttribute('aria-label', project.architecture.flowTitle || 'Request Lifecycle');
+    lifecycleSec.dataset.guideLabel = 'Lifecycle';
+
+    const vp = el('div', 'pinned-viewport');
+    const shell = el('div', 'container pinned-shell');
+
+    const topBar = el('div', 'pinned-top-bar');
+    const topLeft = el('div');
+    topLeft.appendChild(el('span', 'section-kicker', 'Execution Flow'));
+    topLeft.appendChild(el('h2', 'pinned-heading', project.architecture.flowTitle || 'Request Lifecycle'));
+    topBar.appendChild(topLeft);
+    const counter = el('span', 'pinned-counter', `Step 1 of ${flowSteps.length}`);
+    counter.setAttribute('aria-live', 'polite');
+    topBar.appendChild(counter);
+    shell.appendChild(topBar);
+
+    const grid = el('div', 'pinned-grid');
+    const copyStage = el('div', 'pinned-copy-stage');
+    const mediaStage = el('div', 'pinned-media-stage');
+    mediaStage.setAttribute('aria-hidden', 'true');
+
+    const navCols = Math.min(flowSteps.length, 4);
+    const navWrap = el('div', 'pinned-step-nav');
+    navWrap.setAttribute('role', 'tablist');
+    navWrap.setAttribute('aria-label', 'Lifecycle steps');
+    navWrap.style.setProperty('--pinned-cols', String(navCols));
+    navWrap.setAttribute('data-cols', String(flowSteps.length));
+
+    flowSteps.forEach((step, idx) => {
+      const stepNum = step.step || String(idx + 1).padStart(2, '0');
+      const isFirst = idx === 0;
+      const layerCtx = layers[idx % Math.max(layers.length, 1)] || null;
+
+      const art = el('article', isFirst ? 'pinned-step is-step-active' : 'pinned-step');
+      art.dataset.stepIndex = String(idx);
+      art.setAttribute('role', 'tabpanel');
+      art.id = `lifecycle-panel-${idx}`;
+      art.setAttribute('aria-labelledby', `lifecycle-tab-${idx}`);
+      art.appendChild(el('span', 'pinned-step-tag', `Step ${stepNum}`));
+      art.appendChild(el('h3', 'pinned-step-title', step.title || ''));
+      art.appendChild(el('p', 'pinned-step-desc', step.detail || ''));
+
+      const specs = el('ul', 'pinned-spec-list');
+      specs.appendChild(el('li', '', `System: ${project.shortTitle || project.title}`));
+      if (layerCtx && layerCtx.name) {
+        specs.appendChild(el('li', '', `Layer: ${layerCtx.name}`));
+      }
+      if (project.categoryLabel) {
+        specs.appendChild(el('li', '', `Discipline: ${project.categoryLabel}`));
+      }
+      art.appendChild(specs);
+      copyStage.appendChild(art);
+
+      const slide = el(
+        'div',
+        isFirst ? 'pinned-media-slide pinned-visual-slide is-slide-active' : 'pinned-media-slide pinned-visual-slide'
+      );
+      slide.dataset.stepIndex = String(idx);
+      slide.appendChild(el('span', 'pinned-visual-badge', `Stage ${stepNum}`));
+
+      const vBody = el('div', 'pinned-visual-body');
+      vBody.appendChild(el('div', 'pinned-visual-metric', step.title || ''));
+      vBody.appendChild(el('p', 'pinned-visual-sub', project.shortTitle || project.title || ''));
+      slide.appendChild(vBody);
+
+      const vRows = el('div', 'pinned-visual-rows');
+      const row1 = el('div', 'pinned-visual-row');
+      row1.appendChild(el('span', '', 'Step'));
+      row1.appendChild(el('span', '', `${idx + 1} of ${flowSteps.length}`));
+      vRows.appendChild(row1);
+      if (layerCtx && layerCtx.name) {
+        const row2 = el('div', 'pinned-visual-row');
+        row2.appendChild(el('span', '', 'Layer'));
+        row2.appendChild(el('span', '', layerCtx.name));
+        vRows.appendChild(row2);
+      }
+      if (project.year) {
+        const row3 = el('div', 'pinned-visual-row');
+        row3.appendChild(el('span', '', 'Release'));
+        row3.appendChild(el('span', '', project.year));
+        vRows.appendChild(row3);
+      }
+      slide.appendChild(vRows);
+      mediaStage.appendChild(slide);
+
+      const btn = el('button', isFirst ? 'pinned-step-btn is-active' : 'pinned-step-btn');
+      btn.type = 'button';
+      btn.id = `lifecycle-tab-${idx}`;
+      btn.dataset.stepTarget = String(idx);
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', String(isFirst));
+      btn.setAttribute('aria-controls', `lifecycle-panel-${idx}`);
+      btn.appendChild(el('span', 'pinned-step-num', String(idx + 1)));
+      const words = String(step.title || '').trim().split(/\s+/).filter(Boolean);
+      const shortLabel = words.slice(0, words.length > 2 ? 1 : 2).join(' ') || `Step ${idx + 1}`;
+      btn.appendChild(el('span', '', shortLabel));
+      navWrap.appendChild(btn);
+    });
+
+    grid.appendChild(copyStage);
+    grid.appendChild(mediaStage);
+    shell.appendChild(grid);
+
+    const controls = el('div', 'pinned-controls');
+    const track = el('div', 'pinned-progress-track');
+    track.setAttribute('aria-hidden', 'true');
+    track.appendChild(el('div', 'pinned-progress-fill'));
+    controls.appendChild(track);
+    controls.appendChild(navWrap);
+    shell.appendChild(controls);
+
+    vp.appendChild(shell);
+    lifecycleSec.appendChild(vp);
+    root.appendChild(lifecycleSec);
+  }
 
   /* ========================================================================
      6. SECURITY IMPLEMENTATION & VERIFICATION MATRIX

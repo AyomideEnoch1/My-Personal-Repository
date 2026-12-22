@@ -621,6 +621,9 @@
         });
         openVisibleShutters();
         scheduleRevealCheck();
+        if (window.PORTFOLIO_SCROLL && typeof window.PORTFOLIO_SCROLL.refresh === 'function') {
+          window.PORTFOLIO_SCROLL.refresh();
+        }
         return;
       }
 
@@ -655,6 +658,9 @@
 
         openVisibleShutters();
         scheduleRevealCheck();
+        if (window.PORTFOLIO_SCROLL && typeof window.PORTFOLIO_SCROLL.refresh === 'function') {
+          window.PORTFOLIO_SCROLL.refresh();
+        }
       };
 
       if (toHide.length > 0) {

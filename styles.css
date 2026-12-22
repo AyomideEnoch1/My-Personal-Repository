@@ -6340,6 +6340,91 @@ pre,
   color: var(--ink);
 }
 
+/* Sculptural Carbon-Teal diagnostic slide for text/process pinned sections */
+.pinned-visual-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: clamp(20px, 2.8vw, 34px);
+  background: linear-gradient(145deg, #171F22 0%, #202E33 58%, #2A3B42 100%);
+  color: #F8FBFB;
+}
+
+.pinned-visual-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(193, 209, 207, 0.14);
+  border: 1px solid rgba(193, 209, 207, 0.24);
+  color: #C1D1CF;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.pinned-visual-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pinned-visual-metric {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #F8FBFB;
+}
+
+.pinned-visual-sub {
+  font-family: var(--font-ui);
+  font-size: clamp(0.84rem, 1.05vw, 0.94rem);
+  line-height: 1.5;
+  color: #C1D1CF;
+  max-width: 40ch;
+}
+
+.pinned-visual-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid rgba(193, 209, 207, 0.18);
+  padding-top: 14px;
+}
+
+.pinned-visual-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+}
+
+.pinned-visual-row span:first-child {
+  color: #93A8AE;
+}
+
+.pinned-visual-row span:last-child {
+  color: #F8FBFB;
+  font-weight: 600;
+  text-align: right;
+}
+
+.pinned-step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
 .pinned-section.is-pinned-ready .pinned-progress-fill {
   transform: scaleX(0);
 }
@@ -6397,8 +6482,27 @@ body.is-in-pinned .scroll-indicator {
   }
 
   .pinned-section.is-pinned-ready .pinned-step {
-    padding: 18px;
+    padding: 16px 18px;
     gap: 10px;
+  }
+
+  .pinned-visual-slide {
+    padding: 14px 16px;
+    gap: 6px;
+    justify-content: center;
+  }
+
+  .pinned-visual-metric {
+    font-size: clamp(1.15rem, 4.6vw, 1.45rem);
+  }
+
+  .pinned-visual-sub {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .pinned-visual-rows {
+    display: none;
   }
 
   .pinned-step-title {
@@ -6417,8 +6521,21 @@ body.is-in-pinned .scroll-indicator {
 
   .pinned-step-nav {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--pinned-cols, 4), minmax(0, 1fr));
     gap: 6px;
+  }
+
+  .pinned-step-nav[data-cols="5"],
+  .pinned-step-nav[data-cols="6"] {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .pinned-step-nav[data-cols="5"] .pinned-step-btn,
+  .pinned-step-nav[data-cols="6"] .pinned-step-btn {
+    flex: 1 1 calc(33.33% - 6px);
+    min-width: 82px;
   }
 
   .pinned-step-btn {
@@ -6454,6 +6571,13 @@ body.is-in-pinned .scroll-indicator {
     bottom: 10px;
     font-size: 0.68rem;
     padding: 5px 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .pinned-step-nav[data-cols="5"] .pinned-step-btn,
+  .pinned-step-nav[data-cols="6"] .pinned-step-btn {
+    flex: 1 1 calc(50% - 6px);
   }
 }
 

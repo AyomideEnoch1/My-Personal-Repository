@@ -83,9 +83,9 @@
   </section>
 
   <main class="content-shell">
-    <section class="section-pad" id="methodology" data-guide-label="Pipeline">
+    <section class="section-pad" id="defense-banner" data-guide-label="Defense">
       <div class="container">
-        <div class="lab-banner" data-reveal="scale" data-delay="0">
+        <div class="lab-banner" data-reveal="scale" data-delay="0" style="margin-bottom:0;">
           <img src="assets/project-vault.jpg" alt="Zero-Trust Security Vault Core" />
           <div class="lab-banner-overlay">
             <span class="project-plate-tag" style="position:static; width:fit-content;" data-reveal="up-sm" data-delay="100">ZERO-TRUST VERIFICATION</span>
@@ -95,34 +95,152 @@
             </p>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="section-header-row">
-          <div>
-            <span class="section-kicker" data-reveal="up-sm" data-delay="0">METHODOLOGY</span>
-            <h2 class="section-title" data-reveal="mask" data-delay="70">4-Stage <span class="text-muted">Audit Pipeline</span></h2>
+    <section class="pinned-section section-border-top" id="methodology" aria-label="4-Stage Audit Pipeline" data-guide-label="Pipeline">
+      <div class="pinned-viewport">
+        <div class="container pinned-shell">
+          <div class="pinned-top-bar">
+            <div>
+              <span class="section-kicker">Methodology</span>
+              <h2 class="pinned-heading">4-Stage Audit Pipeline</h2>
+            </div>
+            <span class="pinned-counter" aria-live="polite">Step 1 of 4</span>
           </div>
-        </div>
 
-        <div class="pipeline-grid">
-          <div class="pipeline-step" data-reveal="up" data-delay="0">
-            <span class="section-kicker">Recon</span>
-            <h3 class="project-title">Attack Surface Map</h3>
-            <p class="project-desc">Enumerate subdomains, API schemas, third-party scripts, and trust boundaries.</p>
+          <div class="pinned-grid">
+            <div class="pinned-copy-stage">
+              <article class="pinned-step is-step-active" data-step-index="0" role="tabpanel" id="sec-pinned-panel-0" aria-labelledby="sec-pinned-tab-0">
+                <span class="pinned-step-tag">Recon</span>
+                <h3 class="pinned-step-title">Attack Surface Map</h3>
+                <p class="pinned-step-desc">
+                  Enumerate subdomains, API schemas, third-party scripts, and trust boundaries.
+                </p>
+                <ul class="pinned-spec-list">
+                  <li>Full endpoint and role inventory</li>
+                  <li>Auth boundary and cookie flow mapping</li>
+                  <li>Third-party dependency risk baseline</li>
+                </ul>
+              </article>
+
+              <article class="pinned-step" data-step-index="1" role="tabpanel" id="sec-pinned-panel-1" aria-labelledby="sec-pinned-tab-1">
+                <span class="pinned-step-tag">Exploit</span>
+                <h3 class="pinned-step-title">Manual &amp; Logic Testing</h3>
+                <p class="pinned-step-desc">
+                  Probe IDOR, SSRF, JWT flaws, race conditions, and DOM-based XSS vectors.
+                </p>
+                <ul class="pinned-spec-list">
+                  <li>Tenant isolation and privilege escalation tests</li>
+                  <li>Business-logic and payment flow probing</li>
+                  <li>Verified proof-of-concept reproduction notes</li>
+                </ul>
+              </article>
+
+              <article class="pinned-step" data-step-index="2" role="tabpanel" id="sec-pinned-panel-2" aria-labelledby="sec-pinned-tab-2">
+                <span class="pinned-step-tag">Harden</span>
+                <h3 class="pinned-step-title">Patch &amp; Policy</h3>
+                <p class="pinned-step-desc">
+                  Deliver exact code diffs, strict CSP headers, and least-privilege IAM policies.
+                </p>
+                <ul class="pinned-spec-list">
+                  <li>Targeted remediation diffs ready to merge</li>
+                  <li>Nonce-locked CSP and Trusted Types rules</li>
+                  <li>Scoped IAM and secret rotation checklists</li>
+                </ul>
+              </article>
+
+              <article class="pinned-step" data-step-index="3" role="tabpanel" id="sec-pinned-panel-3" aria-labelledby="sec-pinned-tab-3">
+                <span class="pinned-step-tag">Monitor</span>
+                <h3 class="pinned-step-title">Continuous Telemetry</h3>
+                <p class="pinned-step-desc">
+                  Regression checks in CI/CD plus SIEM alerting for anomalous payload patterns.
+                </p>
+                <ul class="pinned-spec-list">
+                  <li>Automated security gate checks on deploy</li>
+                  <li>Structured audit logs and rate-limit alerts</li>
+                  <li>Post-patch re-test sign-off report</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="pinned-media-stage" aria-hidden="true">
+              <div class="pinned-media-slide pinned-visual-slide is-slide-active" data-step-index="0">
+                <span class="pinned-visual-badge">Stage 01</span>
+                <div class="pinned-visual-body">
+                  <div class="pinned-visual-metric">Discovery &amp; Mapping</div>
+                  <p class="pinned-visual-sub">Chart every exposed route, webhook, and data boundary before testing begins.</p>
+                </div>
+                <div class="pinned-visual-rows">
+                  <div class="pinned-visual-row"><span>Scope</span><span>Web, API, Edge Workers</span></div>
+                  <div class="pinned-visual-row"><span>Focus</span><span>Trust boundaries &amp; assets</span></div>
+                  <div class="pinned-visual-row"><span>Output</span><span>Annotated surface matrix</span></div>
+                </div>
+              </div>
+
+              <div class="pinned-media-slide pinned-visual-slide" data-step-index="1">
+                <span class="pinned-visual-badge">Stage 02</span>
+                <div class="pinned-visual-body">
+                  <div class="pinned-visual-metric">Adversarial Probing</div>
+                  <p class="pinned-visual-sub">Stress-test authorization, parsing, and state transitions like a real attacker.</p>
+                </div>
+                <div class="pinned-visual-rows">
+                  <div class="pinned-visual-row"><span>Vectors</span><span>IDOR, SSRF, XSS, CSRF</span></div>
+                  <div class="pinned-visual-row"><span>Method</span><span>Manual + targeted tooling</span></div>
+                  <div class="pinned-visual-row"><span>Output</span><span>Severity-ranked findings</span></div>
+                </div>
+              </div>
+
+              <div class="pinned-media-slide pinned-visual-slide" data-step-index="2">
+                <span class="pinned-visual-badge">Stage 03</span>
+                <div class="pinned-visual-body">
+                  <div class="pinned-visual-metric">Precision Remediation</div>
+                  <p class="pinned-visual-sub">Eliminate root causes with minimal-friction patches and locked-down browser headers.</p>
+                </div>
+                <div class="pinned-visual-rows">
+                  <div class="pinned-visual-row"><span>Controls</span><span>CSP, PKCE, RLS, Rate Limits</span></div>
+                  <div class="pinned-visual-row"><span>Standard</span><span>OWASP ASVS aligned</span></div>
+                  <div class="pinned-visual-row"><span>Output</span><span>Code diffs &amp; policy specs</span></div>
+                </div>
+              </div>
+
+              <div class="pinned-media-slide pinned-visual-slide" data-step-index="3">
+                <span class="pinned-visual-badge">Stage 04</span>
+                <div class="pinned-visual-body">
+                  <div class="pinned-visual-metric">Regression Defense</div>
+                  <p class="pinned-visual-sub">Keep fixes intact across future releases with automated gates and live telemetry.</p>
+                </div>
+                <div class="pinned-visual-rows">
+                  <div class="pinned-visual-row"><span>Checks</span><span>CI/CD static &amp; header audits</span></div>
+                  <div class="pinned-visual-row"><span>Signals</span><span>Auth anomalies &amp; error spikes</span></div>
+                  <div class="pinned-visual-row"><span>Output</span><span>Verified re-test dossier</span></div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="pipeline-step" data-reveal="up" data-delay="80">
-            <span class="section-kicker">Exploit</span>
-            <h3 class="project-title">Manual &amp; Logic Testing</h3>
-            <p class="project-desc">Probe IDOR, SSRF, JWT flaws, race conditions, and DOM-based XSS vectors.</p>
-          </div>
-          <div class="pipeline-step" data-reveal="up" data-delay="160">
-            <span class="section-kicker">Harden</span>
-            <h3 class="project-title">Patch &amp; Policy</h3>
-            <p class="project-desc">Deliver exact code diffs, strict CSP headers, and least-privilege IAM policies.</p>
-          </div>
-          <div class="pipeline-step" data-reveal="up" data-delay="240">
-            <span class="section-kicker">Monitor</span>
-            <h3 class="project-title">Continuous Telemetry</h3>
-            <p class="project-desc">Regression checks in CI/CD plus SIEM alerting for anomalous payload patterns.</p>
+
+          <div class="pinned-controls">
+            <div class="pinned-progress-track" aria-hidden="true">
+              <div class="pinned-progress-fill"></div>
+            </div>
+            <div class="pinned-step-nav" role="tablist" aria-label="Audit pipeline stages" style="--pinned-cols: 4;" data-cols="4">
+              <button type="button" class="pinned-step-btn is-active" id="sec-pinned-tab-0" data-step-target="0" role="tab" aria-selected="true" aria-controls="sec-pinned-panel-0">
+                <span class="pinned-step-num">1</span>
+                <span>Recon</span>
+              </button>
+              <button type="button" class="pinned-step-btn" id="sec-pinned-tab-1" data-step-target="1" role="tab" aria-selected="false" aria-controls="sec-pinned-panel-1">
+                <span class="pinned-step-num">2</span>
+                <span>Exploit</span>
+              </button>
+              <button type="button" class="pinned-step-btn" id="sec-pinned-tab-2" data-step-target="2" role="tab" aria-selected="false" aria-controls="sec-pinned-panel-2">
+                <span class="pinned-step-num">3</span>
+                <span>Harden</span>
+              </button>
+              <button type="button" class="pinned-step-btn" id="sec-pinned-tab-3" data-step-target="3" role="tab" aria-selected="false" aria-controls="sec-pinned-panel-3">
+                <span class="pinned-step-num">4</span>
+                <span>Monitor</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
