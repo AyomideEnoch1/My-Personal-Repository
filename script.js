@@ -421,6 +421,7 @@
         const colRect = heroRightCol.getBoundingClientRect();
         const stickyRect = heroSticky.getBoundingClientRect();
         const topOffset = colRect.top - stickyRect.top;
+        const leftOffset = colRect.left - stickyRect.left;
         const rightOffset = stickyRect.right - colRect.right;
 
         let startTop = 0;
@@ -448,7 +449,6 @@
         }
 
         const currentTop = lerp(startTop, -topOffset, expandT);
-        const currentRight = lerp(startRight, -rightOffset, expandT);
         const currentW = lerp(startW, stickyRect.width, expandT);
         const currentH = lerp(startH, stickyRect.height, expandT);
         const currentRadius = lerp(startR, 0, expandT);
@@ -456,9 +456,16 @@
         const bgAlpha = easeInOutCubic(clamp01(p / 0.24));
 
         apertureFrame.style.position = 'absolute';
-        apertureFrame.style.left = 'auto';
+        if (isDesktop) {
+          const currentLeft = lerp(0, -leftOffset, expandT);
+          apertureFrame.style.left = `${currentLeft.toFixed(1)}px`;
+          apertureFrame.style.right = 'auto';
+        } else {
+          const currentRight = lerp(startRight, -rightOffset, expandT);
+          apertureFrame.style.left = 'auto';
+          apertureFrame.style.right = `${currentRight.toFixed(1)}px`;
+        }
         apertureFrame.style.top = `${currentTop.toFixed(1)}px`;
-        apertureFrame.style.right = `${currentRight.toFixed(1)}px`;
         apertureFrame.style.width = `${currentW.toFixed(1)}px`;
         apertureFrame.style.height = `${currentH.toFixed(1)}px`;
         apertureFrame.style.borderRadius = `${currentRadius.toFixed(1)}px`;
@@ -485,7 +492,7 @@
       if (heroLeftCol && body.classList.contains('is-ready')) {
         const leftOp = clamp01(1 - expandT * 1.55);
         heroLeftCol.style.transform = isDesktop
-          ? `translate3d(${(expandT * -72).toFixed(1)}px, 0, 0)`
+          ? `translate3d(${(expandT * 72).toFixed(1)}px, 0, 0)`
           : `translate3d(0, ${(expandT * 48).toFixed(1)}px, 0)`;
         heroLeftCol.style.opacity = leftOp.toFixed(3);
         heroLeftCol.style.pointerEvents = leftOp < 0.15 ? 'none' : '';

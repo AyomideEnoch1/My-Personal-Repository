@@ -7636,3 +7636,42 @@ footer.site-footer {
 #metrics {
   padding-top: clamp(56px, 7vw, 88px) !important;
 }
+
+/* ==========================================================================
+   25. LARGE-SCREEN HORIZONTAL COLUMN REVERSAL
+   Home Hero (>1024px): Portrait on left, text on right
+   Pinned Sections (>=901px): Media/visual panel on left, text card on right
+   ========================================================================== */
+
+@media (min-width: 1025px) {
+  .hero-sticky {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  }
+
+  .hero-right-col {
+    order: -1;
+  }
+
+  .hero-left-col {
+    order: 1;
+  }
+
+  .aperture-frame {
+    left: 0;
+    right: auto;
+  }
+}
+
+@media (min-width: 901px) {
+  .pinned-section.is-pinned-ready .pinned-grid {
+    grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  }
+
+  .pinned-section.is-pinned-ready .pinned-media-stage {
+    order: -1;
+  }
+
+  .pinned-section.is-pinned-ready .pinned-copy-stage {
+    order: 1;
+  }
+}
