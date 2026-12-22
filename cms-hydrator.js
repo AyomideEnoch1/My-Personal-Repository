@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Ayomide Enoch Portfolio CMS — Universal Live Frontend Hydrator
+   Ayomide Enoch Portfolio CMS - Universal Live Frontend Hydrator
    Connects every page, section, tag, badge, and card to Cloudflare D1 CMS
-   Zero innerHTML calls — strictly XSS-safe DOM APIs
+   Zero innerHTML calls - strictly XSS-safe DOM APIs
    ========================================================================== */
 (() => {
   'use strict';
 
-  const CACHE_KEY = 'ae_cms_cache_v1';
+  const CACHE_KEY = 'ae_cms_cache_v2';
   const DRAFT_KEY = 'ae_cms_draft';
   const defaults = window.PORTFOLIO_CMS_DEFAULTS;
   if (!defaults) return;
@@ -115,7 +115,7 @@
     const media = el('div', proj.isUiMedia ? 'project-media project-media--ui' : 'project-media');
     const mediaLink = el('a', 'project-media-link');
     mediaLink.setAttribute('href', `project.html?id=${encodeURIComponent(proj.id)}`);
-    mediaLink.setAttribute('data-transition-label', proj.transitionLabel || `CASE // ${(proj.shortTitle || proj.id).toUpperCase()}`);
+    mediaLink.setAttribute('data-transition-label', proj.transitionLabel || (proj.shortTitle || proj.id));
     mediaLink.setAttribute('aria-label', `Preview ${proj.cardTitle || proj.title}`);
 
     if (proj.cardImage) {
@@ -172,13 +172,13 @@
     });
     footer.appendChild(tagsWrap);
 
-    const reportLink = el('a', 'btn btn-outline', isWorkPage ? 'View Full Report ↗' : 'View Report ↗');
+    const reportLink = el('a', 'btn btn-outline', isWorkPage ? 'View Full Report' : 'View Report');
     reportLink.setAttribute('href', `project.html?id=${encodeURIComponent(proj.id)}`);
-    reportLink.setAttribute('data-transition-label', proj.transitionLabel || `CASE // ${(proj.shortTitle || proj.id).toUpperCase()}`);
+    reportLink.setAttribute('data-transition-label', proj.transitionLabel || (proj.shortTitle || proj.id));
 
     if (proj.liveUrl) {
       const actions = el('div', 'project-actions');
-      const liveLink = el('a', 'btn btn-primary', 'Live Site ↗');
+      const liveLink = el('a', 'btn btn-primary', 'Live Site');
       liveLink.setAttribute('href', safeHref(proj.liveUrl, '#'));
       liveLink.setAttribute('target', '_blank');
       liveLink.setAttribute('rel', 'noopener noreferrer');
@@ -207,7 +207,7 @@
 
     const cta = document.querySelector('.nav-cta');
     if (cta) {
-      cta.textContent = g.ctaLabel || "Let's Talk ↗";
+      cta.textContent = g.ctaLabel || "Let's Talk";
       cta.setAttribute('href', safeHref(g.ctaHref, 'contact.html'));
     }
 
@@ -413,8 +413,6 @@
         track.textContent = '';
         h.marquee.forEach((word) => {
           track.appendChild(el('span', '', word));
-          const star = el('span', 'marquee-star', '✦');
-          track.appendChild(star);
         });
       });
     }
@@ -597,7 +595,7 @@
         titleSpan.style.fontSize = '1.1rem';
         trig.appendChild(titleSpan);
         trig.appendChild(el('span', 'tech-tag advisory-year', adv.year || ''));
-        trig.appendChild(el('span', 'tech-tag advisory-status text-verified', adv.status || 'PATCHED ✓'));
+        trig.appendChild(el('span', 'tech-tag advisory-status text-verified', adv.status || 'Patched'));
         const icon = el('span', 'advisory-icon', '+');
         icon.setAttribute('aria-hidden', 'true');
         trig.appendChild(icon);
@@ -718,7 +716,7 @@
         setText('label', c.channels.emailLabel, fields[0]);
         const mailA = fields[0].querySelector('a');
         if (mailA && c.channels.email) {
-          mailA.textContent = `${c.channels.email} ↗`;
+          mailA.textContent = c.channels.email;
           mailA.setAttribute('href', `mailto:${c.channels.email}`);
         }
       }
@@ -868,7 +866,7 @@
       'style',
       'position:fixed;right:18px;bottom:18px;z-index:200;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:#111113;color:#fafafa;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;box-shadow:0 16px 40px -12px rgba(17,17,19,0.4);'
     );
-    pill.appendChild(el('span', '', 'DRAFT PREVIEW · UNSAVED'));
+    pill.appendChild(el('span', '', 'Draft preview, unsaved'));
     const closeBtn = el('button', '', 'Exit');
     closeBtn.type = 'button';
     closeBtn.setAttribute(

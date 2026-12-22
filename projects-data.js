@@ -2,11 +2,11 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'oja',
     index: '01',
-    title: 'Ọjà — Multi-Vendor Campus Marketplace',
+    title: 'Ọjà, Multi-Vendor Campus Marketplace',
     shortTitle: 'Ọjà',
-    transitionLabel: 'CASE // ỌJÀ',
-    kicker: 'CASE STUDY 01 / MULTI-VENDOR COMMERCE · 2026',
-    status: 'COMPLETED · PRODUCTION',
+    transitionLabel: 'ỌJÀ',
+    kicker: 'Multi-Vendor Commerce, 2026',
+    status: 'COMPLETED, PRODUCTION',
     category: 'web sec',
     liveUrl: 'https://www.xn--j-sfa590u.com',
     liveLabel: 'ọjà.com',
@@ -17,7 +17,7 @@ window.PORTFOLIO_PROJECTS = [
       { label: 'Year', value: '2026' },
       { label: 'Discipline', value: 'Web Engineering × Escrow Security' },
       { label: 'Status', value: 'Completed / Production Ready' },
-      { label: 'Scale', value: '68 Pages · 115 APIs · 49 Models' },
+      { label: 'Scale', value: '68 Pages, 115 APIs, 49 Models' },
     ],
     metrics: [
       { value: '68', suffix: '', label: 'App Router Pages' },
@@ -46,16 +46,16 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'catalog',
-          brand: 'ọjà · /shop',
+          brand: 'ọjà, /shop',
           nav: ['All Campuses', 'UNILAG', 'UI Ibadan', 'OAU Ife'],
           heading: 'Campus Marketplace Feed',
           subheading: 'Filtered by verified student & guest vendors with active escrow badges.',
           filters: ['All Categories', 'Electronics', 'Textbooks', 'Hostel Gear', 'Fashion'],
           items: [
-            { title: 'ThinkPad X1 Carbon Gen 9', meta: 'TechHub UI · Used (Like New)', tag: 'MANDATORY ESCROW', value: '₦485,000' },
-            { title: 'Engineering Math Vol. 4', meta: 'Campus Book Den · New', tag: 'DIRECT SETTLEMENT', value: '₦4,200' },
-            { title: 'Studio Monitor Headphones', meta: 'Acoustics OAU · Used (Good)', tag: 'ESCROW OPTIONAL', value: '₦18,500' },
-            { title: 'Dorm Desk Lamp + USB Hub', meta: 'HostelMart UNILAG · New', tag: 'ESCROW OPTIONAL', value: '₦12,000' },
+            { title: 'ThinkPad X1 Carbon Gen 9', meta: 'TechHub UI, Used (Like New)', tag: 'MANDATORY ESCROW', value: '₦485,000' },
+            { title: 'Engineering Math Vol. 4', meta: 'Campus Book Den, New', tag: 'DIRECT SETTLEMENT', value: '₦4,200' },
+            { title: 'Studio Monitor Headphones', meta: 'Acoustics OAU, Used (Good)', tag: 'ESCROW OPTIONAL', value: '₦18,500' },
+            { title: 'Dorm Desk Lamp + USB Hub', meta: 'HostelMart UNILAG, New', tag: 'ESCROW OPTIONAL', value: '₦12,000' },
           ],
         },
       },
@@ -68,7 +68,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'checkout',
-          brand: 'ọjà · /checkout',
+          brand: 'ọjà, /checkout',
           nav: ['1. Order Bag', '2. Protection Mode', '3. Payment', '4. Handover'],
           heading: 'Value-Based Escrow Summary',
           subheading: 'Order total triggers mandatory escrow protection and meetup pickup verification.',
@@ -82,7 +82,7 @@ window.PORTFOLIO_PROJECTS = [
               { k: 'Payable Total', v: '₦490,000' },
             ],
             code: '4 9 2 8 1 7',
-            action: 'Verify Physical Handover Code →',
+            action: 'Verify Physical Handover Code',
           },
         },
       },
@@ -95,10 +95,10 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'dashboard',
-          brand: 'ọjà · /dashboard',
+          brand: 'ọjà, /dashboard',
           nav: ['Overview', 'Inventory', 'Orders', 'Customize', 'Ads Studio'],
           heading: 'Vendor Operations Console',
-          subheading: 'Active layout: Showcase · Tier 4 Verified Student Vendor',
+          subheading: 'Active layout: Showcase, Tier 4 Verified Student Vendor',
           kpis: [
             { label: 'Held in Escrow', value: '₦142,500', note: '3 active deliveries' },
             { label: 'Released (30d)', value: '₦618,000', note: 'Flutterwave settled' },
@@ -292,22 +292,22 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'divine-fingers',
     index: '02',
-    title: 'Divine Fingers — Healthcare Staffing Platform',
+    title: 'Divine Fingers, Healthcare Staffing Platform',
     shortTitle: 'Divine Fingers',
-    transitionLabel: 'CASE // DIVINE FINGERS',
-    kicker: 'CASE STUDY 02 / HEALTHCARE STAFFING · 2026',
-    status: 'COMPLETED · PRODUCTION',
+    transitionLabel: 'DIVINE FINGERS',
+    kicker: 'Healthcare Staffing, 2026',
+    status: 'COMPLETED, PRODUCTION',
     category: 'web sec',
     liveUrl: 'https://divinefingershealthcareservice.ca',
     liveLabel: 'divinefingershealthcareservice.ca',
     tagline:
-      'Enterprise Canadian healthcare staffing and clinical dispatch platform built with Node.js, Express, and TLS-encrypted Aiven MySQL — uniting bulk surge staffing intake, geofenced EVV shift punches, encrypted mail workers, and technical safeguards aligned with PHIPA/PIPEDA principles.',
+      'Enterprise Canadian healthcare staffing and clinical dispatch platform built with Node.js, Express, and TLS-encrypted Aiven MySQL, uniting bulk surge staffing intake, geofenced EVV shift punches, encrypted mail workers, and technical safeguards aligned with PHIPA/PIPEDA principles.',
     meta: [
       { label: 'Role', value: 'Full-Stack & Security Engineer' },
       { label: 'Year', value: '2026' },
       { label: 'Region', value: 'Canada (On-Demand Staffing)' },
       { label: 'Discipline', value: 'Web Engineering × AppSec' },
-      { label: 'Scale', value: '15 Pages · 132 APIs · 21 Tables' },
+      { label: 'Scale', value: '15 Pages, 132 APIs, 21 Tables' },
     ],
     metrics: [
       { value: '132', suffix: '', label: 'REST API Endpoints' },
@@ -332,14 +332,14 @@ window.PORTFOLIO_PROJECTS = [
         route: 'divinefingershealthcareservice.ca/admin',
         badge: 'UI PREVIEW',
         caption:
-          'Nine live database-backed operational modules served from a private admin directory — managing surge staffing requests, staff rosters, facility rate cards, compliance credentials, mail desk, and audit trails with zero mock fixtures.',
+          'Nine live database-backed operational modules served from a private admin directory, managing surge staffing requests, staff rosters, facility rate cards, compliance credentials, mail desk, and audit trails with zero mock fixtures.',
         kind: 'mockup',
         mockup: {
           layout: 'dashboard',
-          brand: 'DIVINE FINGERS // ADMIN',
+          brand: 'DIVINE FINGERS: ADMIN',
           nav: ['Dispatch', 'Roster', 'Rate Cards', 'Credentials', 'Mail Desk'],
           heading: 'Clinical Staffing & Dispatch Command',
-          subheading: 'Live Aiven MySQL store · Double-submit CSRF + RBAC enforced',
+          subheading: 'Live Aiven MySQL store, Double-submit CSRF + RBAC enforced',
           kpis: [
             { label: 'Backend Endpoints', value: '132', note: '11 Express route modules' },
             { label: 'Normalized Tables', value: '21', note: 'MySQL over TLS CA cert' },
@@ -361,7 +361,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'checkout',
-          brand: 'DIVINE FINGERS // PORTAL',
+          brand: 'DIVINE FINGERS: PORTAL',
           nav: ['Open Shifts', 'My Roster', 'EVV Clock', 'Credentials'],
           heading: 'Geofenced EVV Shift Station',
           subheading: 'Embedded shiftLifecycleRunner monitors upcoming and active clinical shifts.',
@@ -374,7 +374,7 @@ window.PORTFOLIO_PROJECTS = [
               { k: 'Compliance Docs', v: 'Private Out-of-Webroot Vault' },
               { k: 'Open Shift Visibility', v: 'Claimed Status Filtered' },
             ],
-            code: 'EVV PUNCH VERIFIED · TLS',
+            code: 'EVV PUNCH VERIFIED, TLS',
             action: 'Sync Shift Timecard ->',
           },
         },
@@ -388,7 +388,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'table',
-          brand: 'DIVINE FINGERS // SECURITY',
+          brand: 'DIVINE FINGERS: SECURITY',
           nav: ['Upload Vault', 'ZIP Defense', 'Audit Logs'],
           heading: 'Defense-in-Depth Safeguards',
           subheading: 'Technical safeguards aligned with PHIPA/PIPEDA principles.',
@@ -505,7 +505,7 @@ window.PORTFOLIO_PROJECTS = [
       {
         group: 'Backend & Workers',
         items: [
-          { name: 'Node.js + Express', detail: '11 route modules · 132 endpoints' },
+          { name: 'Node.js + Express', detail: '11 route modules, 132 endpoints' },
           { name: 'Shift Lifecycle Daemon', detail: 'Embedded transition runner' },
           { name: 'Outbox Mail Worker', detail: 'Resend & Brevo HTTPS adapters' },
         ],
@@ -576,22 +576,22 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'bundaset',
     index: '03',
-    title: 'Bundaset Junior School — Decoupled School & Parent Portal',
+    title: 'Bundaset Junior School, Decoupled School & Parent Portal',
     shortTitle: 'Bundaset School',
-    transitionLabel: 'CASE // BUNDASET',
-    kicker: 'CASE STUDY 03 / EDTECH & EDGE CMS · 2026',
-    status: 'COMPLETED · PRODUCTION',
+    transitionLabel: 'BUNDASET',
+    kicker: 'EdTech & Edge CMS, 2026',
+    status: 'COMPLETED, PRODUCTION',
     category: 'web sec',
     liveUrl: 'https://bundaset-school.ayomidenoch15.workers.dev',
     liveLabel: 'bundaset-school.ayomidenoch15.workers.dev',
     tagline:
-      'Decoupled 3-tier school platform, live Admin CMS, and authenticated Parent & Guardian Portal deployed on Cloudflare Workers + D1 SQLite — with drop-in portability to standalone Node.js, Docker, and PostgreSQL.',
+      'Decoupled 3-tier school platform, live Admin CMS, and authenticated Parent & Guardian Portal deployed on Cloudflare Workers + D1 SQLite, with drop-in portability to standalone Node.js, Docker, and PostgreSQL.',
     meta: [
       { label: 'Role', value: 'Full-Stack & Edge Engineer' },
       { label: 'Year', value: '2026' },
       { label: 'Discipline', value: 'EdTech × Edge Architecture' },
       { label: 'Status', value: 'Completed / Live on Workers' },
-      { label: 'Scale', value: '9 Views · 22+ APIs · 9 Tables' },
+      { label: 'Scale', value: '9 Views, 22+ APIs, 9 Tables' },
     ],
     metrics: [
       { value: '9', suffix: '', label: 'Web & Portal Views' },
@@ -620,10 +620,10 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'dashboard',
-          brand: 'BUNDASET // PARENT PORTAL',
+          brand: 'BUNDASET: PARENT PORTAL',
           nav: ['Overview', 'Attendance', 'Academics', 'Fees', 'Messages'],
           heading: 'Family Snapshot & Progress',
-          subheading: 'Isolated HttpOnly parent session · Multi-child switcher',
+          subheading: 'Isolated HttpOnly parent session, Multi-child switcher',
           kpis: [
             { label: 'Portal Modules', value: '7 Tabs', note: 'Overview to Account Settings' },
             { label: 'Data Store', value: 'D1 SQLite', note: 'Postgres & JSON portable' },
@@ -645,7 +645,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'table',
-          brand: 'BUNDASET // ADMIN CMS',
+          brand: 'BUNDASET: ADMIN CMS',
           nav: ['CMS Editor', 'Submissions', 'Portal Records', 'Media'],
           heading: 'School Operations & Publishing',
           subheading: 'Protected by dedicated bundaset_admin_session cookie',
@@ -666,7 +666,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'checkout',
-          brand: 'BUNDASET // EDGE RUNTIME',
+          brand: 'BUNDASET: EDGE RUNTIME',
           nav: ['Cloudflare D1', 'Node.js API', 'PostgreSQL', 'JSON Local'],
           heading: 'Portable Multi-Platform Backend',
           subheading: 'wrangler.jsonc routes /api/*, /uploads/* & /health to the Worker first.',
@@ -674,12 +674,12 @@ window.PORTFOLIO_PROJECTS = [
             title: 'Production Edge Configuration',
             rows: [
               { k: 'Edge Runtime', v: 'Cloudflare Workers (nodejs_compat)' },
-              { k: 'Primary Database', v: 'Cloudflare D1 (SQLite · 9 tables)' },
+              { k: 'Primary Database', v: 'Cloudflare D1 (SQLite, 9 tables)' },
               { k: 'Password Hashing', v: 'PBKDF2-SHA256 (100k) + scrypt compat' },
               { k: 'Split-Host Fallback', v: 'Node.js + pg Driver + Dockerfile' },
               { k: 'Observability', v: 'Invocation Logs & Traces Enabled' },
             ],
-            code: 'DB_DRIVER: CLOUDFLARE-D1 · HEALTH OK',
+            code: 'DB_DRIVER: CLOUDFLARE-D1, HEALTH OK',
             action: 'Inspect Live Deployment ->',
           },
         },
@@ -687,7 +687,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     overview: {
       challenge:
-        'A growing junior school needed a single platform combining an inviting public website, an online admissions & contact pipeline, a non-technical Admin CMS, and a secure Parent & Guardian Portal—without locking hosting into one expensive vendor or sacrificing edge performance.',
+        'A growing junior school needed a single platform combining an inviting public website, an online admissions & contact pipeline, a non-technical Admin CMS, and a secure Parent & Guardian Portal, without locking hosting into one expensive vendor or sacrificing edge performance.',
       solution:
         'Engineered a clean 3-tier decoupled monorepo (frontend/, backend/, database/) paired with a native Cloudflare Worker + D1 edge entrypoint (cloudflare/worker.js + wrangler.jsonc). The exact same static frontend hydrates live from either Cloudflare D1 at the edge or a containerized Node.js + PostgreSQL API.',
       objectives: [
@@ -702,22 +702,22 @@ window.PORTFOLIO_PROJECTS = [
         'Dual-runtime architecture: Cloudflare Workers Static Assets serve 9 HTML views with /api/* routed through cloudflare/worker.js to D1 SQLite, mirrored by a standalone Node.js API server supporting PostgreSQL and local JSON persistence.',
       layers: [
         {
-          tag: '01 · PRESENTATION TIER',
+          tag: 'PRESENTATION TIER',
           title: '9 Static HTML Views & Hydrator',
           desc: 'Public pages (Home, About, Academics, Facilities, Admissions, Gallery, Contact) plus Admin CMS and Parent Portal consuming /api/cms.',
         },
         {
-          tag: '02 · EDGE / API TIER',
+          tag: 'EDGE / API TIER',
           title: 'Workers Router & Node.js Server',
           desc: '22+ REST endpoints covering auth, CMS publishing, admissions/contact/newsletter intake, media uploads, and parent messaging.',
         },
         {
-          tag: '03 · STORAGE ADAPTERS',
+          tag: 'STORAGE ADAPTERS',
           title: 'D1 SQLite, PostgreSQL & JSON',
           desc: 'Unified 9-table schema supporting Cloudflare D1 in production, pg-backed Postgres for split hosting, and JSON for offline dev.',
         },
         {
-          tag: '04 · OBSERVABILITY',
+          tag: 'OBSERVABILITY',
           title: 'Edge Logging & Health Probe',
           desc: 'Enabled Workers logs and traces with /api/health verifying live driver readiness and structured JSON error reporting.',
         },
@@ -835,7 +835,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     outcomes: {
       summary:
-        'Delivered a complete, live-deployed school web platform, Admin CMS, and Parent Portal on Cloudflare Workers + D1 — engineered cleanly enough to run globally at the edge or split across standalone Node.js and PostgreSQL hosts without rewriting the frontend.',
+        'Delivered a complete, live-deployed school web platform, Admin CMS, and Parent Portal on Cloudflare Workers + D1, engineered cleanly enough to run globally at the edge or split across standalone Node.js and PostgreSQL hosts without rewriting the frontend.',
       highlights: [
         '9 HTML views, 22+ REST API routes, and 9 relational database tables live on Cloudflare Workers + D1',
         '3 storage drivers (Cloudflare D1, PostgreSQL, and local JSON) keeping infrastructure fully portable',
@@ -846,11 +846,11 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'yomi-ajibodu',
     index: '04',
-    title: 'Yomi Ajibodu, M.Ed. — Curriculum Portfolio & Hardened PHP CMS',
+    title: 'Yomi Ajibodu, M.Ed., Curriculum Portfolio & Hardened PHP CMS',
     shortTitle: 'Yomi Ajibodu',
-    transitionLabel: 'CASE // YOMI AJIBODU',
-    kicker: 'CASE STUDY 04 / EDITORIAL CMS & APPSEC · 2026',
-    status: 'COMPLETED · PRODUCTION',
+    transitionLabel: 'YOMI AJIBODU',
+    kicker: 'Editorial CMS & AppSec, 2026',
+    status: 'COMPLETED, PRODUCTION',
     category: 'web sec',
     liveUrl: 'https://yomiajibodu.com',
     liveLabel: 'yomiajibodu.com',
@@ -861,7 +861,7 @@ window.PORTFOLIO_PROJECTS = [
       { label: 'Year', value: '2026' },
       { label: 'Discipline', value: 'Editorial CMS × AppSec' },
       { label: 'Status', value: 'Completed / Live at yomiajibodu.com' },
-      { label: 'Scale', value: '12 Pages · 12 CMS Modules' },
+      { label: 'Scale', value: '12 Pages, 12 CMS Modules' },
     ],
     metrics: [
       { value: '12', suffix: '', label: 'Public Portfolio Pages' },
@@ -890,7 +890,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'dashboard',
-          brand: 'YOMI AJIBODU // STUDIO',
+          brand: 'YOMI AJIBODU: STUDIO',
           nav: ['Overview', 'Theme', 'Portfolio', 'Testimonials', 'Media'],
           heading: 'Live Website Content Studio',
           subheading: 'Authenticated via hardened YOMI_CMS_SESSION + CSRF header',
@@ -915,7 +915,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'catalog',
-          brand: 'YOMI CMS // LOADER',
+          brand: 'YOMI CMS: LOADER',
           nav: ['Poppins', 'Plus Jakarta', 'DM Sans', 'Playfair'],
           heading: 'Zero-Build Design Token Engine',
           subheading: 'Instant theme switching via cms/data/site-data.json hydration.',
@@ -936,10 +936,10 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'checkout',
-          brand: 'YOMI CMS // API.PHP',
+          brand: 'YOMI CMS: API.PHP',
           nav: ['Auth', 'CSRF', 'Rate Limit', 'Backups'],
           heading: 'Security-Hardened Flat-File API',
-          subheading: 'Zero Composer packages · Atomic LOCK_EX temp-file rename writes.',
+          subheading: 'Zero Composer packages, Atomic LOCK_EX temp-file rename writes.',
           panel: {
             title: 'Active API Safeguards',
             rows: [
@@ -947,9 +947,9 @@ window.PORTFOLIO_PROJECTS = [
               { k: 'CSRF Verification', v: '256-bit token + hash_equals()' },
               { k: 'Brute-Force Defense', v: '6 fails / 10 min -> HTTP 429 lockout' },
               { k: 'Atomic Writes', v: 'site-data.json.tmp + LOCK_EX + rename()' },
-              { k: 'Response Headers', v: 'nosniff · SAMEORIGIN · no-store' },
+              { k: 'Response Headers', v: 'nosniff, SAMEORIGIN, no-store' },
             ],
-            code: 'YOMI_CMS_SESSION · HTTPONLY · SAMESITE=LAX',
+            code: 'YOMI_CMS_SESSION, HTTPONLY, SAMESITE=LAX',
             action: 'Visit Live Portfolio ->',
           },
         },
@@ -957,7 +957,7 @@ window.PORTFOLIO_PROJECTS = [
     ],
     overview: {
       challenge:
-        'An instructional designer with 20+ years of experience needed a polished, SEO-ready portfolio website showcasing 6 detailed case studies and a downloadable resume—plus the freedom to edit text, testimonials, fonts, and imagery live on Hostinger shared hosting without maintaining a fragile WordPress install or database server.',
+        'An instructional designer with 20+ years of experience needed a polished, SEO-ready portfolio website showcasing 6 detailed case studies and a downloadable resume, plus the freedom to edit text, testimonials, fonts, and imagery live on Hostinger shared hosting without maintaining a fragile WordPress install or database server.',
       solution:
         'Built a bespoke 12-page Bootstrap 5 editorial website paired with a custom zero-dependency PHP + JSON Content Studio (/admin/ & cms/api.php). Content changes write atomically with rolling backups and hydrate live across all public pages via cms-loader.js, while clean Apache rewrite rules handle HTTPS enforcement and extensionless URLs.',
       objectives: [
@@ -972,22 +972,22 @@ window.PORTFOLIO_PROJECTS = [
         'Lightweight flat-file CMS architecture: static HTML pages hydrate live from site-data.json via cms-loader.js, while authenticated studio edits pass through a hardened PHP API (cms/api.php) behind Apache .htaccess routing.',
       layers: [
         {
-          tag: '01 · PUBLIC PORTFOLIO',
+          tag: 'PUBLIC PORTFOLIO',
           title: '12 Responsive Pages & Sitemap',
           desc: '6 core pages (Home, Portfolio, Expertise, About, Resume, Contact) plus 6 deep case studies under /portfolio/, robots.txt & sitemap.xml.',
         },
         {
-          tag: '02 · HYDRATION & THEME',
+          tag: 'HYDRATION & THEME',
           title: 'cms-loader.js Token Engine',
           desc: 'Fetches cms/data/site-data.json to dynamically swap Google Font pairings, border-radius presets, testimonials, and page copy.',
         },
         {
-          tag: '03 · CONTENT STUDIO',
+          tag: 'CONTENT STUDIO',
           title: '12-Tab Admin Interface',
           desc: 'Dedicated /admin/ SPA covering Overview, Theme, Global Brand, Home, Portfolio, Testimonials, About, Expertise, Resume, Contact, Media & Settings.',
         },
         {
-          tag: '04 · PHP & APACHE LAYER',
+          tag: 'PHP & APACHE LAYER',
           title: 'api.php + .htaccess Rules',
           desc: 'Zero-dependency JSON API with action routing, automatic backups, HTTPS 301 redirects, clean URLs, and 1-month/1-year static asset caching.',
         },
@@ -1104,7 +1104,7 @@ window.PORTFOLIO_PROJECTS = [
     },
     outcomes: {
       summary:
-        'Launched a fast, SEO-indexed portfolio and self-hosted Content Studio at yomiajibodu.com — eliminating WordPress maintenance overhead while protecting admin workflows with bcrypt authentication, CSRF checks, IP rate limiting, and atomic backups.',
+        'Launched a fast, SEO-indexed portfolio and self-hosted Content Studio at yomiajibodu.com, eliminating WordPress maintenance overhead while protecting admin workflows with bcrypt authentication, CSRF checks, IP rate limiting, and atomic backups.',
       highlights: [
         '12 responsive public pages (including 6 detailed instructional design case studies) live at yomiajibodu.com',
         '12-module Content Studio with live theme switching (5 font pairings, 3 radius presets) and zero backend dependencies',
@@ -1115,11 +1115,11 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'aegispay',
     index: '05',
-    title: 'AegisPay — Zero-Trust Treasury Portal',
+    title: 'AegisPay, Zero-Trust Treasury Portal',
     shortTitle: 'AegisPay',
-    transitionLabel: 'CASE // AEGISPAY',
-    kicker: 'CASE STUDY 05 / FINTECH ARCHITECTURE · 2026',
-    status: 'COMPLETED · AUDITED',
+    transitionLabel: 'AEGISPAY',
+    kicker: 'Fintech Architecture, 2026',
+    status: 'COMPLETED, AUDITED',
     category: 'web sec',
     liveUrl: null,
     liveLabel: null,
@@ -1159,18 +1159,18 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'dashboard',
-          brand: 'AEGISPAY // TREASURY',
+          brand: 'AEGISPAY: TREASURY',
           nav: ['Balances', 'Transfers', 'Signers', 'Policies', 'Audit Log'],
           heading: 'Global Liquidity & FX Corridors',
-          subheading: 'Edge RSC stream active · 14ms TTFB · CSP Nonce Enforced',
+          subheading: 'Edge RSC stream active, 14ms TTFB, CSP Nonce Enforced',
           kpis: [
             { label: 'USD Operating Vault', value: '$4,280,910', note: 'Dual-signature required' },
             { label: 'EUR SEPA Reserve', value: '€1,940,000', note: 'Auto-rebalanced' },
             { label: 'GBP Clearing Pool', value: '£865,400', note: 'Instant Faster Payments' },
           ],
           items: [
-            { title: 'Wire #TX-9042 · AWS EMEA', meta: 'Initiated by Treasury Ops · Policy Tier 2', tag: 'AWAITING FIDO2 STEP-UP', value: '$148,500' },
-            { title: 'FX Hedge Swap USD → EUR', meta: 'Executed via Institutional Liquidity Desk', tag: 'SETTLED · IDEMPOTENT', value: '$500,000' },
+            { title: 'Wire #TX-9042, AWS EMEA', meta: 'Initiated by Treasury Ops, Policy Tier 2', tag: 'AWAITING FIDO2 STEP-UP', value: '$148,500' },
+            { title: 'FX Hedge Swap USD EUR', meta: 'Executed via Institutional Liquidity Desk', tag: 'SETTLED, IDEMPOTENT', value: '$500,000' },
             { title: 'Supplier Batch #B-419', meta: '18 Verified Beneficiaries', tag: 'APPROVED (2/2 SIGNERS)', value: '€92,300' },
           ],
         },
@@ -1184,7 +1184,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'checkout',
-          brand: 'AEGISPAY // SIGNER',
+          brand: 'AEGISPAY: SIGNER',
           nav: ['Payload Review', 'Policy Check', 'Hardware Key', 'Broadcast'],
           heading: 'Out-of-Band Transfer Authorization',
           subheading: 'Origin-bound WebAuthn challenge prevents MITM and session replay.',
@@ -1193,12 +1193,12 @@ window.PORTFOLIO_PROJECTS = [
             rows: [
               { k: 'Transfer Reference', v: 'TX-9042-LIVE' },
               { k: 'Idempotency Key', v: 'idem_8f31c902a14d' },
-              { k: 'Beneficiary Verification', v: 'IBAN Match · Signed' },
+              { k: 'Beneficiary Verification', v: 'IBAN Match, Signed' },
               { k: 'CSP Execution Context', v: 'strict-dynamic + nonce' },
               { k: 'Transfer Amount', v: '$148,500.00 USD' },
             ],
-            code: 'FIDO2 · YUBIKEY ASSERTION',
-            action: 'Touch Authenticator to Sign →',
+            code: 'FIDO2, YUBIKEY ASSERTION',
+            action: 'Touch Authenticator to Sign',
           },
         },
       },
@@ -1211,12 +1211,12 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'table',
-          brand: 'AEGISPAY // AUDIT LOG',
+          brand: 'AEGISPAY: AUDIT LOG',
           nav: ['Events', 'CSP Reports', 'Key Registry'],
           heading: 'Security Event & Key Attestation Stream',
           subheading: 'Signed audit trail retained for compliance inspection.',
           items: [
-            { title: 'WEBAUTHN_ASSERT_OK', meta: 'Signer: CFO Hardware Key #02 · Origin verified', tag: 'PASS', value: '12ms' },
+            { title: 'WEBAUTHN_ASSERT_OK', meta: 'Signer: CFO Hardware Key #02, Origin verified', tag: 'PASS', value: '12ms' },
             { title: 'IDEMPOTENCY_DEDUP_HIT', meta: 'Duplicate wire retry suppressed safely', tag: 'GUARDED', value: 'HTTP 409' },
             { title: 'CSP_NONCE_ROTATED', meta: 'Per-request 128-bit cryptographic nonce issued', tag: 'ACTIVE', value: '200 OK' },
             { title: 'POLICY_THRESHOLD_CHECK', meta: 'Transfers > $50k routed to 2-of-3 quorum', tag: 'ENFORCED', value: 'Tier 2' },
@@ -1333,11 +1333,11 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'sentinel',
     index: '06',
-    title: 'Sentinel — Attack Surface Monitor',
+    title: 'Sentinel, Attack Surface Monitor',
     shortTitle: 'Sentinel',
-    transitionLabel: 'CASE // SENTINEL',
-    kicker: 'CASE STUDY 06 / SECURITY TOOLING · 2026',
-    status: 'COMPLETED · ACTIVE LAB',
+    transitionLabel: 'SENTINEL',
+    kicker: 'Security Tooling, 2026',
+    status: 'COMPLETED, ACTIVE LAB',
     category: 'sec',
     liveUrl: null,
     liveLabel: null,
@@ -1377,13 +1377,13 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'dashboard',
-          brand: 'SENTINEL // TELEMETRY',
+          brand: 'SENTINEL: TELEMETRY',
           nav: ['Surface Map', 'Drift Alerts', 'TLS Matrix', 'Webhooks'],
           heading: 'External Perimeter Posture',
-          subheading: 'Go worker pool active · 12s alert SLA · Zero active exploitation',
+          subheading: 'Go worker pool active, 12s alert SLA, Zero active exploitation',
           kpis: [
             { label: 'Monitored Domains', value: '148', note: 'Across 4 cloud edge zones' },
-            { label: 'Open Drift Findings', value: '03', note: '2 Low · 1 Medium' },
+            { label: 'Open Drift Findings', value: '03', note: '2 Low, 1 Medium' },
             { label: 'Header Compliance', value: '98.4%', note: 'CSP / HSTS / XFO' },
           ],
           items: [
@@ -1402,7 +1402,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'table',
-          brand: 'SENTINEL // ALERTS',
+          brand: 'SENTINEL: ALERTS',
           nav: ['Critical', 'Headers', 'DNS/CT', 'Suppressed'],
           heading: 'Prioritized Drift Queue',
           subheading: 'PostgreSQL time-series diff against last verified baseline.',
@@ -1423,7 +1423,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'split',
-          brand: 'SENTINEL // INSPECTOR',
+          brand: 'SENTINEL: INSPECTOR',
           nav: ['Snapshot Diff', 'Webhook HMAC'],
           heading: 'Baseline vs Observed Diff',
           subheading: 'Automated check verifying production edge parity after deployment.',
@@ -1474,7 +1474,7 @@ window.PORTFOLIO_PROJECTS = [
       summary:
         'Designed with minimal privilege: Sentinel inspects only public perimeter metadata without storing target production credentials.',
       controls: [
-        { domain: 'LEAST PRIVILEGE', title: 'Zero-Credential Passive Recon', detail: 'Operates entirely on public DNS, TLS, CT, and HTTP metadata — zero target secrets needed.' },
+        { domain: 'LEAST PRIVILEGE', title: 'Zero-Credential Passive Recon', detail: 'Operates entirely on public DNS, TLS, CT, and HTTP metadata, zero target secrets needed.' },
         { domain: 'WEBHOOK SECURITY', title: 'Encrypted HMAC Alerting', detail: 'Alerts are signed with rotating HMAC-SHA256 secrets and timestamp tolerances to block spoofing.' },
         { domain: 'WORKSPACE ISOLATION', title: 'Role-Scoped Audit Trails', detail: 'Every baseline update, mute rule, and alert acknowledgment is logged per workspace role.' },
         { domain: 'SSRF PREVENTION', title: 'Egress IP Allowlist Filters', detail: 'Scanner probes reject private RFC1918, loopback, and cloud metadata IP ranges before dialing.' },
@@ -1544,11 +1544,11 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'kinetix',
     index: '07',
-    title: 'Kinetix — Motion UI System',
+    title: 'Kinetix, Motion UI System',
     shortTitle: 'Kinetix',
-    transitionLabel: 'CASE // KINETIX',
-    kicker: 'CASE STUDY 07 / DESIGN SYSTEM · 2025',
-    status: 'COMPLETED · OPEN SPEC',
+    transitionLabel: 'KINETIX',
+    kicker: 'Design System, 2025',
+    status: 'COMPLETED, OPEN SPEC',
     category: 'web',
     liveUrl: null,
     liveLabel: null,
@@ -1558,7 +1558,7 @@ window.PORTFOLIO_PROJECTS = [
       { label: 'Role', value: 'Design Systems & UI Engineer' },
       { label: 'Year', value: '2025' },
       { label: 'Discipline', value: 'Frontend Engineering' },
-      { label: 'Runtime Footprint', value: '4.8 KB Gzipped · Zero Deps' },
+      { label: 'Runtime Footprint', value: '4.8 KB Gzipped, Zero Deps' },
       { label: 'Accessibility', value: 'WCAG 2.1 AA Compliant' },
     ],
     metrics: [
@@ -1577,7 +1577,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'tokens',
-          brand: 'KINETIX // DESIGN SYSTEM',
+          brand: 'KINETIX: DESIGN SYSTEM',
           nav: ['Motion Tokens', 'Primitives', 'Choreography', 'A11y Matrix'],
           heading: 'Compositor-Safe Motion Grammar',
           subheading: 'Every primitive animates exclusively via transform and opacity on GPU layers.',
@@ -1602,10 +1602,10 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'catalog',
-          brand: 'KINETIX // PRIMITIVES',
+          brand: 'KINETIX: PRIMITIVES',
           nav: ['All', 'Navigation', 'Overlays', 'Feedback'],
           heading: 'Zero-Sink Component Primitives',
-          subheading: 'Strict Trusted Types compliance — textContent & DocumentFragment only.',
+          subheading: 'Strict Trusted Types compliance, textContent & DocumentFragment only.',
           filters: ['Disclosure', 'Segmented Bar', 'Focus Drawer', 'Scroll Ring'],
           items: [
             { title: 'Accordion Disclosure', meta: 'aria-expanded + smooth CSS grid-row interpolation', tag: 'WCAG AA', value: '420 B' },
@@ -1624,7 +1624,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'split',
-          brand: 'KINETIX // TELEMETRY',
+          brand: 'KINETIX: TELEMETRY',
           nav: ['Frame Profiler', 'Reduced Motion'],
           heading: 'Read-Then-Write Frame Loop',
           subheading: 'Batches getBoundingClientRect() reads ahead of style writes.',
@@ -1644,7 +1644,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'table',
-          brand: 'KINETIX // CI MATRIX',
+          brand: 'KINETIX: CI MATRIX',
           nav: ['Trusted Types', 'Contrast', 'Keyboard'],
           heading: 'Automated Quality Gates',
           subheading: 'Enforced on every component release.',
@@ -1765,11 +1765,11 @@ window.PORTFOLIO_PROJECTS = [
   {
     id: 'vanguard',
     index: '08',
-    title: 'Vanguard — OAuth 2.1 & Session Gateway',
+    title: 'Vanguard, OAuth 2.1 & Session Gateway',
     shortTitle: 'Vanguard',
-    transitionLabel: 'CASE // VANGUARD',
-    kicker: 'CASE STUDY 08 / IDENTITY & IAM · 2025',
-    status: 'COMPLETED · HARDENED',
+    transitionLabel: 'VANGUARD',
+    kicker: 'Identity & IAM, 2025',
+    status: 'COMPLETED, HARDENED',
     category: 'web sec',
     liveUrl: null,
     liveLabel: null,
@@ -1809,18 +1809,18 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'dashboard',
-          brand: 'VANGUARD // IAM BROKER',
+          brand: 'VANGUARD: IAM BROKER',
           nav: ['Tenants', 'Clients', 'Sessions', 'Revocations'],
           heading: 'Multi-Tenant Auth Telemetry',
-          subheading: 'Fastify cluster + Redis Lua scripts · 9ms p95 introspection',
+          subheading: 'Fastify cluster + Redis Lua scripts, 9ms p95 introspection',
           kpis: [
             { label: 'Active Session Families', value: '18,420', note: 'Redis Ephemeral Store' },
             { label: 'Reuse Revocations (30d)', value: '14', note: 'Auto-terminated cleanly' },
             { label: 'Introspection p95', value: '8.7ms', note: 'Edge PoP cached JWKS' },
           ],
           items: [
-            { title: 'Tenant: Acme Cloud Console', meta: 'PKCE S256 Enforced · Strict Redirect URI Match', tag: 'ACTIVE', value: '9,120 Users' },
-            { title: 'Family #fam_441c Revoked', meta: 'Old refresh token replayed — entire token chain invalidated', tag: 'REUSE BLOCKED', value: '2ms Lock' },
+            { title: 'Tenant: Acme Cloud Console', meta: 'PKCE S256 Enforced, Strict Redirect URI Match', tag: 'ACTIVE', value: '9,120 Users' },
+            { title: 'Family #fam_441c Revoked', meta: 'Old refresh token replayed, entire token chain invalidated', tag: 'REUSE BLOCKED', value: '2ms Lock' },
             { title: 'Cookie Jar Partitioning', meta: '__Host- prefix + HttpOnly + SameSite=Lax/Strict', tag: 'ENFORCED', value: 'HTTPS Only' },
           ],
         },
@@ -1834,7 +1834,7 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'split',
-          brand: 'VANGUARD // PROTOCOL',
+          brand: 'VANGUARD: PROTOCOL',
           nav: ['Authorize Trace', 'Token Rotation'],
           heading: 'OAuth 2.1 Hardened Flow',
           subheading: 'Implicit grant and ROPC disabled globally across all tenants.',
@@ -1854,15 +1854,15 @@ window.PORTFOLIO_PROJECTS = [
         kind: 'mockup',
         mockup: {
           layout: 'table',
-          brand: 'VANGUARD // SESSIONS',
+          brand: 'VANGUARD: SESSIONS',
           nav: ['Active Grants', 'Anomalies', 'JWKS Keys'],
           heading: 'Session Risk & Revocation Matrix',
           subheading: 'Instant propagation across downstream Fastify & microservice gateways.',
           items: [
-            { title: 'ses_992a · Chrome / Windows', meta: 'Device fingerprint match · Token Gen #3', tag: 'HEALTHY', value: 'Score 0.04' },
-            { title: 'ses_410f · Unknown CLI Agent', meta: 'IP ASN shift + refresh delay anomaly detected', tag: 'CHALLENGED', value: 'Score 0.78' },
-            { title: 'ses_104b · Legacy Mobile App', meta: 'Token reuse triggered immediate family kill switch', tag: 'REVOKED', value: 'Killed' },
-            { title: 'jwks_2025_q4', meta: 'EdDSA Ed25519 signing key · Auto-rotation ready', tag: 'PRIMARY', value: 'Valid 45d' },
+            { title: 'ses_992a, Chrome / Windows', meta: 'Device fingerprint match, Token Gen #3', tag: 'HEALTHY', value: 'Score 0.04' },
+            { title: 'ses_410f, Unknown CLI Agent', meta: 'IP ASN shift + refresh delay anomaly detected', tag: 'CHALLENGED', value: 'Score 0.78' },
+            { title: 'ses_104b, Legacy Mobile App', meta: 'Token reuse triggered immediate family kill switch', tag: 'REVOKED', value: 'Killed' },
+            { title: 'jwks_2025_q4', meta: 'EdDSA Ed25519 signing key, Auto-rotation ready', tag: 'PRIMARY', value: 'Valid 45d' },
           ],
         },
       },
@@ -1891,7 +1891,7 @@ window.PORTFOLIO_PROJECTS = [
       subsystems: [
         { tag: 'PROTOCOL', title: 'Strict OAuth 2.1 Enforcement', detail: 'Disables implicit flow, ROPC, and wildcard redirect URIs; requires S256 PKCE on every client.' },
         { tag: 'TOKEN ROTATION', title: 'Reuse Detection Kill Switch', detail: 'Replaying any previously rotated refresh token immediately invalidates every active descendant token.' },
-        { tag: 'ISOLATION', title: 'BFF Cookie Boundary', detail: 'Tokens never touch browser JS storage — encrypted session handles stay in SameSite HTTP-only cookies.' },
+        { tag: 'ISOLATION', title: 'BFF Cookie Boundary', detail: 'Tokens never touch browser JS storage, encrypted session handles stay in SameSite HTTP-only cookies.' },
         { tag: 'LATENCY', title: 'Sub-10ms Introspection', detail: 'Pipelined Redis lookups and local JWKS verification keep service-to-service auth overhead negligible.' },
       ],
       flowTitle: 'Refresh Rotation & Reuse Detection Flow',

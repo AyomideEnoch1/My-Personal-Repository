@@ -97,7 +97,7 @@
 
     if (preloaderCounter) preloaderCounter.textContent = '00';
     if (preloaderBar) preloaderBar.style.width = '0%';
-    if (preloaderPhase) preloaderPhase.textContent = '01 // INITIALIZING SYSTEM';
+    if (preloaderPhase) preloaderPhase.textContent = 'Loading';
     preloaderTeleRows.forEach((row) => row.classList.remove('is-lit'));
 
     void preloader.offsetWidth;
@@ -116,13 +116,13 @@
 
       if (preloaderPhase) {
         if (val < 25) {
-          preloaderPhase.textContent = '01 // INITIALIZING SYSTEM';
+          preloaderPhase.textContent = 'Loading';
         } else if (val < 58) {
-          preloaderPhase.textContent = '02 // WEB ARCHITECTURE';
+          preloaderPhase.textContent = 'Architecture';
         } else if (val < 88) {
-          preloaderPhase.textContent = '03 // APPLICATION SECURITY';
+          preloaderPhase.textContent = 'Security';
         } else {
-          preloaderPhase.textContent = '04 // READY TO ENTER';
+          preloaderPhase.textContent = 'Ready';
         }
       }
 
@@ -725,7 +725,7 @@
         '8F4C 92B1 D30E 441A 7C12  E09B 55D8 3A11 6F04 9A21';
       if (navigator.clipboard) navigator.clipboard.writeText(key).catch(() => {});
       const prev = copyPgpBtn.textContent;
-      copyPgpBtn.textContent = 'COPIED ✓';
+      copyPgpBtn.textContent = 'Copied';
       setTimeout(() => { copyPgpBtn.textContent = prev; }, 1800);
     });
   }
@@ -744,10 +744,10 @@
       );
       const okMsg =
         contactForm.dataset.successMessage ||
-        'TRANSMISSION VERIFIED — MESSAGE RECEIVED. I WILL RESPOND WITHIN 24 HOURS.';
+        'Message received. I will respond within 24 hours.';
 
       if (submitBtn) submitBtn.disabled = true;
-      formStatus.textContent = 'SENDING TRANSMISSION...';
+      formStatus.textContent = 'Sending message...';
 
       try {
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
@@ -765,7 +765,7 @@
         formStatus.textContent = okMsg;
         contactForm.reset();
       } catch {
-        formStatus.textContent = 'Network unavailable — please email directly.';
+        formStatus.textContent = 'Network unavailable, please email directly.';
       } finally {
         if (submitBtn) submitBtn.disabled = false;
       }
@@ -1068,11 +1068,11 @@
 
   /* Top-of-page overscroll -> Previous page */
   const PREV_PAGE_MAP = {
-    'work.html': { href: 'index.html', label: '00 // HOME' },
-    'project.html': { href: 'work.html', label: '01 // SELECTED WORK' },
-    'security.html': { href: 'work.html', label: '01 // SELECTED WORK' },
-    'about.html': { href: 'security.html', label: '02 // SECURITY LAB' },
-    'contact.html': { href: 'about.html', label: '03 // ABOUT' },
+    'work.html': { href: 'index.html', label: 'Home' },
+    'project.html': { href: 'work.html', label: 'Selected Work' },
+    'security.html': { href: 'work.html', label: 'Selected Work' },
+    'about.html': { href: 'security.html', label: 'Security Lab' },
+    'contact.html': { href: 'about.html', label: 'About' },
   };
   const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const prevPage = PREV_PAGE_MAP[currentFile] || null;
@@ -1087,7 +1087,7 @@
     bannerRow.className = 'prev-page-banner-row';
 
     const bannerTitle = document.createElement('span');
-    bannerTitle.textContent = `↑ KEEP SCROLLING · ${prevPage.label}`;
+    bannerTitle.textContent = `Keep scrolling for ${prevPage.label}`;
 
     const bannerPct = document.createElement('span');
     bannerPct.className = 'prev-page-banner-pct';
@@ -1269,7 +1269,7 @@
     const arrowEl = document.createElement('span');
     arrowEl.className = 'scroll-indicator-arrow';
     arrowEl.setAttribute('aria-hidden', 'true');
-    arrowEl.textContent = '↓';
+    arrowEl.textContent = '';
 
     textWrap.appendChild(labelEl);
     textWrap.appendChild(arrowEl);
@@ -1330,13 +1330,13 @@
 
       if (isAtBottom) {
         labelEl.textContent = 'Next page';
-        arrowEl.textContent = '→';
+        arrowEl.textContent = '';
       } else if (scrollY < 48 && pct < 12) {
         labelEl.textContent = 'Scroll';
-        arrowEl.textContent = '↓';
+        arrowEl.textContent = '';
       } else {
         labelEl.textContent = 'Keep scrolling';
-        arrowEl.textContent = '↓';
+        arrowEl.textContent = '';
       }
 
       indicator.classList.toggle('is-at-bottom', isAtBottom);

@@ -21,7 +21,7 @@
   const project = projects[currentIndex];
   const nextProject = projects[(currentIndex + 1) % projects.length];
 
-  document.title = `${project.title} — Case Study | Ayomide Enoch`;
+  document.title = `${project.title} | Ayomide Enoch`;
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute('content', project.tagline);
 
@@ -36,7 +36,7 @@
     nextPortal.dataset.transitionLabel = nextProject.transitionLabel;
   }
   if (nextTitleEl) {
-    nextTitleEl.textContent = `${nextProject.index} — ${nextProject.title}`;
+    nextTitleEl.textContent = nextProject.title;
   }
   if (nextFooter) {
     nextFooter.dataset.guideLabel = `Next: ${nextProject.shortTitle}`;
@@ -166,9 +166,9 @@
 
   const heroContainer = el('div', 'container');
 
-  const backLink = el('a', 'report-back-link', '← Back to All Projects');
+  const backLink = el('a', 'report-back-link', 'Back to Projects');
   backLink.setAttribute('href', 'work.html');
-  backLink.setAttribute('data-transition-label', '01 // SELECTED WORK');
+  backLink.setAttribute('data-transition-label', 'Work');
   backLink.setAttribute('data-reveal', 'up-sm');
   backLink.setAttribute('data-delay', '0');
   heroContainer.appendChild(backLink);
@@ -195,7 +195,7 @@
     heroActions.setAttribute('data-reveal', 'up-sm');
     heroActions.setAttribute('data-delay', '180');
 
-    const liveBtn = el('a', 'btn btn-primary', 'Visit Live Site ↗');
+    const liveBtn = el('a', 'btn btn-primary', 'Visit Live Site');
     liveBtn.setAttribute('href', project.liveUrl);
     liveBtn.setAttribute('target', '_blank');
     liveBtn.setAttribute('rel', 'noopener noreferrer');
@@ -203,7 +203,7 @@
     heroActions.appendChild(liveBtn);
 
     if (project.liveLabel) {
-      heroActions.appendChild(el('span', 'report-live-domain', `LIVE // ${project.liveLabel}`));
+      heroActions.appendChild(el('span', 'report-live-domain', `Live: ${project.liveLabel}`));
     }
     heroContainer.appendChild(heroActions);
   }
@@ -248,13 +248,13 @@
   tocBar.setAttribute('aria-label', 'Project report sections');
   const tocInner = el('div', 'container report-toc-inner');
   [
-    { href: '#ui-gallery', label: '01 · UI Gallery' },
-    { href: '#brief', label: '02 · Challenge & Solution' },
-    { href: '#architecture', label: '03 · System Architecture' },
-    { href: '#security', label: '04 · Security Implementation' },
-    { href: '#stack', label: '05 · Tech Stack' },
-    { href: '#features', label: '06 · Modules & Roles' },
-    { href: '#outcomes', label: '07 · Outcomes' },
+    { href: '#ui-gallery', label: 'UI Gallery' },
+    { href: '#brief', label: 'Challenge & Solution' },
+    { href: '#architecture', label: 'System Architecture' },
+    { href: '#security', label: 'Security Implementation' },
+    { href: '#stack', label: 'Tech Stack' },
+    { href: '#features', label: 'Modules & Roles' },
+    { href: '#outcomes', label: 'Outcomes' },
   ].forEach((link) => {
     const a = el('a', 'report-toc-link', link.label);
     a.setAttribute('href', link.href);
@@ -273,7 +273,7 @@
   const galleryCont = el('div', 'container');
   galleryCont.appendChild(
     makeSectionHeader(
-      '01 / INTERFACE PREVIEW',
+      'Interface Preview',
       'User Interface & Visual Surfaces',
       'Select any screen frame to inspect it in full-width lightbox mode.'
     )
@@ -297,7 +297,7 @@
     activeSlide = (index + galleryItems.length) % galleryItems.length;
     const item = galleryItems[activeSlide];
 
-    if (lbBadge) lbBadge.textContent = `${item.badge} · ${item.route}`;
+    if (lbBadge) lbBadge.textContent = `${item.badge}, ${item.route}`;
     if (lbTitle) lbTitle.textContent = item.title;
     if (lbCounter) {
       lbCounter.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(galleryItems.length).padStart(2, '0')}`;
@@ -376,7 +376,7 @@
     bar.appendChild(el('span', 'browser-route', item.route));
     const rightMeta = el('div', 'browser-bar-right');
     rightMeta.appendChild(el('span', 'browser-badge', item.badge));
-    rightMeta.appendChild(el('span', 'browser-expand', 'Expand ↗'));
+    rightMeta.appendChild(el('span', 'browser-expand', 'Expand'));
     bar.appendChild(rightMeta);
     frame.appendChild(bar);
 
@@ -398,7 +398,7 @@
     if (isPrimary && project.liveUrl) {
       const metaHead = el('div', 'gallery-card-head');
       metaHead.appendChild(el('h3', 'gallery-card-title', item.title));
-      const liveLink = el('a', 'gallery-live-link', 'Open Live Site ↗');
+      const liveLink = el('a', 'gallery-live-link', 'Open Live Site');
       liveLink.setAttribute('href', project.liveUrl);
       liveLink.setAttribute('target', '_blank');
       liveLink.setAttribute('rel', 'noopener noreferrer');
@@ -437,7 +437,7 @@
   briefSec.dataset.guideLabel = 'Brief';
   const briefCont = el('div', 'container');
   briefCont.appendChild(
-    makeSectionHeader('02 / PROBLEM & APPROACH', 'Engineering Scope & Objectives')
+    makeSectionHeader('Problem & Approach', 'Engineering Scope & Objectives')
   );
 
   const briefGrid = el('div', 'cap-grid');
@@ -445,7 +445,7 @@
   challengePanel.setAttribute('data-reveal', 'left');
   challengePanel.setAttribute('data-delay', '0');
   const chHead = el('div', 'cap-header');
-  chHead.appendChild(el('span', 'cap-index', '01 // THE CHALLENGE'));
+  chHead.appendChild(el('span', 'cap-index', 'The Challenge'));
   challengePanel.appendChild(chHead);
   challengePanel.appendChild(el('h3', 'cap-title', 'Problem Context'));
   challengePanel.appendChild(el('p', 'cap-desc', project.overview.challenge));
@@ -455,7 +455,7 @@
   solutionPanel.setAttribute('data-reveal', 'right');
   solutionPanel.setAttribute('data-delay', '90');
   const solHead = el('div', 'cap-header');
-  solHead.appendChild(el('span', 'cap-index', '02 // THE SOLUTION'));
+  solHead.appendChild(el('span', 'cap-index', 'The Solution'));
   solutionPanel.appendChild(solHead);
   solutionPanel.appendChild(el('h3', 'cap-title', 'Implemented Architecture'));
   solutionPanel.appendChild(el('p', 'cap-desc', project.overview.solution));
@@ -485,7 +485,7 @@
   archSec.dataset.guideLabel = 'Architecture';
   const archCont = el('div', 'container');
   archCont.appendChild(
-    makeSectionHeader('03 / SYSTEM ARCHITECTURE', 'Topology, Data & Execution Flow', project.architecture.summary)
+    makeSectionHeader('System Architecture', 'Topology, Data & Execution Flow', project.architecture.summary)
   );
 
   if (Array.isArray(project.architecture.layers) && project.architecture.layers.length) {
@@ -500,7 +500,7 @@
       diagram.appendChild(node);
 
       if (idx < project.architecture.layers.length - 1) {
-        const arrow = el('span', 'arch-arrow', '→');
+        const arrow = el('span', 'arch-arrow', '');
         arrow.setAttribute('aria-hidden', 'true');
         diagram.appendChild(arrow);
       }
@@ -550,7 +550,7 @@
   secSec.dataset.guideLabel = 'Security';
   const secCont = el('div', 'container');
   secCont.appendChild(
-    makeSectionHeader('04 / SECURITY HARDENING', 'Security Implementation & Threat Mitigations', project.security.summary)
+    makeSectionHeader('Security Hardening', 'Security Implementation & Threat Mitigations', project.security.summary)
   );
 
   if (Array.isArray(project.security.controls) && project.security.controls.length) {
@@ -604,7 +604,7 @@
   stackSec.dataset.guideLabel = 'Tech Stack';
   const stackCont = el('div', 'container');
   stackCont.appendChild(
-    makeSectionHeader('05 / TECHNOLOGY INVENTORY', 'Full Stack Breakdown')
+    makeSectionHeader('Technology Inventory', 'Full Stack Breakdown')
   );
 
   const stackGrid = el('div', 'stack-grid');
@@ -613,7 +613,7 @@
     card.setAttribute('data-reveal', 'up');
     card.setAttribute('data-delay', String(idx * 70));
     const head = el('div', 'cap-header');
-    head.appendChild(el('span', 'cap-index', `${String(idx + 1).padStart(2, '0')} // ${grp.group.toUpperCase()}`));
+    head.appendChild(el('span', 'cap-index', grp.group));
     card.appendChild(head);
 
     const ul = el('ul', 'cap-list');
@@ -638,7 +638,7 @@
   featSec.dataset.guideLabel = 'Features';
   const featCont = el('div', 'container');
   featCont.appendChild(
-    makeSectionHeader('06 / CAPABILITIES & ACCESS', 'Functional Modules & Role Matrix')
+    makeSectionHeader('Capabilities & Access', 'Functional Modules & Role Matrix')
   );
 
   if (Array.isArray(project.features.modules) && project.features.modules.length) {
@@ -695,7 +695,7 @@
   outSec.dataset.guideLabel = 'Outcomes';
   const outCont = el('div', 'container');
   outCont.appendChild(
-    makeSectionHeader('07 / DELIVERY & OUTCOMES', 'Verification Results & Impact')
+    makeSectionHeader('Delivery & Outcomes', 'Verification Results & Impact')
   );
 
   const outPanel = el('div', 'outcomes-panel');
@@ -711,7 +711,7 @@
 
   const ctaRow = el('div', 'report-cta-row');
   if (project.liveUrl) {
-    const liveOutcomeBtn = el('a', 'btn btn-primary', 'Visit Live Site ↗');
+    const liveOutcomeBtn = el('a', 'btn btn-primary', 'Visit Live Site');
     liveOutcomeBtn.setAttribute('href', project.liveUrl);
     liveOutcomeBtn.setAttribute('target', '_blank');
     liveOutcomeBtn.setAttribute('rel', 'noopener noreferrer');
@@ -721,15 +721,15 @@
   const talkBtn = el(
     'a',
     project.liveUrl ? 'btn btn-outline' : 'btn btn-primary',
-    'Discuss a Similar Architecture ↗'
+    'Discuss a Similar Architecture'
   );
   talkBtn.setAttribute('href', 'contact.html');
-  talkBtn.setAttribute('data-transition-label', '04 // CONTACT');
+  talkBtn.setAttribute('data-transition-label', 'Contact');
   ctaRow.appendChild(talkBtn);
 
-  const allBtn = el('a', 'btn btn-outline', '← All Case Studies');
+  const allBtn = el('a', 'btn btn-outline', 'All Case Studies');
   allBtn.setAttribute('href', 'work.html');
-  allBtn.setAttribute('data-transition-label', '01 // SELECTED WORK');
+  allBtn.setAttribute('data-transition-label', 'Work');
   ctaRow.appendChild(allBtn);
 
   outPanel.appendChild(ctaRow);

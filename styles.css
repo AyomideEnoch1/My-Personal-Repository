@@ -1,7 +1,6 @@
 /* ==========================================================================
-   AYOMIDE ENOCH — 2026 NEO-MODERN LIGHT STUDIO DESIGN SYSTEM
-   Bricolage Grotesque · Manrope · IBM Plex Mono
-   Gallery White (#fafafa) · Neutral Stone (#f2f2f3) · Carbon Obsidian (#18181b)
+   AYOMIDE ENOCH - 2026 LIGHT STUDIO DESIGN SYSTEM
+   Plus Jakarta Sans & Inter
    ========================================================================== */
 
 :root {
@@ -27,10 +26,11 @@
   --shadow-card: 0 12px 36px -14px rgba(17, 17, 19, 0.08);
   --shadow-lift: 0 24px 64px -16px rgba(17, 17, 19, 0.16);
 
-  --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-ui: 'DM Sans', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-curtain: cubic-bezier(0.77, 0, 0.175, 1);
@@ -300,7 +300,7 @@ body.cursor-hover .cursor-ring {
 .preloader-skip:hover {
   background: var(--ink);
   color: var(--bg-elevated);
-  border-color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .preloader-stage {
@@ -650,7 +650,6 @@ html.is-arriving .page-transition {
 .transition-blade {
   background: var(--bg);
   border-right: 1px solid var(--line);
-  border-top: 2px solid var(--ink);
   box-shadow: 0 -20px 52px rgba(17, 17, 19, 0.16);
   transform: translateY(104%);
   will-change: transform;
@@ -866,7 +865,6 @@ html.is-arriving .page-transition .transition-stage {
 .page-transition.is-dir-up .transition-blade {
   transform: translateY(-104%);
   border-top: none;
-  border-bottom: 2px solid var(--ink);
   box-shadow: 0 20px 52px rgba(17, 17, 19, 0.16);
 }
 
@@ -993,27 +991,8 @@ body.is-ready .site-nav {
   transition: color 200ms ease;
 }
 
-.nav-item::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 280ms var(--ease-expo);
-}
-
 .nav-item:hover {
   color: var(--ink);
-}
-
-.nav-item:hover::after,
-.nav-item.is-active::after {
-  transform: scaleX(1);
-  transform-origin: left;
 }
 
 .nav-item.is-active {
@@ -1472,10 +1451,6 @@ body.is-ready .hero-image {
 
 .chapter-statement .text-accent {
   color: #ffffff;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 8px;
-  text-decoration-color: rgba(250, 250, 250, 0.45);
 }
 
 .chapter-specs {
@@ -1668,7 +1643,7 @@ body.is-ready .hero-image {
 }
 
 .btn-outline:hover {
-  border-color: var(--ink);
+  border-color: var(--line-strong);
   background: var(--bg-alt);
   transform: translateY(-2px);
 }
@@ -2169,7 +2144,7 @@ body.is-ready .hero-image {
 
 .modal-close:hover {
   background: var(--bg-alt);
-  border-color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .modal-specs {
@@ -2233,7 +2208,6 @@ body.is-ready .hero-image {
 }
 
 .advisory-list {
-  border-top: 1px solid var(--line-strong);
   background: var(--bg-elevated);
   border-radius: 14px;
   border: 1px solid var(--line);
@@ -2397,7 +2371,7 @@ body.is-ready .hero-image {
 }
 
 .pgp-code {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.73rem;
   color: var(--verified);
   word-break: break-all;
@@ -2521,7 +2495,7 @@ body.is-ready .hero-image {
 
 .next-page-portal:hover,
 .next-page-portal.is-charging {
-  border-color: var(--accent);
+  border-color: var(--line-strong);
   background: var(--bg-elevated);
 }
 
@@ -2681,7 +2655,7 @@ body.is-ready .hero-image {
   opacity: 1;
   transform: translate(-50%, 0);
   pointer-events: auto;
-  border-color: var(--accent);
+  border-color: var(--line-strong);
 }
 
 .prev-page-banner-row {
@@ -2744,7 +2718,7 @@ body.is-ready .scroll-indicator {
 }
 
 .scroll-indicator:hover {
-  border-color: var(--accent);
+  border-color: var(--line-strong);
   transform: translateY(-2px);
 }
 
@@ -5117,38 +5091,10 @@ main .section-pad {
   position: relative;
 }
 
-.section-border-top::before {
-  content: '';
-  position: absolute;
-  top: -1px;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, var(--ink) 0%, var(--line-strong) 55%, transparent 100%);
-  transform-origin: left center;
-  transform: scaleX(var(--sec-p, 1));
-  pointer-events: none;
-}
-
 main .section-kicker {
   display: inline-flex;
   align-items: center;
   gap: 0;
-}
-
-main .section-kicker::before {
-  content: '';
-  display: inline-block;
-  width: 0;
-  height: 1px;
-  background: var(--ink);
-  flex-shrink: 0;
-  transition: width 540ms var(--ease-expo), margin-right 540ms var(--ease-expo);
-}
-
-main .section-kicker.is-revealed::before {
-  width: 18px;
-  margin-right: 10px;
 }
 
 /* 16.2 Upgraded Editorial Reveal Motion inside <main> (no clip-path traps) */
@@ -5173,25 +5119,6 @@ main .section-kicker.is-revealed::before {
 
 .cap-list li {
   position: relative;
-}
-
-.js-reveal .cap-list li::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: var(--ink);
-  opacity: 0.16;
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 640ms var(--ease-expo) 120ms;
-  pointer-events: none;
-}
-
-.js-reveal .cap-list li.is-revealed::after {
-  transform: scaleX(1);
 }
 
 /* 16.3 2-Blade Architectural Split-Shutter Media Unveil */
@@ -5278,33 +5205,11 @@ main .section-kicker.is-revealed::before {
   transform: translate3d(0, var(--media-py, 0px), 0) scale(1.04);
 }
 
-/* 16.4 Scroll-Drawn Architectural Progress Rails */
+/* 16.4 Clean Architectural Cards (no highlighted border bars or rails) */
 .pipeline-grid {
   --rail-p: 0;
   position: relative;
-  padding-top: 18px;
-}
-
-.pipeline-grid::before,
-.pipeline-grid::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  pointer-events: none;
-}
-
-.pipeline-grid::before {
-  background: var(--line);
-}
-
-.pipeline-grid::after {
-  background: var(--ink);
-  transform-origin: left center;
-  transform: scaleX(var(--rail-p, 0));
-  transition: transform 140ms linear;
+  padding-top: 0;
 }
 
 .pipeline-step {
@@ -5316,36 +5221,13 @@ main .section-kicker.is-revealed::before {
     box-shadow 360ms ease;
 }
 
-.pipeline-step::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--ink);
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 520ms var(--ease-expo);
-  pointer-events: none;
-}
-
 .pipeline-step.is-step-lit {
-  border-color: var(--line-strong);
   box-shadow: var(--shadow-lift);
 }
 
-.pipeline-step.is-step-lit::before {
-  transform: scaleX(1);
-}
-
-/* Security advisories smooth inner reveal + crisp left ink indicator */
+/* Security advisories smooth inner reveal (no left highlight border bar) */
 .advisory-item {
   transition: box-shadow 280ms ease;
-}
-
-.advisory-item.is-open {
-  box-shadow: inset 3px 0 0 var(--ink);
 }
 
 .advisory-inner {
@@ -5359,34 +5241,11 @@ main .section-kicker.is-revealed::before {
   transform: translateY(0);
 }
 
-/* About timeline scroll-drawn vertical rail + horizontal tick (no circles) */
+/* About timeline (clean rows, no vertical rail or left ticks) */
 .timeline {
   --rail-p: 0;
   position: relative;
-  padding-left: 24px;
-}
-
-.timeline::before,
-.timeline::after {
-  content: '';
-  position: absolute;
-  left: 4px;
-  top: 0;
-  bottom: 0;
-  pointer-events: none;
-}
-
-.timeline::before {
-  width: 1px;
-  background: var(--line-strong);
-}
-
-.timeline::after {
-  width: 2px;
-  background: var(--ink);
-  transform-origin: top center;
-  transform: scaleY(var(--rail-p, 0));
-  transition: transform 140ms linear;
+  padding-left: 0;
 }
 
 .timeline-item {
@@ -5394,28 +5253,7 @@ main .section-kicker.is-revealed::before {
   transition: border-color 320ms ease;
 }
 
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -24px;
-  top: 31px;
-  width: 10px;
-  height: 2px;
-  background: var(--line-strong);
-  transition: width 360ms var(--ease-expo), background-color 320ms ease;
-  pointer-events: none;
-}
-
-.timeline-item.is-step-lit::before {
-  width: 16px;
-  background: var(--ink);
-}
-
-.timeline-item.is-step-lit {
-  border-bottom-color: var(--line-strong);
-}
-
-/* Project Report architecture node highlight & active TOC pill */
+/* Project Report architecture nodes & active TOC pill */
 .arch-diagram {
   --rail-p: 0;
 }
@@ -5428,27 +5266,8 @@ main .section-kicker.is-revealed::before {
     transform 420ms var(--ease-expo);
 }
 
-.arch-node::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--ink);
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 520ms var(--ease-expo);
-  pointer-events: none;
-}
-
 .arch-node.is-step-lit {
-  border-color: var(--line-strong);
   box-shadow: var(--shadow-lift);
-}
-
-.arch-node.is-step-lit::before {
-  transform: scaleX(1);
 }
 
 .report-toc-link {
@@ -5569,16 +5388,7 @@ main .section-kicker.is-revealed::before {
   }
 
   .timeline {
-    padding-left: 18px;
-  }
-
-  .timeline-item::before {
-    left: -18px;
-    width: 8px;
-  }
-
-  .timeline-item.is-step-lit::before {
-    width: 12px;
+    padding-left: 0;
   }
 
   .media-shutter-blade {
@@ -6163,6 +5973,45 @@ body.is-ready .bottom-dock {
     padding-left: 14px;
     padding-right: 14px;
   }
+}
+
+/* Clean natural sans-serif typography polish (replaces wide mono-style tracking) */
+code,
+pre,
+.pgp-code {
+  font-family: var(--font-code);
+}
+
+.section-kicker,
+.hero-eyebrow,
+.project-kicker,
+.cap-index,
+.sev-tag,
+.plate-caption,
+.chapter-kicker,
+.next-page-kicker,
+.preloader-phase,
+.preloader-id-sub,
+.preloader-tele-key,
+.transition-kicker,
+.transition-label,
+.nav-subbrand,
+.nav-replay,
+.arch-node-tag,
+.report-status,
+.report-live-domain {
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.section-kicker,
+.hero-eyebrow,
+.project-kicker,
+.cap-index,
+.sev-tag,
+.chapter-kicker,
+.next-page-kicker {
+  font-weight: 600;
 }
 
 /* Lenis smooth scroll base integration */
