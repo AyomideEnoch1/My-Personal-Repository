@@ -413,6 +413,11 @@
       const p = smoothProgress;
       if (progressFill) progressFill.style.width = `${(p * 100).toFixed(2)}%`;
 
+      const heroRect = heroTrack.getBoundingClientRect();
+      const viewH = heroSticky ? heroSticky.offsetHeight : window.innerHeight;
+      const inHeroTransition = p >= 0.28 && heroRect.bottom > viewH * 0.82;
+      body.classList.toggle('is-hero-transition', inHeroTransition);
+
       const isDesktop = window.innerWidth > 1024;
       const isPhone = window.innerWidth <= 580;
       const expandT = easeInOutCubic(clamp01(p / 0.54));

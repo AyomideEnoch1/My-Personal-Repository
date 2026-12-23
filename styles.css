@@ -959,11 +959,22 @@ html.is-arriving .page-transition .transition-stage {
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   opacity: 0;
-  transition: opacity 650ms var(--ease-expo) 120ms, background-color 280ms ease, border-color 280ms ease;
+  transition: opacity 320ms var(--ease-expo), transform 340ms var(--ease-expo), visibility 340ms ease, background-color 280ms ease, border-color 280ms ease;
 }
 
 body.is-ready .site-nav {
   opacity: 1;
+}
+
+body.is-ready.is-hero-transition .site-nav {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+  transition:
+    opacity 260ms ease,
+    transform 340ms var(--ease-expo),
+    visibility 0ms linear 340ms;
 }
 
 .nav-brand {
@@ -1435,13 +1446,13 @@ body.is-ready .hero-image {
 /* PHASE 2: FULL-BLEED SCROLL-REVEALED STATEMENT */
 .hero-chapter-two {
   position: absolute;
-  inset: 68px 0 0 0;
+  inset: 0;
   z-index: 6;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 28px;
+  padding: 24px 28px;
   text-align: center;
   gap: 24px;
   opacity: 0;
@@ -3085,9 +3096,9 @@ body.is-ready .scroll-indicator {
 
   .hero-chapter-two {
     position: absolute;
-    inset: 68px 0 0 0;
+    inset: 0;
     margin: 0;
-    padding: 0 24px;
+    padding: 24px;
     border-radius: 0;
     background: transparent;
     opacity: 0;
@@ -3305,8 +3316,8 @@ body.is-ready .scroll-indicator {
   }
 
   .hero-chapter-two {
-    inset: 60px 0 0 0;
-    padding: 0 20px;
+    inset: 0;
+    padding: 24px 20px;
   }
 
   .chapter-statement {
@@ -5486,6 +5497,17 @@ body.is-ready .bottom-dock {
   transform: translate3d(-50%, 0, 0);
 }
 
+body.is-ready.is-hero-transition .bottom-dock {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-50%, 140%, 0);
+  pointer-events: none;
+  transition:
+    opacity 260ms ease,
+    transform 340ms var(--ease-expo),
+    visibility 0ms linear 340ms;
+}
+
 .dock-item {
   position: relative;
   width: 48px;
@@ -5619,7 +5641,7 @@ body.is-ready .bottom-dock {
   }
 
   body.has-bottom-dock .hero-chapter-two {
-    inset: 0 0 84px 0;
+    inset: 0;
   }
 
   body.has-bottom-dock .site-footer {
@@ -7348,6 +7370,8 @@ html.lenis body {
   .has-media-shutter > img, .has-media-shutter .project-img { transform: none !important; transition: none !important; }
   .advisory-inner { opacity: 1 !important; transform: none !important; transition: none !important; }
   .bottom-dock { opacity: 1 !important; transform: translateX(-50%) !important; transition: none !important; }
+  body.is-hero-transition .site-nav,
+  body.is-hero-transition .bottom-dock { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
   .aperture-bg-img { transform: none !important; }
 }
 
