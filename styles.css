@@ -7844,30 +7844,61 @@ footer.site-footer .footer-bottom {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 3px;
-    padding: 0 20px;
-    margin-bottom: 2px;
+    gap: 10px;
+    padding: 6px 20px 4px;
+    margin-bottom: 4px;
     flex-shrink: 0;
   }
 
   #featured .section-kicker {
-    margin-bottom: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(193, 209, 207, 0.52);
+    border: 1px solid rgba(23, 31, 34, 0.12);
+    color: #2D4147;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
   }
 
   #featured .section-title {
-    font-size: clamp(1.14rem, 4.8vw, 1.42rem);
-    line-height: 1.08;
+    font-size: clamp(1.38rem, 5.8vw, 1.72rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: #11191C;
+  }
+
+  #featured .section-title .text-muted {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: 0.85em;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: #52676C;
   }
 
   #featured .section-header-row > a.btn {
-    padding: 5px 12px;
-    font-size: 0.72rem;
+    padding: 7px 18px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: #171F22;
+    border: 1px solid rgba(23, 31, 34, 0.18);
+    box-shadow: 0 8px 18px -10px rgba(23, 31, 34, 0.28);
   }
 
   .featured-deck-stage {
     position: relative;
     width: 100%;
-    height: clamp(490px, 69svh, 600px);
+    height: clamp(476px, 65svh, 570px);
     perspective: 1100px;
     display: flex;
     align-items: center;
@@ -8146,8 +8177,30 @@ footer.site-footer .footer-bottom {
 }
 
 @media (max-width: 768px) and (max-height: 750px) {
+  #featured .section-header-row {
+    gap: 7px;
+    padding: 2px 16px 2px;
+    margin-bottom: 2px;
+  }
+
+  #featured .section-kicker {
+    padding: 3px 10px;
+    font-size: 0.6rem;
+    margin-bottom: 5px;
+  }
+
+  #featured .section-title {
+    font-size: clamp(1.22rem, 5.2vw, 1.44rem);
+    line-height: 1.16;
+  }
+
+  #featured .section-header-row > a.btn {
+    padding: 6px 15px;
+    font-size: 0.72rem;
+  }
+
   .featured-deck-stage {
-    height: 67svh;
+    height: 64svh;
   }
 
   .featured-deck-card {
