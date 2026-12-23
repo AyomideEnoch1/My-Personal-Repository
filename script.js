@@ -1572,4 +1572,14 @@
   })();
 
   handlePageArrival();
+
+  document.querySelectorAll('[data-back-to-top]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (window.PORTFOLIO_SCROLL && typeof window.PORTFOLIO_SCROLL.scrollTo === 'function') {
+        window.PORTFOLIO_SCROLL.scrollTo(0, { duration: 1.0 });
+      } else {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    });
+  });
 })();

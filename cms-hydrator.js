@@ -890,6 +890,26 @@
   function applyData(incoming) {
     currentData = deepMerge(defaults, incoming);
     hydrateGlobal(currentData.global);
+    const ch = currentData.contact && currentData.contact.channels;
+    if (ch) {
+      if (ch.email) {
+        document.querySelectorAll('.footer-email-link').forEach((a) => {
+          a.setAttribute('href', safeHref(`mailto:${ch.email}`, 'mailto:hello@ayomide.dev'));
+          a.textContent = ch.email;
+        });
+      }
+      if (Array.isArray(ch.profiles)) {
+        ch.profiles.forEach((p) => {
+          if (!p || !p.url) return;
+          const lbl = String(p.label || '').toLowerCase();
+          const key = lbl.includes('github') ? 'github' : lbl.includes('linkedin') ? 'linkedin' : (lbl.includes('x') || lbl.includes('twitter')) ? 'x' : '';
+          if (!key) return;
+          document.querySelectorAll(`[data-footer-social="${key}"]`).forEach((a) => {
+            a.setAttribute('href', safeHref(p.url, a.getAttribute('href')));
+          });
+        });
+      }
+    }
     if (page === 'home') hydrateHome(currentData);
     else if (page === 'work') hydrateWork(currentData);
     else if (page === 'security') hydrateSecurity(currentData);

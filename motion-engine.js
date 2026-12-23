@@ -287,7 +287,16 @@
       if (progressFill) window.gsap.set(progressFill, { scaleX: 0 });
       setActiveUI(0);
 
-      const masterTl = window.gsap.timeline({
+      let masterTl = null;
+      const updatePinnedPillGuard = () => {
+        if (!document.body) return;
+        const st = masterTl ? masterTl.scrollTrigger : null;
+        const r = pinnedEl.getBoundingClientRect();
+        const nearTop = r.top < 115 && r.bottom > 0;
+        document.body.classList.toggle('is-in-pinned', Boolean((st && st.isActive) || nearTop));
+      };
+
+      masterTl = window.gsap.timeline({
         scrollTrigger: {
           trigger: pinnedEl,
           start: 'top top',
@@ -297,15 +306,11 @@
           scrub: isMobile ? 0.5 : 0.65,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onToggle: (self) => {
-            if (document.body) {
-              document.body.classList.toggle('is-in-pinned', Boolean(self.isActive));
-            }
+          onToggle: () => {
+            updatePinnedPillGuard();
           },
           onUpdate: (self) => {
-            if (document.body) {
-              document.body.classList.toggle('is-in-pinned', Boolean(self.isActive));
-            }
+            updatePinnedPillGuard();
             const p = self.progress;
             if (progressFill) window.gsap.set(progressFill, { scaleX: p });
             const curTime = p * masterTl.duration();
@@ -404,7 +409,11 @@
         return () => btn.removeEventListener('click', handler);
       });
 
+      addTick(updatePinnedPillGuard);
+      updatePinnedPillGuard();
+
       return () => {
+        removeTick(updatePinnedPillGuard);
         cleanups.forEach((fn) => fn());
         pinnedEl.classList.remove('is-pinned-ready');
         if (document.body) document.body.classList.remove('is-in-pinned');
