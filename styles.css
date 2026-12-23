@@ -7782,8 +7782,8 @@ footer.site-footer .footer-bottom {
 }
 
 #featured.is-featured-pinned > .container {
-  padding-top: clamp(82px, 10vh, 116px);
-  padding-bottom: clamp(68px, 10vh, 116px);
+  padding-top: clamp(96px, 11vh, 132px);
+  padding-bottom: clamp(96px, 11vh, 132px);
   transform: none;
   will-change: transform;
 }
@@ -7810,6 +7810,8 @@ footer.site-footer .footer-bottom {
 
 @media (max-width: 768px) {
   #featured {
+    padding-top: 28px;
+    padding-bottom: 44px;
     background:
       radial-gradient(circle at 18% 22%, rgba(116, 139, 145, 0.34) 0%, transparent 48%),
       radial-gradient(circle at 84% 76%, rgba(102, 107, 100, 0.24) 0%, transparent 52%),
@@ -7825,9 +7827,10 @@ footer.site-footer .footer-bottom {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
     width: 100%;
     flex: 1 1 auto;
+    margin: auto 0;
     min-height: 0;
   }
 
@@ -7840,20 +7843,20 @@ footer.site-footer .footer-bottom {
     height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     padding-left: 0;
     padding-right: 0;
-    padding-top: max(8px, env(safe-area-inset-top, 0px));
-    padding-bottom: 76px;
+    padding-top: max(24px, calc(16px + env(safe-area-inset-top, 0px)));
+    padding-bottom: max(92px, calc(76px + env(safe-area-inset-bottom, 0px)));
   }
 
   #featured .section-header-row {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 10px;
-    padding: 6px 20px 4px;
-    margin-bottom: 4px;
+    gap: 8px;
+    padding: 4px 20px 2px;
+    margin-bottom: 0;
     flex-shrink: 0;
   }
 
@@ -8015,8 +8018,8 @@ footer.site-footer .footer-bottom {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding: 22px 18px 16px;
-    gap: 8px;
+    padding: 20px 18px 14px;
+    gap: 7px;
     text-align: left;
     background: transparent;
     border-top: none;
@@ -8102,7 +8105,7 @@ footer.site-footer .footer-bottom {
     line-height: 1.25;
     letter-spacing: 0.01em;
     box-shadow: 0 10px 22px -8px rgba(23, 31, 34, 0.34);
-    margin-top: 4px;
+    margin-top: 10px;
   }
 
   .featured-deck-arrow {
@@ -8195,6 +8198,11 @@ footer.site-footer .footer-bottom {
 }
 
 @media (max-width: 768px) and (max-height: 750px) {
+  #featured.is-featured-pinned > .container {
+    padding-top: 16px;
+    padding-bottom: 84px;
+  }
+
   #featured .section-header-row {
     gap: 7px;
     padding: 2px 16px 2px;
@@ -8251,7 +8259,7 @@ footer.site-footer .footer-bottom {
   .featured-deck-btn {
     padding: 9px 14px;
     font-size: 0.8rem;
-    margin-top: 2px;
+    margin-top: 7px;
   }
 
   #featured .featured-deck {
