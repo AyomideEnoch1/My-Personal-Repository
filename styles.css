@@ -7885,15 +7885,15 @@ footer.site-footer .footer-bottom {
     border-radius: 8px;
     overflow: hidden;
     transform-style: preserve-3d;
-    background: linear-gradient(155deg, #FFFFFF 0%, #F1F6F6 48%, #DCE7E5 100%);
-    border: 1px solid rgba(23, 31, 34, 0.12);
+    background: linear-gradient(155deg, #D5E4E2 0%, #BFD3D1 52%, #A6C0C3 100%);
+    border: 1.5px solid rgba(23, 31, 34, 0.24);
     box-shadow:
-      0 28px 56px -16px rgba(23, 31, 34, 0.24),
-      0 10px 24px -10px rgba(23, 31, 34, 0.14),
-      inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      0 28px 56px -14px rgba(23, 31, 34, 0.34),
+      0 12px 26px -10px rgba(23, 31, 34, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.72);
     transition: width 540ms var(--ease-expo), transform 520ms var(--ease-expo), opacity 420ms ease, filter 420ms ease, box-shadow 420ms ease;
     text-decoration: none;
-    color: #171F22;
+    color: #11191C;
     will-change: transform, width, opacity;
   }
 
@@ -7946,7 +7946,9 @@ footer.site-footer .footer-bottom {
     margin: 10px auto 0;
     object-fit: contain;
     object-position: center;
-    background: rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(23, 31, 34, 0.10);
+    box-shadow: 0 6px 16px -8px rgba(23, 31, 34, 0.20);
     border-radius: 6px;
     display: block;
     flex-shrink: 0;
@@ -7968,8 +7970,8 @@ footer.site-footer .footer-bottom {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    padding: 14px 18px 16px;
-    gap: 10px;
+    padding: 22px 18px 16px;
+    gap: 8px;
     text-align: left;
     background: transparent;
     border-top: none;
@@ -7988,29 +7990,29 @@ footer.site-footer .footer-bottom {
     font-weight: 800;
     line-height: 1.24;
     letter-spacing: -0.015em;
-    color: #171F22;
+    color: #11191C;
   }
 
   .featured-deck-badge {
     flex-shrink: 0;
     padding: 4px 10px;
     border-radius: 999px;
-    background: #D7E5E3;
-    border: 1px solid rgba(23, 31, 34, 0.12);
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(23, 31, 34, 0.16);
     font-family: var(--font-ui);
     font-size: 0.72rem;
     font-weight: 600;
     line-height: 1.2;
-    color: #2D4147;
+    color: #171F22;
     font-variant-numeric: tabular-nums;
   }
 
   .featured-deck-desc {
     font-family: var(--font-ui);
     font-size: 0.84rem;
-    line-height: 1.55;
+    line-height: 1.52;
     letter-spacing: 0;
-    color: #415054;
+    color: #253438;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -8027,13 +8029,13 @@ footer.site-footer .footer-bottom {
   .featured-deck-tag {
     padding: 4px 11px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid rgba(116, 139, 145, 0.30);
+    background: rgba(255, 255, 255, 0.84);
+    border: 1px solid rgba(23, 31, 34, 0.14);
     font-family: var(--font-ui);
     font-size: 0.71rem;
     font-weight: 600;
     line-height: 1.25;
-    color: #2D4147;
+    color: #171F22;
   }
 
   .featured-deck-btn {
@@ -8051,7 +8053,7 @@ footer.site-footer .footer-bottom {
     line-height: 1.25;
     letter-spacing: 0.01em;
     box-shadow: 0 10px 22px -8px rgba(23, 31, 34, 0.34);
-    margin-top: auto;
+    margin-top: 4px;
   }
 
   .featured-deck-arrow {
@@ -8160,8 +8162,8 @@ footer.site-footer .footer-bottom {
   }
 
   .featured-deck-overlay {
-    padding: 12px 16px 12px;
-    gap: 7px;
+    padding: 16px 16px 12px;
+    gap: 6px;
   }
 
   .featured-deck-title {
@@ -8178,6 +8180,7 @@ footer.site-footer .footer-bottom {
   .featured-deck-btn {
     padding: 9px 14px;
     font-size: 0.8rem;
+    margin-top: 2px;
   }
 
   #featured .featured-deck {
