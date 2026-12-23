@@ -279,7 +279,7 @@
       'stroke-linejoin': 'round',
       'aria-hidden': 'true',
     });
-    svg.appendChild(createSvgEl('path', { d: direction === 'prev' ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5' }));
+    svg.appendChild(createSvgEl('path', { d: direction === 'prev' ? 'M3 10l5-5 5 5' : 'M3 6l5 5 5-5' }));
     return svg;
   }
 
@@ -492,31 +492,6 @@
 
     prevBtn.addEventListener('click', goPrev);
     nextBtn.addEventListener('click', goNext);
-
-    let touchStartX = 0;
-    let touchStartY = 0;
-    stage.addEventListener(
-      'touchstart',
-      (e) => {
-        if (!e.touches || !e.touches.length) return;
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-      },
-      { passive: true }
-    );
-    stage.addEventListener(
-      'touchend',
-      (e) => {
-        if (!e.changedTouches || !e.changedTouches.length) return;
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
-          if (dx < 0) goNext();
-          else goPrev();
-        }
-      },
-      { passive: true }
-    );
 
     setActive(0);
     return {
