@@ -7769,6 +7769,14 @@ footer.site-footer .footer-bottom {
   }
 }
 
+footer.site-footer.site-footer--portal-only {
+  padding: clamp(32px, 5vw, 52px) 0;
+}
+
+footer.site-footer.site-footer--portal-only .next-page-portal {
+  margin-bottom: 0;
+}
+
 /* ==========================================================================
    27. PINNED SELECTED WORK SECTION (HOME #featured)
    Preserves exact bento grid layout & design while gliding smoothly in 100svh
