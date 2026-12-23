@@ -8440,3 +8440,199 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
 #capabilities .cap-panel--porcelain .cap-list li:hover {
   background: rgba(255, 255, 255, 0.10);
 }
+
+/* ==========================================================================
+   29. PINNED WORKFLOW SECTION (#process-pinned) REFINEMENTS
+   Desktop: Taller matched-height image/card pair & crisper 6px image corners
+   Mobile: Clean pill header, balanced image/copy stack, no obstructing pill
+   ========================================================================== */
+
+@media (min-width: 901px) {
+  #process-pinned.is-pinned-ready .pinned-viewport {
+    padding: 82px 0 28px;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-grid {
+    align-items: stretch;
+    gap: clamp(24px, 3.2vw, 44px);
+  }
+
+  #process-pinned.is-pinned-ready .pinned-media-stage {
+    height: clamp(440px, 58vh, 560px);
+    max-height: 60vh;
+    aspect-ratio: auto;
+    border-radius: 6px;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-media-slide,
+  #process-pinned.is-pinned-ready .pinned-media-slide img {
+    border-radius: 6px;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-copy-stage {
+    height: clamp(440px, 58vh, 560px);
+    min-height: 440px;
+    align-items: stretch;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-step {
+    height: 100%;
+    justify-content: center;
+    padding: clamp(32px, 3.6vw, 48px);
+    gap: 18px;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  #process-pinned.is-pinned-ready .pinned-viewport {
+    padding: max(20px, calc(12px + env(safe-area-inset-top, 0px))) 0 max(88px, calc(74px + env(safe-area-inset-bottom, 0px)));
+  }
+
+  #process-pinned.is-pinned-ready .pinned-shell {
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  #process-pinned .pinned-top-bar {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  #process-pinned .section-kicker {
+    display: inline-flex;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(193, 209, 207, 0.14);
+    border: 1px solid rgba(193, 209, 207, 0.24);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+  }
+
+  #process-pinned .pinned-heading {
+    font-size: clamp(1.26rem, 5.2vw, 1.58rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    margin-top: 0;
+  }
+
+  #process-pinned .pinned-counter {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(193, 209, 207, 0.22);
+    color: #E2ECEB;
+    font-size: 0.7rem;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    align-content: center;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-media-stage {
+    order: -1;
+    width: 100%;
+    height: clamp(188px, 27svh, 236px);
+    max-height: 28svh;
+    aspect-ratio: auto;
+    border-radius: 8px;
+    border: 1px solid rgba(193, 209, 207, 0.26);
+  }
+
+  #process-pinned.is-pinned-ready .pinned-media-slide img {
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 8px;
+  }
+
+  #process-pinned .pinned-media-caption {
+    display: none;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-step {
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    gap: 10px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F2F7F6 100%);
+    box-shadow: 0 20px 44px -18px rgba(0, 0, 0, 0.48);
+  }
+
+  #process-pinned .pinned-step-title {
+    font-size: 1.2rem;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  #process-pinned .pinned-step-desc {
+    font-size: 0.85rem;
+    line-height: 1.54;
+    color: #3B494C;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-spec-list li {
+    padding: 7px 0;
+    font-size: 0.8rem;
+    line-height: 1.38;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-spec-list li:nth-child(3) {
+    display: flex;
+  }
+
+  #process-pinned .pinned-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #process-pinned .pinned-step-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #process-pinned .pinned-step-btn {
+    padding: 8px 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border-radius: 999px;
+  }
+}
+
+@media (max-width: 900px) and (max-height: 760px) {
+  #process-pinned.is-pinned-ready .pinned-viewport {
+    padding: 14px 0 80px;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-shell {
+    gap: 10px;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-media-stage {
+    height: 23svh;
+    max-height: 23svh;
+    min-height: 156px;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-step {
+    padding: 14px 15px;
+    gap: 7px;
+  }
+
+  #process-pinned.is-pinned-ready .pinned-spec-list li:nth-child(3) {
+    display: none;
+  }
+}

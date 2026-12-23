@@ -739,8 +739,8 @@
           clipPath: isMobile
             ? 'none'
             : i === 0
-              ? 'inset(0% 0% 0% 0% round 16px)'
-              : 'inset(100% 0% 0% 0% round 16px)',
+              ? 'inset(0% 0% 0% 0% round 6px)'
+              : 'inset(100% 0% 0% 0% round 6px)',
         });
       });
       if (progressFill) window.gsap.set(progressFill, { scaleX: 0 });
@@ -838,7 +838,7 @@
             {
               opacity: 1,
               scale: 1,
-              ...(isMobile ? {} : { clipPath: 'inset(0% 0% 0% 0% round 16px)' }),
+              ...(isMobile ? {} : { clipPath: 'inset(0% 0% 0% 0% round 6px)' }),
               duration: IN_DUR + 0.14,
               ease: 'power3.out',
             },
