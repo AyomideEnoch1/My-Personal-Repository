@@ -8258,3 +8258,100 @@ footer.site-footer .footer-bottom {
     gap: 5px;
   }
 }
+
+/* ==========================================================================
+   28. WEB ENGINEERING CAPABILITY CARD — CORNER SWEEP HOVER EFFECT
+   From Uiverse.io by SouravBandyopadhyay - https://uiverse.io/SouravBandyopadhyay/giant-squid-24
+   MIT License, Copyright (c) SouravBandyopadhyay (Sourav Bandyopadhyay)
+   Adapted to #capabilities .cap-panel:first-child with reference palette (#748B91 -> #171F22, #C1D1CF)
+   ========================================================================== */
+
+#capabilities .cap-panel:first-child {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+#capabilities .cap-panel:first-child > * {
+  position: relative;
+  z-index: 1;
+}
+
+#capabilities .cap-panel:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -16px;
+  right: -16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, #748B91 0%, #171F22 72%);
+  transform: scale(0);
+  transform-origin: 50% 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease-out;
+}
+
+#capabilities .cap-panel:first-child .cap-index,
+#capabilities .cap-panel:first-child .project-title,
+#capabilities .cap-panel:first-child .cap-list,
+#capabilities .cap-panel:first-child .cap-list li,
+#capabilities .cap-panel:first-child .cap-list li span:first-child,
+#capabilities .cap-panel:first-child .cap-list li span:last-child {
+  transition: color 0.42s ease-out, background-color 0.42s ease-out, border-color 0.42s ease-out, transform 260ms var(--ease-expo), padding-left 260ms var(--ease-expo);
+}
+
+#capabilities .cap-panel:first-child:hover::before,
+#capabilities .cap-panel:first-child:focus-within::before {
+  transform: scale(52);
+  opacity: 1;
+}
+
+#capabilities .cap-panel:first-child:hover,
+#capabilities .cap-panel:first-child:focus-within {
+  border-color: rgba(193, 209, 207, 0.34);
+}
+
+#capabilities .cap-panel:first-child:hover .cap-index,
+#capabilities .cap-panel:first-child:focus-within .cap-index {
+  background: rgba(193, 209, 207, 0.18);
+  color: #C1D1CF;
+  border-color: rgba(193, 209, 207, 0.34);
+}
+
+#capabilities .cap-panel:first-child:hover .project-title,
+#capabilities .cap-panel:first-child:focus-within .project-title {
+  color: #FFFFFF;
+}
+
+#capabilities .cap-panel:first-child:hover .cap-list,
+#capabilities .cap-panel:first-child:focus-within .cap-list {
+  border-top-color: rgba(193, 209, 207, 0.22);
+}
+
+#capabilities .cap-panel:first-child:hover .cap-list li,
+#capabilities .cap-panel:first-child:focus-within .cap-list li {
+  border-bottom-color: rgba(193, 209, 207, 0.16);
+}
+
+#capabilities .cap-panel:first-child:hover .cap-list li span:first-child,
+#capabilities .cap-panel:first-child:focus-within .cap-list li span:first-child {
+  color: #F8FBFB;
+}
+
+#capabilities .cap-panel:first-child:hover .cap-list li span:last-child,
+#capabilities .cap-panel:first-child:focus-within .cap-list li span:last-child {
+  color: #C1D1CF;
+}
+
+#capabilities .cap-panel:first-child:hover .cap-list li:hover {
+  background: rgba(193, 209, 207, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #capabilities .cap-panel:first-child::before {
+    transition: none !important;
+  }
+}
