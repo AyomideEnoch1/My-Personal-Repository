@@ -7905,7 +7905,7 @@ footer.site-footer .footer-bottom {
   .featured-deck-stage {
     position: relative;
     width: 100%;
-    height: clamp(476px, 65svh, 570px);
+    height: clamp(436px, 62svh, 540px);
     perspective: 1100px;
     display: flex;
     align-items: center;
@@ -7933,7 +7933,7 @@ footer.site-footer .footer-bottom {
       0 0 0 1px rgba(23, 31, 34, 0.10),
       inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
       inset 0 -1px 0 rgba(255, 255, 255, 0.28);
-    transition: width 540ms var(--ease-expo), transform 520ms var(--ease-expo), opacity 420ms ease, filter 420ms ease, box-shadow 420ms ease;
+    transition: width 540ms var(--ease-expo), transform 520ms var(--ease-expo), opacity 420ms ease, visibility 0ms linear 420ms, filter 420ms ease, box-shadow 420ms ease;
     text-decoration: none;
     color: #11191C;
     will-change: transform, width, opacity;
@@ -7953,41 +7953,35 @@ footer.site-footer .footer-bottom {
     transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
     z-index: 30;
     opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
     filter: none;
+    transition: width 540ms var(--ease-expo), transform 520ms var(--ease-expo), opacity 420ms ease, visibility 0ms linear 0ms, filter 420ms ease, box-shadow 420ms ease;
   }
 
-  .featured-deck-card[data-offset="-1"] {
-    transform: translate3d(0, -14%, -90px) scale(0.92) rotateX(-8deg);
-    z-index: 20;
-    opacity: 0.92;
-    filter: brightness(0.96);
-  }
-
-  .featured-deck-card[data-offset="1"] {
-    transform: translate3d(0, 14%, -90px) scale(0.92) rotateX(8deg);
-    z-index: 20;
-    opacity: 0.92;
-    filter: brightness(0.96);
-  }
-
+  .featured-deck-card[data-offset="-1"],
   .featured-deck-card[data-offset="-2"] {
-    transform: translate3d(0, -22%, -180px) scale(0.84) rotateX(-13deg);
+    transform: translate3d(0, -18%, -120px) scale(0.92) rotateX(-10deg);
     z-index: 10;
-    opacity: 0.42;
-    filter: brightness(0.92);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
+  .featured-deck-card[data-offset="1"],
   .featured-deck-card[data-offset="2"] {
-    transform: translate3d(0, 22%, -180px) scale(0.84) rotateX(13deg);
+    transform: translate3d(0, 18%, -120px) scale(0.92) rotateX(10deg);
     z-index: 10;
-    opacity: 0.42;
-    filter: brightness(0.92);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .featured-deck-card[data-offset="hidden"] {
-    transform: translate3d(0, 0, -240px) scale(0.68);
+    transform: translate3d(0, 0, -180px) scale(0.88);
     z-index: 1;
     opacity: 0;
+    visibility: hidden;
     pointer-events: none;
   }
 
@@ -8224,7 +8218,7 @@ footer.site-footer .footer-bottom {
   }
 
   .featured-deck-stage {
-    height: 64svh;
+    height: 61svh;
   }
 
   .featured-deck-card {
