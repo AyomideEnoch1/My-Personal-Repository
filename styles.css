@@ -7749,7 +7749,7 @@ footer.site-footer .footer-bottom {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 8px;
     width: 100%;
     flex: 1 1 auto;
     min-height: 0;
@@ -7765,16 +7765,19 @@ footer.site-footer .footer-bottom {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding-top: max(18px, env(safe-area-inset-top, 0px));
-    padding-bottom: 84px;
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: max(12px, env(safe-area-inset-top, 0px));
+    padding-bottom: 78px;
   }
 
   #featured .section-header-row {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 6px;
-    margin-bottom: 8px;
+    gap: 4px;
+    padding: 0 20px;
+    margin-bottom: 4px;
     flex-shrink: 0;
   }
 
@@ -7783,8 +7786,8 @@ footer.site-footer .footer-bottom {
   }
 
   #featured .section-title {
-    font-size: clamp(1.35rem, 5.8vw, 1.75rem);
-    line-height: 1.1;
+    font-size: clamp(1.22rem, 5.2vw, 1.55rem);
+    line-height: 1.08;
   }
 
   #featured .section-header-row > a.btn {
@@ -7795,7 +7798,7 @@ footer.site-footer .footer-bottom {
   .featured-deck-stage {
     position: relative;
     width: 100%;
-    height: clamp(336px, 49svh, 430px);
+    height: clamp(440px, 58svh, 540px);
     perspective: 1100px;
     display: flex;
     align-items: center;
@@ -7806,8 +7809,8 @@ footer.site-footer .footer-bottom {
 
   .featured-deck-card {
     position: absolute;
-    width: min(72vw, 276px);
-    height: clamp(220px, 31svh, 280px);
+    width: 84%;
+    height: clamp(320px, 43svh, 410px);
     border-radius: 0;
     overflow: hidden;
     transform-style: preserve-3d;
@@ -7824,7 +7827,9 @@ footer.site-footer .footer-bottom {
   }
 
   .featured-deck-card[data-offset="0"] {
-    width: min(92vw, 368px);
+    width: 100%;
+    border-left: none;
+    border-right: none;
     transform: translate3d(0, 0, 0) scale(1) rotateX(0deg);
     z-index: 30;
     opacity: 1;
@@ -7832,30 +7837,30 @@ footer.site-footer .footer-bottom {
   }
 
   .featured-deck-card[data-offset="-1"] {
-    transform: translate3d(0, -34%, -90px) scale(0.90) rotateX(-12deg);
+    transform: translate3d(0, -24%, -90px) scale(0.92) rotateX(-10deg);
     z-index: 20;
     opacity: 0.88;
     filter: brightness(0.84);
   }
 
   .featured-deck-card[data-offset="1"] {
-    transform: translate3d(0, 34%, -90px) scale(0.90) rotateX(12deg);
+    transform: translate3d(0, 24%, -90px) scale(0.92) rotateX(10deg);
     z-index: 20;
     opacity: 0.88;
     filter: brightness(0.84);
   }
 
   .featured-deck-card[data-offset="-2"] {
-    transform: translate3d(0, -54%, -180px) scale(0.80) rotateX(-18deg);
+    transform: translate3d(0, -36%, -180px) scale(0.84) rotateX(-15deg);
     z-index: 10;
-    opacity: 0.42;
+    opacity: 0.36;
     filter: brightness(0.72);
   }
 
   .featured-deck-card[data-offset="2"] {
-    transform: translate3d(0, 54%, -180px) scale(0.80) rotateX(18deg);
+    transform: translate3d(0, 36%, -180px) scale(0.84) rotateX(15deg);
     z-index: 10;
-    opacity: 0.42;
+    opacity: 0.36;
     filter: brightness(0.72);
   }
 
@@ -7888,9 +7893,9 @@ footer.site-footer .footer-bottom {
 
   .featured-deck-overlay {
     position: absolute;
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
     z-index: 2;
     display: flex;
     flex-direction: column;
@@ -7900,7 +7905,7 @@ footer.site-footer .footer-bottom {
 
   .featured-deck-title {
     font-family: var(--font-display);
-    font-size: 1.04rem;
+    font-size: 1.16rem;
     font-weight: 700;
     line-height: 1.15;
     letter-spacing: -0.02em;
@@ -7957,7 +7962,7 @@ footer.site-footer .footer-bottom {
     display: flex;
     flex-direction: column;
     gap: 4px;
-    padding: 0 8px;
+    padding: 0 20px;
     flex-shrink: 0;
   }
 
@@ -8008,14 +8013,14 @@ footer.site-footer .footer-bottom {
 
 @media (max-width: 768px) and (max-height: 750px) {
   .featured-deck-stage {
-    height: clamp(278px, 42svh, 336px);
+    height: clamp(340px, 50svh, 400px);
   }
 
   .featured-deck-card {
-    height: clamp(184px, 27svh, 224px);
+    height: clamp(250px, 37svh, 310px);
   }
 
   #featured .featured-deck {
-    gap: 8px;
+    gap: 6px;
   }
 }
