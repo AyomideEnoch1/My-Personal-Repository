@@ -5619,19 +5619,19 @@ body.is-ready .bottom-dock {
 
 @media (max-width: 580px) {
   body.has-bottom-dock .bottom-dock {
-    padding: 5px;
+    padding: 6px;
     gap: 6px;
     bottom: max(14px, env(safe-area-inset-bottom, 0px));
   }
 
   body.has-bottom-dock .dock-item {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
   }
 
   body.has-bottom-dock .dock-core {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
   }
 
   body.has-bottom-dock .dock-item.is-active .dock-core {
@@ -5640,8 +5640,8 @@ body.is-ready .bottom-dock {
   }
 
   body.has-bottom-dock .dock-item--ring .dock-core {
-    width: 29px;
-    height: 29px;
+    width: 32px;
+    height: 32px;
   }
 }
 
@@ -6753,43 +6753,70 @@ body.is-in-pinned .scroll-indicator {
   color: var(--ink);
 }
 
-/* Floating bottom dock harmonized to Carbon-Teal & Steel Slate */
+/* Floating bottom dock harmonized to Carbon-Teal & Steel Slate (high visibility) */
 .bottom-dock {
-  background: #171F22;
-  border-color: rgba(193, 209, 207, 0.16);
+  background: rgba(13, 20, 23, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(226, 238, 237, 0.42);
   box-shadow:
-    0 20px 48px -12px rgba(23, 31, 34, 0.56),
-    0 2px 10px rgba(23, 31, 34, 0.28),
-    inset 0 1px 0 rgba(193, 209, 207, 0.14);
+    0 20px 44px -10px rgba(7, 12, 14, 0.64),
+    0 6px 16px rgba(7, 12, 14, 0.36),
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24);
 }
 
 .dock-item {
-  background: #263236;
-  color: #171F22;
+  background: #2A3A40;
+  border: 1px solid rgba(220, 234, 232, 0.22);
+  color: #0F171A;
 }
 
 .dock-core {
-  background: #748B91;
-  color: #171F22;
+  background: #DFECEA;
+  color: #0F171A;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.dock-item svg {
+  width: 18px;
+  height: 18px;
 }
 
 .dock-item.is-active {
-  background: #748B91;
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  box-shadow:
+    0 0 0 2px rgba(223, 236, 234, 0.34),
+    0 6px 16px rgba(0, 0, 0, 0.34);
 }
 
 .dock-item.is-active .dock-core {
   background: transparent;
-  color: #F8FBFB;
+  color: #0F171A;
+  box-shadow: none;
+}
+
+.dock-item.is-active svg {
+  width: 22px;
+  height: 22px;
 }
 
 .dock-item--ring {
-  background: #1C2629;
+  background: #223036;
+  border: 1px solid rgba(220, 234, 232, 0.22);
 }
 
 .dock-item--ring .dock-core {
   background: transparent;
-  border-color: #C1D1CF;
-  color: #C1D1CF;
+  border: 2px solid #F2F8F7;
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.dock-item--ring svg {
+  width: 15px;
+  height: 15px;
 }
 
 /* ==========================================================================
@@ -7768,7 +7795,7 @@ footer.site-footer .footer-bottom {
     padding-left: 0;
     padding-right: 0;
     padding-top: max(8px, env(safe-area-inset-top, 0px));
-    padding-bottom: 72px;
+    padding-bottom: 76px;
   }
 
   #featured .section-header-row {
