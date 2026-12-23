@@ -733,7 +733,7 @@
       }
       if (fields[2]) {
         setText('label', c.channels.profilesLabel, fields[2]);
-        const linksWrap = fields[2].querySelector('div');
+        const linksWrap = fields[2].querySelector('.social-profiles') || fields[2].querySelector('div');
         if (linksWrap && Array.isArray(c.channels.profiles)) {
           const svgNS = 'http://www.w3.org/2000/svg';
           const detectSocialBrand = (label, url) => {
@@ -793,9 +793,12 @@
           linksWrap.textContent = '';
           c.channels.profiles.forEach((p) => {
             const brand = detectSocialBrand(p.label, p.url);
+            const resolvedUrl = safeHref(p.url, 'https://github.com');
             const cleanLabel = String(p.label || '').replace(/\s*↗\s*$/, '').trim();
+            const cardLink = fields[2].querySelector(`[data-social-card-link="${brand}"]`);
+            if (cardLink) cardLink.setAttribute('href', resolvedUrl);
             const a = el('a', `social-btn social-btn--${brand}`);
-            a.setAttribute('href', safeHref(p.url, 'https://github.com'));
+            a.setAttribute('href', resolvedUrl);
             a.setAttribute('target', '_blank');
             a.setAttribute('rel', 'noopener noreferrer');
 
