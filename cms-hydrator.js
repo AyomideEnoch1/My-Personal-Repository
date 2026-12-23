@@ -107,6 +107,10 @@
     const isWide = rowMod === 0 || rowMod === 3;
     const colClass = isWide ? 'project-card--wide' : 'project-card--narrow';
     const card = el('article', `project-card ${colClass}`);
+    if (proj.id) {
+      card.dataset.projectId = proj.id;
+      if (isWorkPage) card.id = `project-${proj.id}`;
+    }
     card.setAttribute('data-category', proj.category || 'web');
     card.setAttribute('data-reveal', 'scale');
     card.setAttribute('data-delay', idx % 2 === 1 ? '110' : '0');

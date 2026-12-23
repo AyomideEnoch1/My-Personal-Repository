@@ -231,8 +231,25 @@
   window.addEventListener('load', refresh, { passive: true });
   window.addEventListener('ae:cms-updated', refresh);
 
-  // ScrollTrigger pinned Selected Work section on Home (preserves exact layout & design)
+  // Shared guard coordinating scroll-indicator visibility across pinned sections
+  const pinnedHideSources = new Set();
+  function setPinnedPillHidden(sourceKey, isHidden) {
+    if (isHidden) {
+      pinnedHideSources.add(sourceKey);
+    } else {
+      pinnedHideSources.delete(sourceKey);
+    }
+    if (document.body) {
+      document.body.classList.toggle('is-in-pinned', pinnedHideSources.size > 0);
+    }
+  }
+
+  // ScrollTrigger pinned Selected Work section on Home
+  // Desktop (>768px): preserves exact bento grid & design with vertical glide
+  // Mobile (<=768px): 3D perspective coverflow deck linking directly to work.html#project-<id>
   let featuredMM = null;
+  let activeMobileDeck = null;
+
   function revealFeaturedCards() {
     const featuredEl = document.getElementById('featured');
     if (!featuredEl) return;
@@ -244,6 +261,274 @@
     });
   }
 
+  function createSvgEl(tag, attrs) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs || {}).forEach((k) => node.setAttribute(k, String(attrs[k])));
+    return node;
+  }
+
+  function makeDeckChevron(direction) {
+    const svg = createSvgEl('svg', {
+      viewBox: '0 0 16 16',
+      width: 16,
+      height: 16,
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': 2,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'aria-hidden': 'true',
+    });
+    svg.appendChild(createSvgEl('path', { d: direction === 'prev' ? 'M10 3L5 8l5 5' : 'M6 3l5 5-5 5' }));
+    return svg;
+  }
+
+  function makeDeckArrow() {
+    const svg = createSvgEl('svg', {
+      viewBox: '0 0 16 16',
+      width: 12,
+      height: 12,
+      fill: 'none',
+      stroke: 'currentColor',
+      'stroke-width': 1.8,
+      'stroke-linecap': 'round',
+      'stroke-linejoin': 'round',
+      'aria-hidden': 'true',
+    });
+    svg.appendChild(createSvgEl('path', { d: 'M4.5 11.5L11.5 4.5M6 4.5h5.5V10' }));
+    return svg;
+  }
+
+  function buildMobileFeaturedDeck(featuredEl, onNavigateIndex) {
+    const inner = featuredEl.querySelector(':scope > .container');
+    if (!inner) return null;
+
+    const existing = inner.querySelector('.featured-deck');
+    if (existing) existing.remove();
+
+    const sourceCards = Array.from(featuredEl.querySelectorAll('.work-grid .project-card'));
+    if (!sourceCards.length) return null;
+
+    const items = sourceCards.map((card, i) => {
+      let id = card.dataset.projectId || '';
+      if (!id) {
+        const href = (card.querySelector('a[href*="project.html?id="]') || {}).getAttribute
+          ? card.querySelector('a[href*="project.html?id="]').getAttribute('href')
+          : '';
+        const match = /[?&]id=([^&#]+)/.exec(href || '');
+        id = match ? decodeURIComponent(match[1]) : `item-${i}`;
+      }
+      const img = card.querySelector('.project-img');
+      const rawTitle = (card.querySelector('.project-title')?.textContent || '').trim();
+      const shortTitle = rawTitle.includes(':') ? rawTitle.split(':')[0].trim() : rawTitle;
+      const kicker = (card.querySelector('.project-kicker')?.textContent || '').trim();
+      const desc = (card.querySelector('.project-desc')?.textContent || '').trim();
+      return {
+        id,
+        imgSrc: img ? img.getAttribute('src') || '' : '',
+        imgAlt: img ? img.getAttribute('alt') || shortTitle : shortTitle,
+        shortTitle,
+        kicker,
+        desc,
+      };
+    });
+
+    const deck = document.createElement('div');
+    deck.className = 'featured-deck';
+    deck.setAttribute('aria-label', 'Featured projects 3D showcase');
+
+    const stage = document.createElement('div');
+    stage.className = 'featured-deck-stage';
+
+    const prevBtn = document.createElement('button');
+    prevBtn.type = 'button';
+    prevBtn.className = 'featured-deck-arrow featured-deck-arrow--prev';
+    prevBtn.setAttribute('aria-label', 'Previous project');
+    prevBtn.appendChild(makeDeckChevron('prev'));
+
+    const nextBtn = document.createElement('button');
+    nextBtn.type = 'button';
+    nextBtn.className = 'featured-deck-arrow featured-deck-arrow--next';
+    nextBtn.setAttribute('aria-label', 'Next project');
+    nextBtn.appendChild(makeDeckChevron('next'));
+
+    stage.appendChild(prevBtn);
+
+    const cardEls = items.map((item, idx) => {
+      const a = document.createElement('a');
+      a.className = 'featured-deck-card';
+      a.href = `work.html#project-${encodeURIComponent(item.id)}`;
+      a.setAttribute('data-transition-label', 'Work');
+      a.setAttribute('aria-label', `Open ${item.shortTitle} on Work page`);
+
+      if (item.imgSrc) {
+        const img = document.createElement('img');
+        img.src = item.imgSrc;
+        img.alt = item.imgAlt;
+        img.className = 'featured-deck-img';
+        a.appendChild(img);
+      }
+
+      const scrim = document.createElement('div');
+      scrim.className = 'featured-deck-scrim';
+      scrim.setAttribute('aria-hidden', 'true');
+      a.appendChild(scrim);
+
+      const overlay = document.createElement('div');
+      overlay.className = 'featured-deck-overlay';
+      const titleEl = document.createElement('span');
+      titleEl.className = 'featured-deck-title';
+      titleEl.textContent = item.shortTitle;
+      const ctaEl = document.createElement('span');
+      ctaEl.className = 'featured-deck-cta';
+      ctaEl.appendChild(document.createTextNode('View on Work page'));
+      ctaEl.appendChild(makeDeckArrow());
+      overlay.appendChild(titleEl);
+      overlay.appendChild(ctaEl);
+      a.appendChild(overlay);
+
+      a.addEventListener('click', (e) => {
+        if (a.getAttribute('data-offset') !== '0') {
+          e.preventDefault();
+          if (typeof onNavigateIndex === 'function') {
+            onNavigateIndex(idx);
+          } else {
+            setActive(idx);
+          }
+        }
+      });
+
+      stage.appendChild(a);
+      return a;
+    });
+
+    stage.appendChild(nextBtn);
+    deck.appendChild(stage);
+
+    const caption = document.createElement('div');
+    caption.className = 'featured-deck-caption';
+    const kickerEl = document.createElement('span');
+    kickerEl.className = 'featured-deck-kicker';
+    const summaryEl = document.createElement('p');
+    summaryEl.className = 'featured-deck-summary';
+    caption.appendChild(kickerEl);
+    caption.appendChild(summaryEl);
+    deck.appendChild(caption);
+
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'featured-deck-dots';
+    dotsWrap.setAttribute('role', 'tablist');
+    dotsWrap.setAttribute('aria-label', 'Featured projects');
+    const dotEls = items.map((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'featured-deck-dot';
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-label', `Show ${item.shortTitle}`);
+      btn.addEventListener('click', () => {
+        if (typeof onNavigateIndex === 'function') {
+          onNavigateIndex(idx);
+        } else {
+          setActive(idx);
+        }
+      });
+      dotsWrap.appendChild(btn);
+      return btn;
+    });
+    deck.appendChild(dotsWrap);
+
+    inner.appendChild(deck);
+
+    let activeIdx = -1;
+    const count = items.length;
+
+    function signedOffset(idx, center) {
+      let diff = idx - center;
+      const half = Math.floor(count / 2);
+      if (diff > half) diff -= count;
+      if (diff < -half) diff += count;
+      if (count % 2 === 0 && diff === -half) diff = half;
+      return diff;
+    }
+
+    function setActive(nextIdx) {
+      const normalized = ((nextIdx % count) + count) % count;
+      if (normalized === activeIdx) return;
+      activeIdx = normalized;
+
+      cardEls.forEach((el, idx) => {
+        const diff = signedOffset(idx, activeIdx);
+        let offsetKey = 'hidden';
+        if (diff === 0) offsetKey = '0';
+        else if (diff === -1) offsetKey = '-1';
+        else if (diff === 1) offsetKey = '1';
+        else if (diff === -2) offsetKey = '-2';
+        else if (diff === 2) offsetKey = '2';
+        el.setAttribute('data-offset', offsetKey);
+        if (diff === 0) el.setAttribute('aria-current', 'true');
+        else el.removeAttribute('aria-current');
+      });
+
+      dotEls.forEach((btn, idx) => {
+        const isOn = idx === activeIdx;
+        btn.classList.toggle('is-active', isOn);
+        btn.setAttribute('aria-selected', String(isOn));
+      });
+
+      kickerEl.textContent = items[activeIdx].kicker;
+      summaryEl.textContent = items[activeIdx].desc;
+    }
+
+    const goPrev = () => {
+      const next = (activeIdx - 1 + count) % count;
+      if (typeof onNavigateIndex === 'function') onNavigateIndex(next);
+      else setActive(next);
+    };
+    const goNext = () => {
+      const next = (activeIdx + 1) % count;
+      if (typeof onNavigateIndex === 'function') onNavigateIndex(next);
+      else setActive(next);
+    };
+
+    prevBtn.addEventListener('click', goPrev);
+    nextBtn.addEventListener('click', goNext);
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    stage.addEventListener(
+      'touchstart',
+      (e) => {
+        if (!e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    stage.addEventListener(
+      'touchend',
+      (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) goNext();
+          else goPrev();
+        }
+      },
+      { passive: true }
+    );
+
+    setActive(0);
+    return {
+      count,
+      el: deck,
+      setActive,
+      destroy: () => {
+        deck.remove();
+      },
+    };
+  }
+
   function initFeaturedPinned() {
     if (!hasGsap || !hasST) return;
     const featuredEl = document.getElementById('featured');
@@ -252,7 +537,8 @@
 
     featuredMM = window.gsap.matchMedia();
 
-    featuredMM.add('(prefers-reduced-motion: no-preference)', () => {
+    // Desktop & landscape tablet (>768px): exact existing bento grid vertical glide
+    featuredMM.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
       featuredEl.classList.add('is-featured-pinned');
       window.gsap.set(inner, { y: 0 });
       revealFeaturedCards();
@@ -294,7 +580,94 @@
       };
     });
 
-    featuredMM.add('(prefers-reduced-motion: reduce)', () => {
+    // Mobile (<=768px): pinned 3D coverflow card deck
+    featuredMM.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      featuredEl.classList.add('is-featured-pinned');
+      window.gsap.set(inner, { clearProps: 'transform,willChange' });
+      revealFeaturedCards();
+
+      let st = null;
+      const navigateToCard = (targetIdx) => {
+        if (!activeMobileDeck) return;
+        const count = Math.max(1, activeMobileDeck.count);
+        const clamped = ((targetIdx % count) + count) % count;
+        activeMobileDeck.setActive(clamped);
+        if (st) {
+          const targetP = count > 1 ? (clamped + 0.5) / count : 0;
+          const targetY = st.start + (st.end - st.start) * targetP;
+          scrollTo(targetY, { duration: 0.55 });
+        }
+      };
+
+      activeMobileDeck = buildMobileFeaturedDeck(featuredEl, navigateToCard);
+      const count = activeMobileDeck ? activeMobileDeck.count : 1;
+
+      const updateFeaturedPillGuard = () => {
+        const r = featuredEl.getBoundingClientRect();
+        const nearTop = r.top < 115 && r.bottom > 0;
+        setPinnedPillHidden('featured-mobile', Boolean((st && st.isActive) || nearTop));
+      };
+
+      st = window.ScrollTrigger.create({
+        trigger: featuredEl,
+        start: 'top top',
+        end: () => `+=${Math.round(Math.max(2, count) * window.innerHeight * 0.56)}`,
+        pin: true,
+        pinSpacing: true,
+        scrub: 0.45,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onToggle: updateFeaturedPillGuard,
+        onUpdate: (self) => {
+          updateFeaturedPillGuard();
+          if (activeMobileDeck && activeMobileDeck.count > 0) {
+            const idx = Math.min(activeMobileDeck.count - 1, Math.floor(self.progress * activeMobileDeck.count));
+            activeMobileDeck.setActive(idx);
+          }
+        },
+        onEnter: revealFeaturedCards,
+        onEnterBack: revealFeaturedCards,
+        onRefresh: () => {
+          revealFeaturedCards();
+          updateFeaturedPillGuard();
+        },
+      });
+
+      addTick(updateFeaturedPillGuard);
+      updateFeaturedPillGuard();
+
+      return () => {
+        removeTick(updateFeaturedPillGuard);
+        setPinnedPillHidden('featured-mobile', false);
+        if (st) {
+          st.kill();
+          st = null;
+        }
+        if (activeMobileDeck) {
+          activeMobileDeck.destroy();
+          activeMobileDeck = null;
+        }
+        featuredEl.classList.remove('is-featured-pinned');
+        window.gsap.set(inner, { clearProps: 'transform,willChange' });
+      };
+    });
+
+    // Mobile reduced motion: unpinned interactive 3D deck
+    featuredMM.add('(max-width: 768px) and (prefers-reduced-motion: reduce)', () => {
+      featuredEl.classList.remove('is-featured-pinned');
+      window.gsap.set(inner, { clearProps: 'transform,willChange' });
+      revealFeaturedCards();
+      activeMobileDeck = buildMobileFeaturedDeck(featuredEl, null);
+      return () => {
+        if (activeMobileDeck) {
+          activeMobileDeck.destroy();
+          activeMobileDeck = null;
+        }
+      };
+    });
+
+    // Desktop reduced motion: standard unpinned grid
+    featuredMM.add('(min-width: 769px) and (prefers-reduced-motion: reduce)', () => {
       featuredEl.classList.remove('is-featured-pinned');
       window.gsap.set(inner, { clearProps: 'transform,willChange' });
     });
@@ -368,11 +741,10 @@
 
       let masterTl = null;
       const updatePinnedPillGuard = () => {
-        if (!document.body) return;
         const st = masterTl ? masterTl.scrollTrigger : null;
         const r = pinnedEl.getBoundingClientRect();
         const nearTop = r.top < 115 && r.bottom > 0;
-        document.body.classList.toggle('is-in-pinned', Boolean((st && st.isActive) || nearTop));
+        setPinnedPillHidden('process-pinned', Boolean((st && st.isActive) || nearTop));
       };
 
       masterTl = window.gsap.timeline({
@@ -495,7 +867,7 @@
         removeTick(updatePinnedPillGuard);
         cleanups.forEach((fn) => fn());
         pinnedEl.classList.remove('is-pinned-ready');
-        if (document.body) document.body.classList.remove('is-in-pinned');
+        setPinnedPillHidden('process-pinned', false);
       };
     }
 
@@ -634,6 +1006,17 @@
 
   function handleCmsUpdatedForMotion() {
     revealFeaturedCards();
+    const featuredEl = document.getElementById('featured');
+    if (featuredEl && window.innerWidth <= 768) {
+      if (featuredMM && typeof featuredMM.revert === 'function') {
+        featuredMM.revert();
+        featuredMM = null;
+      }
+      initFeaturedPinned();
+      if (hasST && typeof window.ScrollTrigger.sort === 'function') {
+        window.ScrollTrigger.sort();
+      }
+    }
     initInteractiveHoverEffects();
     refresh();
   }

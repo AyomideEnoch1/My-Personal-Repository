@@ -1582,4 +1582,30 @@
       }
     });
   });
+
+  // Highlight and scroll smoothly to direct project hash targets (e.g. work.html#project-oja)
+  let hashLandingHandled = false;
+  function handleProjectHashLanding() {
+    if (hashLandingHandled) return;
+    const rawHash = window.location.hash || '';
+    if (!rawHash.startsWith('#project-')) return;
+    const target = document.getElementById(rawHash.slice(1));
+    if (!target) return;
+    hashLandingHandled = true;
+    target.classList.add('is-revealed');
+    target.classList.add('is-hash-target');
+    if (window.PORTFOLIO_SCROLL && typeof window.PORTFOLIO_SCROLL.scrollTo === 'function') {
+      window.PORTFOLIO_SCROLL.scrollTo(target, { offset: -96, duration: 0.75 });
+    } else {
+      target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+    setTimeout(() => target.classList.remove('is-hash-target'), 2200);
+  }
+  if (window.location.hash && window.location.hash.startsWith('#project-')) {
+    setTimeout(handleProjectHashLanding, 240);
+    window.addEventListener('ae:cms-updated', () => {
+      hashLandingHandled = false;
+      setTimeout(handleProjectHashLanding, 120);
+    });
+  }
 })();
