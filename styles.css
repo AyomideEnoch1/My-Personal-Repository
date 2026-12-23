@@ -7809,6 +7809,13 @@ footer.site-footer .footer-bottom {
 }
 
 @media (max-width: 768px) {
+  #featured {
+    background:
+      radial-gradient(circle at 18% 22%, rgba(116, 139, 145, 0.34) 0%, transparent 48%),
+      radial-gradient(circle at 84% 76%, rgba(102, 107, 100, 0.24) 0%, transparent 52%),
+      linear-gradient(180deg, #E3ECEB 0%, #D3E1DF 52%, #DCE7E5 100%);
+  }
+
   #featured .work-grid {
     display: none;
   }
@@ -7915,17 +7922,30 @@ footer.site-footer .footer-bottom {
     height: clamp(410px, 60svh, 520px);
     border-radius: 8px;
     overflow: hidden;
-    transform-style: preserve-3d;
-    background: linear-gradient(155deg, #D5E4E2 0%, #BFD3D1 52%, #A6C0C3 100%);
-    border: 1.5px solid rgba(23, 31, 34, 0.24);
+    transform-style: flat;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.62) 0%, rgba(235, 244, 243, 0.44) 52%, rgba(193, 209, 207, 0.36) 100%);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
     box-shadow:
-      0 28px 56px -14px rgba(23, 31, 34, 0.34),
-      0 12px 26px -10px rgba(23, 31, 34, 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      0 28px 56px -16px rgba(23, 31, 34, 0.28),
+      0 10px 24px -10px rgba(23, 31, 34, 0.16),
+      0 0 0 1px rgba(23, 31, 34, 0.10),
+      inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.28);
     transition: width 540ms var(--ease-expo), transform 520ms var(--ease-expo), opacity 420ms ease, filter 420ms ease, box-shadow 420ms ease;
     text-decoration: none;
     color: #11191C;
     will-change: transform, width, opacity;
+  }
+
+  .featured-deck-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.06) 38%, transparent 62%);
+    pointer-events: none;
+    z-index: 3;
   }
 
   .featured-deck-card[data-offset="0"] {
@@ -7977,9 +7997,9 @@ footer.site-footer .footer-bottom {
     margin: 10px auto 0;
     object-fit: contain;
     object-position: center;
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid rgba(23, 31, 34, 0.10);
-    box-shadow: 0 6px 16px -8px rgba(23, 31, 34, 0.20);
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 8px 20px -10px rgba(23, 31, 34, 0.22);
     border-radius: 6px;
     display: block;
     flex-shrink: 0;
@@ -8028,8 +8048,10 @@ footer.site-footer .footer-bottom {
     flex-shrink: 0;
     padding: 4px 10px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(23, 31, 34, 0.16);
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     font-family: var(--font-ui);
     font-size: 0.72rem;
     font-weight: 600;
@@ -8043,7 +8065,7 @@ footer.site-footer .footer-bottom {
     font-size: 0.84rem;
     line-height: 1.52;
     letter-spacing: 0;
-    color: #253438;
+    color: #223135;
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
@@ -8060,8 +8082,10 @@ footer.site-footer .footer-bottom {
   .featured-deck-tag {
     padding: 4px 11px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.84);
-    border: 1px solid rgba(23, 31, 34, 0.14);
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     font-family: var(--font-ui);
     font-size: 0.71rem;
     font-weight: 600;
