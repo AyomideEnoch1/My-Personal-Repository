@@ -319,17 +319,27 @@
         id = match ? decodeURIComponent(match[1]) : `item-${i}`;
       }
       const img = card.querySelector('.project-img');
+      const mediaLink = card.querySelector('.project-media-link');
+      const navLabel = mediaLink ? (mediaLink.getAttribute('data-transition-label') || '').trim() : '';
       const rawTitle = (card.querySelector('.project-title')?.textContent || '').trim();
-      const shortTitle = rawTitle.includes(':') ? rawTitle.split(':')[0].trim() : rawTitle;
+      const shortTitle = navLabel || (rawTitle.includes(':') ? rawTitle.split(':')[0].trim() : rawTitle.split(',')[0].trim());
       const kicker = (card.querySelector('.project-kicker')?.textContent || '').trim();
+      const yearMatch = /\b(20\d{2})\b/.exec(kicker);
+      const scopeLabel = (card.querySelector('.project-scope-label')?.textContent || '').trim();
+      const badge = yearMatch ? yearMatch[1] : scopeLabel;
       const desc = (card.querySelector('.project-desc')?.textContent || '').trim();
+      const tags = Array.from(card.querySelectorAll('.tech-tag'))
+        .slice(0, 2)
+        .map((t) => (t.textContent || '').trim())
+        .filter(Boolean);
       return {
         id,
         imgSrc: img ? img.getAttribute('src') || '' : '',
         imgAlt: img ? img.getAttribute('alt') || shortTitle : shortTitle,
         shortTitle,
-        kicker,
+        badge,
         desc,
+        tags,
       };
     });
 
@@ -369,6 +379,11 @@
         a.appendChild(img);
       }
 
+      const blurLayer = document.createElement('div');
+      blurLayer.className = 'featured-deck-blur';
+      blurLayer.setAttribute('aria-hidden', 'true');
+      a.appendChild(blurLayer);
+
       const scrim = document.createElement('div');
       scrim.className = 'featured-deck-scrim';
       scrim.setAttribute('aria-hidden', 'true');
@@ -376,15 +391,45 @@
 
       const overlay = document.createElement('div');
       overlay.className = 'featured-deck-overlay';
+
+      const headRow = document.createElement('div');
+      headRow.className = 'featured-deck-head';
       const titleEl = document.createElement('span');
       titleEl.className = 'featured-deck-title';
       titleEl.textContent = item.shortTitle;
-      const ctaEl = document.createElement('span');
-      ctaEl.className = 'featured-deck-cta';
-      ctaEl.appendChild(document.createTextNode('View on Work page'));
-      ctaEl.appendChild(makeDeckArrow());
-      overlay.appendChild(titleEl);
-      overlay.appendChild(ctaEl);
+      headRow.appendChild(titleEl);
+      if (item.badge) {
+        const badgeEl = document.createElement('span');
+        badgeEl.className = 'featured-deck-badge';
+        badgeEl.textContent = item.badge;
+        headRow.appendChild(badgeEl);
+      }
+      overlay.appendChild(headRow);
+
+      if (item.desc) {
+        const descEl = document.createElement('p');
+        descEl.className = 'featured-deck-desc';
+        descEl.textContent = item.desc;
+        overlay.appendChild(descEl);
+      }
+
+      if (item.tags.length) {
+        const tagsRow = document.createElement('div');
+        tagsRow.className = 'featured-deck-tags';
+        item.tags.forEach((tagText) => {
+          const pill = document.createElement('span');
+          pill.className = 'featured-deck-tag';
+          pill.textContent = tagText;
+          tagsRow.appendChild(pill);
+        });
+        overlay.appendChild(tagsRow);
+      }
+
+      const ctaBtn = document.createElement('span');
+      ctaBtn.className = 'featured-deck-btn';
+      ctaBtn.textContent = 'Explore Project';
+      overlay.appendChild(ctaBtn);
+
       a.appendChild(overlay);
 
       a.addEventListener('click', (e) => {
@@ -404,16 +449,6 @@
 
     stage.appendChild(nextBtn);
     deck.appendChild(stage);
-
-    const caption = document.createElement('div');
-    caption.className = 'featured-deck-caption';
-    const kickerEl = document.createElement('span');
-    kickerEl.className = 'featured-deck-kicker';
-    const summaryEl = document.createElement('p');
-    summaryEl.className = 'featured-deck-summary';
-    caption.appendChild(kickerEl);
-    caption.appendChild(summaryEl);
-    deck.appendChild(caption);
 
     const dotsWrap = document.createElement('div');
     dotsWrap.className = 'featured-deck-dots';
@@ -474,9 +509,6 @@
         btn.classList.toggle('is-active', isOn);
         btn.setAttribute('aria-selected', String(isOn));
       });
-
-      kickerEl.textContent = items[activeIdx].kicker;
-      summaryEl.textContent = items[activeIdx].desc;
     }
 
     const goPrev = () => {
