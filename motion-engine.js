@@ -200,8 +200,18 @@
     const targetEl = document.querySelector(hash);
     if (!targetEl) return;
 
+    const isPinnedTarget =
+      targetEl.classList.contains('is-featured-pinned') ||
+      targetEl.classList.contains('pinned-section');
+    const scrollTarget =
+      isPinnedTarget &&
+      targetEl.parentElement &&
+      targetEl.parentElement.classList.contains('pin-spacer')
+        ? targetEl.parentElement
+        : targetEl;
+
     e.preventDefault();
-    scrollTo(targetEl, { offset: -72 });
+    scrollTo(scrollTarget, { offset: isPinnedTarget ? 0 : -72 });
     if (window.history && window.history.pushState) {
       window.history.pushState(null, '', hash);
     }
@@ -220,6 +230,75 @@
   window.addEventListener('orientationchange', refresh, { passive: true });
   window.addEventListener('load', refresh, { passive: true });
   window.addEventListener('ae:cms-updated', refresh);
+
+  // ScrollTrigger pinned Selected Work section on Home (preserves exact layout & design)
+  let featuredMM = null;
+  function revealFeaturedCards() {
+    const featuredEl = document.getElementById('featured');
+    if (!featuredEl) return;
+    featuredEl.querySelectorAll('[data-reveal]').forEach((node) => {
+      node.classList.add('is-revealed');
+    });
+    featuredEl.querySelectorAll('.has-media-shutter').forEach((node) => {
+      node.classList.add('is-shutter-open');
+    });
+  }
+
+  function initFeaturedPinned() {
+    if (!hasGsap || !hasST) return;
+    const featuredEl = document.getElementById('featured');
+    const inner = featuredEl ? featuredEl.querySelector(':scope > .container') : null;
+    if (!featuredEl || !inner) return;
+
+    featuredMM = window.gsap.matchMedia();
+
+    featuredMM.add('(prefers-reduced-motion: no-preference)', () => {
+      featuredEl.classList.add('is-featured-pinned');
+      window.gsap.set(inner, { y: 0 });
+      revealFeaturedCards();
+
+      const getTravelY = () => {
+        const vh = window.innerHeight || 800;
+        const bottomSafe = window.innerWidth <= 1024 ? 72 : 0;
+        return Math.max(0, Math.ceil(inner.scrollHeight + bottomSafe - vh));
+      };
+
+      const getHoldPx = () => {
+        const isMob = window.innerWidth <= 900;
+        return Math.round((window.innerHeight || 800) * (isMob ? 0.28 : 0.42));
+      };
+
+      const tl = window.gsap.timeline({
+        scrollTrigger: {
+          trigger: featuredEl,
+          start: 'top top',
+          end: () => `+=${Math.max(260, getTravelY() + getHoldPx())}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: window.innerWidth <= 900 ? 0.45 : 0.65,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          onEnter: revealFeaturedCards,
+          onEnterBack: revealFeaturedCards,
+          onRefresh: revealFeaturedCards,
+        },
+      });
+
+      tl.to({}, { duration: 0.14 });
+      tl.to(inner, { y: () => -getTravelY(), ease: 'none', duration: 0.76 });
+      tl.to({}, { duration: 0.10 });
+
+      return () => {
+        featuredEl.classList.remove('is-featured-pinned');
+        window.gsap.set(inner, { clearProps: 'transform,willChange' });
+      };
+    });
+
+    featuredMM.add('(prefers-reduced-motion: reduce)', () => {
+      featuredEl.classList.remove('is-featured-pinned');
+      window.gsap.set(inner, { clearProps: 'transform,willChange' });
+    });
+  }
 
   // ScrollTrigger pinned workflow section (desktop + mobile + reduced-motion via gsap.matchMedia)
   let pinnedMM = null;
@@ -553,9 +632,19 @@
     });
   }
 
+  function handleCmsUpdatedForMotion() {
+    revealFeaturedCards();
+    initInteractiveHoverEffects();
+    refresh();
+  }
+
+  initFeaturedPinned();
   initPinnedSections();
+  if (hasST && typeof window.ScrollTrigger.sort === 'function') {
+    window.ScrollTrigger.sort();
+  }
   initInteractiveHoverEffects();
-  window.addEventListener('ae:cms-updated', initInteractiveHoverEffects);
+  window.addEventListener('ae:cms-updated', handleCmsUpdatedForMotion);
 
   // Clean up listeners, ticker callback, ScrollTrigger & Lenis on page exit
   function destroy() {
@@ -563,9 +652,10 @@
     destroyed = true;
     if (refreshTimer) window.clearTimeout(refreshTimer);
     if (classObserver) classObserver.disconnect();
-    window.removeEventListener('ae:cms-updated', initInteractiveHoverEffects);
+    window.removeEventListener('ae:cms-updated', handleCmsUpdatedForMotion);
     hoverCleanups.forEach((fn) => fn());
     hoverCleanups.length = 0;
+    if (featuredMM && typeof featuredMM.revert === 'function') featuredMM.revert();
     if (pinnedMM && typeof pinnedMM.revert === 'function') pinnedMM.revert();
     if (hasGsap) window.gsap.ticker.remove(tickUnified);
     if (fallbackRaf !== null) window.cancelAnimationFrame(fallbackRaf);

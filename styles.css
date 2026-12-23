@@ -7699,3 +7699,29 @@ footer.site-footer .footer-bottom {
     padding-bottom: max(124px, calc(104px + env(safe-area-inset-bottom, 0px)));
   }
 }
+
+/* ==========================================================================
+   27. PINNED SELECTED WORK SECTION (HOME #featured)
+   Preserves exact bento grid layout & design while gliding smoothly in 100svh
+   ========================================================================== */
+
+#featured.is-featured-pinned {
+  height: 100svh;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+
+#featured.is-featured-pinned > .container {
+  padding-top: clamp(82px, 10vh, 116px);
+  padding-bottom: clamp(68px, 10vh, 116px);
+  transform: none;
+  will-change: transform;
+}
+
+@media (max-width: 1024px) {
+  #featured.is-featured-pinned > .container {
+    padding-top: max(76px, calc(64px + env(safe-area-inset-top, 0px)));
+    padding-bottom: clamp(72px, 10vh, 104px);
+  }
+}
