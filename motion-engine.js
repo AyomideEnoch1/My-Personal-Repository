@@ -1168,6 +1168,171 @@
     });
   }
 
+  // --------------------------------------------------------------------------
+  // KINETIC MOTION LAYERS (Layout-preserving GPU motion across all pages)
+  // --------------------------------------------------------------------------
+  const kineticBound = new WeakSet();
+  let velocityTickBound = false;
+  let scrollRibbonEl = null;
+
+  function initAmbientMotion() {
+    if (!hasGsap || cfg.device.prefersReducedMotion) return;
+
+    // 1. Hairline kinetic scroll-progress ribbon along the bottom of the top navbar
+    const siteNav = document.querySelector('.site-nav');
+    if (siteNav && !scrollRibbonEl) {
+      scrollRibbonEl = document.createElement('span');
+      scrollRibbonEl.className = 'motion-scroll-ribbon';
+      scrollRibbonEl.setAttribute('aria-hidden', 'true');
+      siteNav.appendChild(scrollRibbonEl);
+    }
+
+    // 2. Cursor-reactive ambient studio glow parallax (desktop fine pointer)
+    const glow = document.querySelector('.studio-glow');
+    if (glow && !cfg.device.isCoarsePointer && !kineticBound.has(glow)) {
+      kineticBound.add(glow);
+      const gx = window.gsap.quickTo(glow, 'x', { duration: 1.4, ease: 'power3.out' });
+      const gy = window.gsap.quickTo(glow, 'y', { duration: 1.4, ease: 'power3.out' });
+      const onGlowMove = (e) => {
+        const nx = (e.clientX / (window.innerWidth || 1) - 0.5) * 64;
+        const ny = (e.clientY / (window.innerHeight || 1) - 0.5) * 48;
+        gx(nx);
+        gy(ny);
+      };
+      window.addEventListener('pointermove', onGlowMove, { passive: true });
+      hoverCleanups.push(() => window.removeEventListener('pointermove', onGlowMove));
+    }
+  }
+
+  function initScrollVelocityMotion() {
+    if (!hasGsap || cfg.device.prefersReducedMotion || velocityTickBound) return;
+    velocityTickBound = true;
+
+    let dampedSkew = 0;
+    const isDesktop = () => window.innerWidth > 900 && !cfg.device.isCoarsePointer;
+
+    addTick(() => {
+      // Update top navbar scroll progress ribbon
+      if (scrollRibbonEl) {
+        const lim = getLimit();
+        const prog = lim > 0 ? Math.max(0, Math.min(1, getScrollY() / lim)) : 0;
+        scrollRibbonEl.style.transform = `scaleX(${prog.toFixed(4)})`;
+      }
+
+      if (!isDesktop()) return;
+
+      const vel = getVelocity();
+      const targetSkew = Math.max(-2.1, Math.min(2.1, vel * 0.045));
+      dampedSkew += (targetSkew - dampedSkew) * 0.14;
+
+      if (Math.abs(dampedSkew) < 0.01 && Math.abs(targetSkew) < 0.01) {
+        if (dampedSkew !== 0) {
+          dampedSkew = 0;
+          document.documentElement.style.setProperty('--scroll-skew', '0deg');
+        }
+        return;
+      }
+      document.documentElement.style.setProperty('--scroll-skew', `${dampedSkew.toFixed(3)}deg`);
+    });
+  }
+
+  function initKineticHeadings() {
+    if (!hasGsap || !hasST || cfg.device.prefersReducedMotion) return;
+
+    const headings = Array.from(
+      document.querySelectorAll('.section-title, .page-hero-title')
+    ).filter((el) => {
+      if (kineticBound.has(el)) return false;
+      if (el.closest('.pinned-section') || el.closest('#hero')) return false;
+      return true;
+    });
+
+    headings.forEach((heading) => {
+      kineticBound.add(heading);
+      heading.classList.add('is-revealed', 'has-gsap-card-motion');
+
+      window.gsap.set(heading, {
+        opacity: 0.15,
+        y: 26,
+        clipPath: 'inset(0% 0% 100% 0%)',
+      });
+
+      window.gsap.to(heading, {
+        opacity: 1,
+        y: 0,
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 0.88,
+        ease: 'power4.out',
+        overwrite: 'auto',
+        scrollTrigger: {
+          trigger: heading,
+          start: 'top 92%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+    });
+  }
+
+  function initContinuousMediaParallax() {
+    if (!hasGsap || !hasST || cfg.device.prefersReducedMotion) return;
+
+    const imgs = Array.from(
+      document.querySelectorAll('.project-media .project-img, .browser-body .browser-img, .about-portrait-wrap img, .lab-banner img')
+    ).filter((img) => {
+      if (kineticBound.has(img)) return false;
+      if (img.closest('.pinned-section') || img.closest('.featured-deck-stage')) return false;
+      return true;
+    });
+
+    imgs.forEach((img) => {
+      kineticBound.add(img);
+      const frame = img.closest('.project-media, .browser-body, .about-portrait-wrap, .lab-banner') || img.parentElement;
+      if (!frame) return;
+
+      window.gsap.fromTo(
+        img,
+        { yPercent: -5, scale: 1.07 },
+        {
+          yPercent: 5,
+          scale: 1.07,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: frame,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: true,
+          },
+        }
+      );
+    });
+  }
+
+  function initPortalKineticLift() {
+    if (!hasGsap || !hasST || cfg.device.prefersReducedMotion) return;
+    const portal = document.getElementById('next-page-portal');
+    if (!portal || kineticBound.has(portal)) return;
+    kineticBound.add(portal);
+    portal.classList.add('is-revealed', 'has-gsap-card-motion');
+
+    window.gsap.fromTo(
+      portal,
+      { opacity: 0.35, y: 30, scale: 0.96, filter: 'blur(8px)' },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        filter: 'blur(0px)',
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: portal,
+          start: 'top 96%',
+          end: 'clamp(top 72%)',
+          scrub: 0.5,
+        },
+      }
+    );
+  }
+
   function handleCmsUpdatedForMotion() {
     revealFeaturedCards();
     const featuredEl = document.getElementById('featured');
@@ -1182,13 +1347,21 @@
       }
     }
     initSectionCardScrollAnimations();
+    initKineticHeadings();
+    initContinuousMediaParallax();
+    initPortalKineticLift();
     initInteractiveHoverEffects();
     refresh();
   }
 
   initFeaturedPinned();
   initPinnedSections();
+  initAmbientMotion();
+  initScrollVelocityMotion();
   initSectionCardScrollAnimations();
+  initKineticHeadings();
+  initContinuousMediaParallax();
+  initPortalKineticLift();
   if (hasST && typeof window.ScrollTrigger.sort === 'function') {
     window.ScrollTrigger.sort();
   }

@@ -9808,6 +9808,68 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   }
 }
 
+/* ==========================================================================
+   35. KINETIC MOTION LAYER (SCROLL RIBBON, VELOCITY SKEW & MICRO-MOTION)
+   ========================================================================== */
+
+:root {
+  --scroll-skew: 0deg;
+}
+
+.motion-scroll-ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #748B91 0%, #171F22 65%, #C1D1CF 100%);
+  pointer-events: none;
+  z-index: 6;
+  will-change: transform;
+}
+
+@media (min-width: 901px) and (pointer: fine) {
+  .work-grid:not(#featured .work-grid) .project-media,
+  .ui-gallery-stack .browser-frame,
+  .lab-banner {
+    transform: skewY(var(--scroll-skew));
+    will-change: transform;
+  }
+
+  .studio-glow {
+    will-change: transform;
+    animation: studio-glow-breathe 14s ease-in-out infinite alternate;
+  }
+
+  @keyframes studio-glow-breathe {
+    0% { opacity: 0.72; }
+    100% { opacity: 1; }
+  }
+}
+
+.tech-tag {
+  transition: transform 260ms cubic-bezier(0.22, 1.32, 0.36, 1), background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+.tech-tag:hover {
+  transform: translateY(-2px) scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-scroll-ribbon,
+  .studio-glow {
+    animation: none !important;
+  }
+
+  .work-grid:not(#featured .work-grid) .project-media,
+  .ui-gallery-stack .browser-frame,
+  .lab-banner {
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #featured .project-card--liger,
   .liger-circle {
