@@ -9398,6 +9398,127 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   }
 }
 
+/* ==========================================================================
+   33. ADVANCED FLOATING GLASS CAPSULE NAVBAR (DESKTOP)
+   Preserves 3D liquid water droplet (.nav-droplet) & hero-transition hide
+   ========================================================================== */
+
+@media (min-width: 901px) {
+  .site-nav {
+    top: 14px;
+    left: 50%;
+    right: auto;
+    width: min(1240px, calc(100% - 40px));
+    height: 64px;
+    padding: 0 12px 0 24px;
+    border-radius: 999px;
+    background: linear-gradient(
+      135deg,
+      rgba(247, 251, 251, 0.86) 0%,
+      rgba(226, 236, 235, 0.76) 52%,
+      rgba(241, 247, 247, 0.84) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.84);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(26px) saturate(185%);
+    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      inset 0 -1px 0 rgba(116, 139, 145, 0.16),
+      0 20px 46px -18px rgba(23, 31, 34, 0.24),
+      0 6px 16px -6px rgba(23, 31, 34, 0.10);
+    transform: translate3d(-50%, 0, 0);
+  }
+
+  body.is-ready.is-hero-transition .site-nav {
+    transform: translate3d(-50%, -140%, 0);
+  }
+
+  .nav-brand {
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-wordmark {
+    font-size: 1.2rem;
+    letter-spacing: -0.04em;
+  }
+
+  .nav-subbrand {
+    padding-left: 12px;
+    border-left: 1px solid rgba(23, 31, 34, 0.14);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4D5E63;
+  }
+
+  .nav-links.has-nav-droplet {
+    padding: 4px 6px;
+    border-radius: 999px;
+    background: rgba(23, 31, 34, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.66);
+    box-shadow:
+      inset 0 2px 5px rgba(23, 31, 34, 0.08),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .nav-links.has-nav-droplet .nav-item {
+    padding: 8px 16px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: #465559;
+  }
+
+  .nav-links.has-nav-droplet .nav-item.is-active {
+    padding: 8px 16px;
+    color: #171F22;
+    font-weight: 600;
+  }
+
+  .nav-actions {
+    gap: 10px;
+  }
+
+  .nav-replay {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.52);
+    border: 1px solid rgba(23, 31, 34, 0.10);
+    color: #3D4E53;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease, transform 200ms ease;
+  }
+
+  .nav-replay:hover {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(116, 139, 145, 0.34);
+    color: #171F22;
+    transform: translateY(-1px);
+  }
+
+  .nav-cta {
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #243338 0%, #171F22 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 10px 22px -8px rgba(23, 31, 34, 0.44);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-cta:hover,
+  .nav-cta:focus-visible {
+    background: linear-gradient(135deg, #32464D 0%, #1E2A2E 100%);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 14px 28px -8px rgba(23, 31, 34, 0.52);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #featured .project-card--liger,
   .liger-circle {
