@@ -9717,12 +9717,13 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
     transform: translate3d(0, 0, 0) scale(1.09);
   }
 
-  /* Remove horizontal bottom caption pill on large screens and write it vertically on the right edge */
+  /* Remove horizontal bottom caption pill on large screens and write it vertically in the right margin */
   .plate-caption {
     top: 50%;
-    right: 6px;
+    right: clamp(16px, 1.8vw, 28px);
     left: auto;
     bottom: auto;
+    z-index: 5;
     opacity: 0;
     transform: translate3d(20px, -50%, 0);
     width: auto;
