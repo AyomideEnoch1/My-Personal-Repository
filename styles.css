@@ -8894,34 +8894,70 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   }
 
   .social-profiles-layout .uiverse-socials-card .uiverse-socials-logo {
-    color: #171F22;
+    display: none;
   }
 
   .social-profiles-layout .uiverse-socials-card .uiverse-socials-box {
-    padding: 14px 18px;
+    top: 0;
+    bottom: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 28px;
     background: rgba(193, 209, 207, 0.34);
-    border-top: 1.5px solid rgba(23, 31, 34, 0.14);
-    border-right: 1px solid rgba(23, 31, 34, 0.12);
+    border-top: none;
+    border-right: 1.5px solid rgba(23, 31, 34, 0.14);
+    border-radius: 0 24% 62% 0 / 0 18% 82% 0;
     box-shadow: rgba(23, 31, 34, 0.14) -5px 6px 20px 0px;
   }
 
+  .social-profiles-layout .uiverse-socials-card .uiverse-socials-box--1 {
+    width: 96%;
+    left: -96%;
+    bottom: 0;
+  }
+
+  .social-profiles-layout .uiverse-socials-card .uiverse-socials-box--2 {
+    width: 68%;
+    left: -68%;
+    bottom: 0;
+  }
+
+  .social-profiles-layout .uiverse-socials-card .uiverse-socials-box--3 {
+    width: 40%;
+    left: -40%;
+    bottom: 0;
+  }
+
+  .social-profiles-layout .uiverse-socials-card .uiverse-socials-box--4 {
+    width: 14%;
+    left: -14%;
+    bottom: 0;
+  }
+
   .social-profiles-layout .uiverse-socials-card .uiverse-socials-icon {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .social-profiles-layout .uiverse-socials-card.is-scroll-active {
+    transform: none;
+    box-shadow: 0 14px 32px -16px rgba(23, 31, 34, 0.18);
   }
 
   .social-profiles-layout .uiverse-socials-card:hover,
   .social-profiles-layout .uiverse-socials-card:focus-within {
-    transform: scale(1.02);
+    transform: scale(1.015);
     box-shadow: 0 18px 38px -16px rgba(23, 31, 34, 0.22);
   }
 
-  .social-profiles-layout .uiverse-socials-card:hover .uiverse-socials-logo,
-  .social-profiles-layout .uiverse-socials-card:focus-within .uiverse-socials-logo {
-    right: 28px;
-    bottom: calc(100% - 48px);
-    transform: translate(0, 0);
-    letter-spacing: 0.5px;
+  .social-profiles-layout .uiverse-socials-card.is-scroll-active .uiverse-socials-box,
+  .social-profiles-layout .uiverse-socials-card:hover .uiverse-socials-box,
+  .social-profiles-layout .uiverse-socials-card:focus-within .uiverse-socials-box {
+    left: -1px;
+    bottom: 0;
+    top: 0;
   }
 }
 
