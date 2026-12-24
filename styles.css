@@ -2637,13 +2637,14 @@ body.is-ready .hero-image {
 
 /* Scroll Reveal Choreography (progressively enhanced via .js-reveal) */
 .js-reveal [data-reveal] {
-  will-change: opacity, transform;
-  transition: opacity 720ms var(--ease-expo), transform 780ms var(--ease-expo);
+  will-change: opacity, transform, filter;
+  transition: opacity 720ms var(--ease-expo), transform 780ms var(--ease-expo), filter 780ms var(--ease-expo);
 }
 
 .js-reveal [data-reveal]:not(.is-revealed) {
-  opacity: 0;
-  transform: translateY(28px);
+  opacity: 0.18;
+  filter: blur(10px);
+  transform: translateY(24px);
 }
 
 .js-reveal [data-reveal="up-sm"]:not(.is-revealed) {
@@ -2671,6 +2672,7 @@ body.is-ready .hero-image {
 }
 
 .js-reveal [data-reveal].is-revealed {
+  filter: blur(0px);
   will-change: auto;
 }
 

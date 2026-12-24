@@ -1133,16 +1133,17 @@
       parentCounts.set(parent, siblingIdx + 1);
 
       const revealDir = card.getAttribute('data-reveal');
-      const startX = isMobile ? 0 : revealDir === 'left' ? -26 : revealDir === 'right' ? 26 : 0;
-      const startY = isMobile ? 28 : 42;
-      const startRotX = isMobile ? 3 : 6;
-      const staggerDelay = isMobile ? 0 : (siblingIdx % 4) * 0.075;
+      const startX = isMobile ? 0 : revealDir === 'left' ? -22 : revealDir === 'right' ? 22 : 0;
+      const startY = isMobile ? 20 : 32;
+      const startRotX = isMobile ? 2 : 4;
+      const startBlur = isMobile ? 'blur(8px)' : 'blur(14px)';
 
       window.gsap.set(card, {
-        opacity: 0,
+        opacity: 0.24,
+        filter: startBlur,
         x: startX,
         y: startY,
-        scale: 0.965,
+        scale: 0.97,
         rotateX: startRotX,
         transformPerspective: 1100,
         transformOrigin: 'center top',
@@ -1150,18 +1151,18 @@
 
       window.gsap.to(card, {
         opacity: 1,
+        filter: 'blur(0px)',
         x: 0,
         y: 0,
         scale: 1,
         rotateX: 0,
-        duration: 0.72,
-        delay: staggerDelay,
-        ease: 'power3.out',
+        ease: 'power2.out',
         overwrite: 'auto',
         scrollTrigger: {
           trigger: card,
-          start: 'top 90%',
-          toggleActions: 'play none none reverse',
+          start: 'top 95%',
+          end: 'clamp(top 64%)',
+          scrub: 0.55,
         },
       });
     });
