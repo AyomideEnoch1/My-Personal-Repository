@@ -9519,6 +9519,112 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   }
 }
 
+/* ==========================================================================
+   34. DESKTOP HERO COMPOSITION, STUDIO DEPTH & BALANCED DENSITY
+   ========================================================================== */
+
+@media (min-width: 901px) {
+  .hero-sticky {
+    padding-top: 90px;
+    padding-left: max(clamp(24px, 3.6vw, 52px), calc((100% - 1340px) / 2));
+    padding-right: max(clamp(24px, 3.6vw, 52px), calc((100% - 1340px) / 2));
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: clamp(24px, 2.8vw, 44px);
+  }
+
+  /* Subtle studio radial halo behind portrait & ambient top-left glow */
+  .hero-sticky::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(620px circle at 76% 56%, rgba(193, 209, 207, 0.56) 0%, rgba(116, 139, 145, 0.16) 44%, transparent 72%),
+      radial-gradient(520px circle at 16% 24%, rgba(255, 255, 255, 0.72) 0%, transparent 62%);
+  }
+
+  /* Ultra-fine architectural coordinate grid masked softly at edges */
+  .hero-sticky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(23, 31, 34, 0.036) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 31, 34, 0.036) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 45%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 84% 78% at 50% 50%, #000 45%, transparent 100%);
+  }
+
+  .hero-left-col {
+    justify-content: center;
+    gap: clamp(24px, 3.4vh, 40px);
+    padding: clamp(16px, 2.4vh, 28px) 0 28px;
+  }
+
+  .hero-left-col .hero-eyebrow {
+    margin-top: 0;
+    margin-bottom: -14px;
+  }
+
+  .hero-left-col .hero-headline-stack {
+    margin: 0;
+    gap: 20px;
+  }
+
+  .hero-display-title {
+    font-size: clamp(3.3rem, 5.4vw, 5.75rem);
+    line-height: 0.94;
+  }
+
+  .hero-lead {
+    font-size: clamp(1.04rem, 1.18vw, 1.18rem);
+    max-width: 52ch;
+  }
+
+  .hero-cta-row {
+    padding-top: 6px;
+    gap: 14px;
+  }
+
+  .hero-bottom-bar {
+    padding: 16px 22px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.66) 0%, rgba(226, 236, 235, 0.52) 100%);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.86);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      0 16px 34px -18px rgba(23, 31, 34, 0.18);
+  }
+
+  .hero-disciplines {
+    gap: 28px;
+  }
+
+  .scroll-orb {
+    width: 74px;
+    height: 74px;
+  }
+
+  .hero-right-col {
+    padding-top: 10px;
+  }
+
+  .aperture-frame {
+    top: 10px;
+    height: calc(100% - 10px);
+  }
+
+  body.is-ready .hero-image {
+    transform: scale(1.09);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   #featured .project-card--liger,
   .liger-circle {
