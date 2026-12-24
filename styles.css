@@ -3689,13 +3689,15 @@ body.is-ready .scroll-indicator {
 .gallery-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 0;
   min-width: 0;
+  overflow: hidden;
 }
 
 .browser-frame-trigger {
   display: block;
   width: 100%;
+  padding: 10px 10px 0;
   text-align: left;
   cursor: pointer;
 }
@@ -3792,7 +3794,16 @@ body.is-ready .scroll-indicator {
 .gallery-card-meta {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  padding: 18px 22px 24px;
+}
+
+.gallery-card--primary .gallery-card-meta {
+  padding: 20px 26px 26px;
+}
+
+.gallery-card-meta .project-desc {
+  margin: 0;
 }
 
 .gallery-card-title {
