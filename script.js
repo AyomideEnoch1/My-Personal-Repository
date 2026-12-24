@@ -1617,7 +1617,7 @@
   // Trigger card hover effects on scroll across both desktop and mobile screens
   function initScrollTriggeredHoverCards() {
     const targets = document.querySelectorAll(
-      '[data-scroll-socials], .uiverse-socials-card, #capabilities .cap-panel:first-child, #featured .project-card--liger'
+      '#capabilities .cap-panel:first-child, #featured .project-card--liger'
     );
     if (!targets.length) return;
     if (prefersReducedMotion || !('IntersectionObserver' in window)) {

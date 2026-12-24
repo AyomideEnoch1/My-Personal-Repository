@@ -826,9 +826,6 @@
             const brand = detectSocialBrand(p.label, p.url);
             const resolvedUrl = safeHref(p.url, 'https://github.com');
             const cleanLabel = String(p.label || '').replace(/\s*↗\s*$/, '').trim();
-            document.querySelectorAll(`[data-social-card-link="${brand}"]`).forEach((cardLink) => {
-              cardLink.setAttribute('href', resolvedUrl);
-            });
             const a = el('a', `social-btn social-btn--${brand}`);
             a.setAttribute('href', resolvedUrl);
             a.setAttribute('target', '_blank');
