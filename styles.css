@@ -8876,6 +8876,39 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   display: none;
 }
 
+@media (min-width: 769px) {
+  .social-profiles-layout .social-profiles {
+    display: none;
+  }
+
+  .social-profiles-layout .uiverse-socials-card {
+    width: 100%;
+    height: 220px;
+  }
+
+  .social-profiles-layout .uiverse-socials-card .uiverse-socials-box {
+    padding: 14px 18px;
+  }
+
+  .social-profiles-layout .uiverse-socials-card .uiverse-socials-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .social-profiles-layout .uiverse-socials-card:hover,
+  .social-profiles-layout .uiverse-socials-card:focus-within {
+    transform: scale(1.02);
+  }
+
+  .social-profiles-layout .uiverse-socials-card:hover .uiverse-socials-logo,
+  .social-profiles-layout .uiverse-socials-card:focus-within .uiverse-socials-logo {
+    right: 28px;
+    bottom: calc(100% - 48px);
+    transform: translate(0, 0);
+    letter-spacing: 0.5px;
+  }
+}
+
 @media (max-width: 768px) {
   .mobile-socials-section {
     display: block;
