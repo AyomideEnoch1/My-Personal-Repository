@@ -1020,12 +1020,16 @@
       const rotYTo = window.gsap.quickTo(card, 'rotateY', { duration: 0.42, ease: 'power3.out' });
       const yTo = window.gsap.quickTo(card, 'y', { duration: 0.42, ease: 'power3.out' });
 
-      window.gsap.set(card, { transformPerspective: 1100, transformOrigin: 'center center' });
+      let perspectiveSet = false;
 
       const onMove = (e) => {
         if (card.hasAttribute('data-reveal') && !card.classList.contains('is-revealed')) return;
         const rect = card.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
+        if (!perspectiveSet) {
+          perspectiveSet = true;
+          window.gsap.set(card, { transformPerspective: 1100, transformOrigin: 'center center' });
+        }
         const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
         const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
         card.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
@@ -1083,6 +1087,86 @@
     });
   }
 
+  // Scroll-triggered 3D card entrance animations for every card in every section
+  const cardScrollBound = new WeakSet();
+
+  function initSectionCardScrollAnimations() {
+    if (!hasGsap || !hasST || cfg.device.prefersReducedMotion) return;
+
+    const isMobile = window.innerWidth <= 768;
+    const cardSelector = [
+      '.gallery-card',
+      '.cap-panel',
+      '.objective-card',
+      '.arch-node',
+      '.spec-card',
+      '.pipeline-step',
+      '.table-scroll',
+      '.outcomes-panel',
+      '.project-card:not(.project-card--liger)',
+      '.advisory-list',
+      '.contact-panel',
+      '.metric-item',
+      '.timeline-item',
+      '.lab-banner',
+      '.about-portrait-wrap',
+    ].join(', ');
+
+    const cards = Array.from(document.querySelectorAll(cardSelector)).filter((card) => {
+      if (cardScrollBound.has(card)) return false;
+      if (card.closest('.pinned-section') || card.closest('#featured')) return false;
+      if (card.closest('.is-hidden')) return false;
+      return true;
+    });
+
+    if (!cards.length) return;
+
+    // Group sibling cards by parent so each row/grid gets a clean staggered wave
+    const parentCounts = new Map();
+
+    cards.forEach((card) => {
+      cardScrollBound.add(card);
+      card.classList.add('is-revealed', 'has-gsap-card-motion');
+
+      const parent = card.parentElement || document.body;
+      const siblingIdx = parentCounts.get(parent) || 0;
+      parentCounts.set(parent, siblingIdx + 1);
+
+      const revealDir = card.getAttribute('data-reveal');
+      const startX = isMobile ? 0 : revealDir === 'left' ? -26 : revealDir === 'right' ? 26 : 0;
+      const startY = isMobile ? 28 : 42;
+      const startRotX = isMobile ? 3 : 6;
+      const staggerDelay = isMobile ? 0 : (siblingIdx % 4) * 0.075;
+
+      window.gsap.set(card, {
+        opacity: 0,
+        x: startX,
+        y: startY,
+        scale: 0.965,
+        rotateX: startRotX,
+        transformPerspective: 1100,
+        transformOrigin: 'center top',
+      });
+
+      window.gsap.to(card, {
+        opacity: 1,
+        x: 0,
+        y: 0,
+        scale: 1,
+        rotateX: 0,
+        duration: 0.72,
+        delay: staggerDelay,
+        ease: 'power3.out',
+        overwrite: 'auto',
+        scrollTrigger: {
+          trigger: card,
+          start: 'top 90%',
+          toggleActions: 'play none none reverse',
+        },
+      });
+    });
+  }
+
   function handleCmsUpdatedForMotion() {
     revealFeaturedCards();
     const featuredEl = document.getElementById('featured');
@@ -1096,12 +1180,14 @@
         window.ScrollTrigger.sort();
       }
     }
+    initSectionCardScrollAnimations();
     initInteractiveHoverEffects();
     refresh();
   }
 
   initFeaturedPinned();
   initPinnedSections();
+  initSectionCardScrollAnimations();
   if (hasST && typeof window.ScrollTrigger.sort === 'function') {
     window.ScrollTrigger.sort();
   }

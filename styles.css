@@ -9010,6 +9010,11 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   }
 }
 
+/* Prevent CSS transform/opacity transitions from fighting GSAP ScrollTrigger card animations */
+.has-gsap-card-motion {
+  transition-property: box-shadow, border-color, background-color, color !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   #featured .project-card--liger,
   .liger-circle {
