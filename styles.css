@@ -9412,21 +9412,14 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
     height: 64px;
     padding: 0 12px 0 24px;
     border-radius: 999px;
-    background: linear-gradient(
-      135deg,
-      rgba(247, 251, 251, 0.86) 0%,
-      rgba(226, 236, 235, 0.76) 52%,
-      rgba(241, 247, 247, 0.84) 100%
-    );
-    border: 1px solid rgba(255, 255, 255, 0.84);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(26px) saturate(185%);
-    -webkit-backdrop-filter: blur(26px) saturate(185%);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.34);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.96),
-      inset 0 -1px 0 rgba(116, 139, 145, 0.16),
-      0 20px 46px -18px rgba(23, 31, 34, 0.24),
-      0 6px 16px -6px rgba(23, 31, 34, 0.10);
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 14px 36px -18px rgba(23, 31, 34, 0.16);
     transform: translate3d(-50%, 0, 0);
   }
 
@@ -9456,11 +9449,9 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   .nav-links.has-nav-droplet {
     padding: 4px 6px;
     border-radius: 999px;
-    background: rgba(23, 31, 34, 0.055);
-    border: 1px solid rgba(255, 255, 255, 0.66);
-    box-shadow:
-      inset 0 2px 5px rgba(23, 31, 34, 0.08),
-      inset 0 -1px 0 rgba(255, 255, 255, 0.85);
+    background: transparent;
+    border: none;
+    box-shadow: none;
   }
 
   .nav-links.has-nav-droplet .nav-item {
@@ -9468,12 +9459,14 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
     font-size: 0.86rem;
     font-weight: 500;
     color: #465559;
+    background: transparent;
   }
 
   .nav-links.has-nav-droplet .nav-item.is-active {
     padding: 8px 16px;
     color: #171F22;
     font-weight: 600;
+    background: transparent;
   }
 
   .nav-actions {
