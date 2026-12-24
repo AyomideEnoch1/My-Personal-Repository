@@ -1057,7 +1057,7 @@
 
     const magSelector = '.btn-primary, .btn-outline, .nav-cta, .pinned-step-btn, .scope-pill, .social-btn, .scroll-orb';
     document.querySelectorAll(magSelector).forEach((el) => {
-      if (hoverBound.has(el)) return;
+      if (hoverBound.has(el) || el.closest('#featured .project-card--liger')) return;
       hoverBound.add(el);
 
       const xTo = window.gsap.quickTo(el, 'x', { duration: 0.35, ease: 'power3.out' });
@@ -1280,7 +1280,7 @@
       document.querySelectorAll('.project-media .project-img, .browser-body .browser-img, .about-portrait-wrap img, .lab-banner img')
     ).filter((img) => {
       if (kineticBound.has(img)) return false;
-      if (img.closest('.pinned-section') || img.closest('.featured-deck-stage')) return false;
+      if (img.closest('.pinned-section') || img.closest('#featured') || img.closest('.featured-deck-stage')) return false;
       return true;
     });
 

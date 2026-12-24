@@ -2672,7 +2672,7 @@ body.is-ready .hero-image {
 }
 
 .js-reveal [data-reveal].is-revealed {
-  filter: blur(0px);
+  filter: none;
   will-change: auto;
 }
 
@@ -8885,8 +8885,29 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   color: #36474C;
 }
 
-#featured .project-card--liger .project-actions {
+#featured .project-card--liger,
+#featured .project-card--liger [data-reveal] {
+  filter: none !important;
+}
+
+#featured .project-card--liger .project-footer {
+  position: relative;
+  z-index: 6;
   transform-style: preserve-3d;
+}
+
+#featured .project-card--liger .project-actions {
+  position: relative;
+  z-index: 10;
+  transform-style: preserve-3d;
+  pointer-events: auto;
+}
+
+#featured .project-card--liger .project-actions .btn {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 #featured .project-card--liger .project-actions .btn:first-child {
