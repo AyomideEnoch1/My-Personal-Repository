@@ -6636,6 +6636,22 @@ body.is-in-pinned .scroll-indicator {
   padding: 6px 14px;
 }
 
+@media (min-width: 769px) {
+  .hero-left-col .hero-eyebrow {
+    margin-top: auto;
+    margin-bottom: 12px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+  }
+
+  .hero-left-col .hero-headline-stack {
+    margin-top: 0;
+    margin-bottom: auto;
+  }
+}
+
 .section-kicker,
 .project-kicker,
 .cap-index,
