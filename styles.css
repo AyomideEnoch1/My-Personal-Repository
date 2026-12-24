@@ -9010,6 +9010,90 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
 #featured .project-card--liger:focus-within .liger-circle--5,
 #featured .project-card--liger.is-scroll-active:focus-within .liger-circle--5 { transform: translate3d(0, 0, 84px); }
 
+/* Desktop: 1st & 3rd Selected Work cards stay flat by default and tilt only on hover/focus */
+@media (min-width: 769px) {
+  #featured .project-card--liger:nth-child(1).is-scroll-active,
+  #featured .project-card--liger:nth-child(3).is-scroll-active {
+    transform: rotate3d(0, 0, 0, 0deg);
+    box-shadow: rgba(23, 31, 34, 0) 32px 44px 25px -36px, rgba(23, 31, 34, 0.22) 0px 24px 32px -10px;
+  }
+
+  #featured .project-card--liger:nth-child(1).is-scroll-active .project-actions .btn,
+  #featured .project-card--liger:nth-child(3).is-scroll-active .project-actions .btn {
+    transform: translate3d(0, 0, 0);
+    box-shadow: none;
+  }
+
+  #featured .project-card--liger:nth-child(1).is-scroll-active .liger-circle--2,
+  #featured .project-card--liger:nth-child(3).is-scroll-active .liger-circle--2 { transform: translate3d(0, 0, 36px); }
+  #featured .project-card--liger:nth-child(1).is-scroll-active .liger-circle--3,
+  #featured .project-card--liger:nth-child(3).is-scroll-active .liger-circle--3 { transform: translate3d(0, 0, 52px); }
+  #featured .project-card--liger:nth-child(1).is-scroll-active .liger-circle--4,
+  #featured .project-card--liger:nth-child(3).is-scroll-active .liger-circle--4 { transform: translate3d(0, 0, 68px); }
+  #featured .project-card--liger:nth-child(1).is-scroll-active .liger-circle--5,
+  #featured .project-card--liger:nth-child(3).is-scroll-active .liger-circle--5 { transform: translate3d(0, 0, 84px); }
+
+  #featured .project-card--liger:nth-child(1):hover,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:hover,
+  #featured .project-card--liger:nth-child(1):focus-within,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:focus-within,
+  #featured .project-card--liger:nth-child(3):hover,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:hover,
+  #featured .project-card--liger:nth-child(3):focus-within,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:focus-within {
+    transform: rotate3d(1, 1, 0, 10deg);
+    box-shadow: rgba(23, 31, 34, 0.28) 26px 46px 28px -30px, rgba(23, 31, 34, 0.14) 0px 26px 34px 0px;
+  }
+
+  #featured .project-card--liger:nth-child(1):hover .project-actions .btn,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:hover .project-actions .btn,
+  #featured .project-card--liger:nth-child(1):focus-within .project-actions .btn,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:focus-within .project-actions .btn,
+  #featured .project-card--liger:nth-child(3):hover .project-actions .btn,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:hover .project-actions .btn,
+  #featured .project-card--liger:nth-child(3):focus-within .project-actions .btn,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:focus-within .project-actions .btn {
+    transform: translate3d(0, 0, 44px);
+    box-shadow: rgba(23, 31, 34, 0.22) -4px 16px 14px -4px;
+  }
+
+  #featured .project-card--liger:nth-child(1):hover .liger-circle--2,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:hover .liger-circle--2,
+  #featured .project-card--liger:nth-child(1):focus-within .liger-circle--2,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:focus-within .liger-circle--2,
+  #featured .project-card--liger:nth-child(3):hover .liger-circle--2,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:hover .liger-circle--2,
+  #featured .project-card--liger:nth-child(3):focus-within .liger-circle--2,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:focus-within .liger-circle--2 { transform: translate3d(0, 0, 56px); }
+
+  #featured .project-card--liger:nth-child(1):hover .liger-circle--3,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:hover .liger-circle--3,
+  #featured .project-card--liger:nth-child(1):focus-within .liger-circle--3,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:focus-within .liger-circle--3,
+  #featured .project-card--liger:nth-child(3):hover .liger-circle--3,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:hover .liger-circle--3,
+  #featured .project-card--liger:nth-child(3):focus-within .liger-circle--3,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:focus-within .liger-circle--3 { transform: translate3d(0, 0, 74px); }
+
+  #featured .project-card--liger:nth-child(1):hover .liger-circle--4,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:hover .liger-circle--4,
+  #featured .project-card--liger:nth-child(1):focus-within .liger-circle--4,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:focus-within .liger-circle--4,
+  #featured .project-card--liger:nth-child(3):hover .liger-circle--4,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:hover .liger-circle--4,
+  #featured .project-card--liger:nth-child(3):focus-within .liger-circle--4,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:focus-within .liger-circle--4 { transform: translate3d(0, 0, 92px); }
+
+  #featured .project-card--liger:nth-child(1):hover .liger-circle--5,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:hover .liger-circle--5,
+  #featured .project-card--liger:nth-child(1):focus-within .liger-circle--5,
+  #featured .project-card--liger:nth-child(1).is-scroll-active:focus-within .liger-circle--5,
+  #featured .project-card--liger:nth-child(3):hover .liger-circle--5,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:hover .liger-circle--5,
+  #featured .project-card--liger:nth-child(3):focus-within .liger-circle--5,
+  #featured .project-card--liger:nth-child(3).is-scroll-active:focus-within .liger-circle--5 { transform: translate3d(0, 0, 110px); }
+}
+
 /* Mobile deck card full smart-liger-5 3D glass & concentric circles on scroll */
 .liger-logo--mobile {
   z-index: 4;
