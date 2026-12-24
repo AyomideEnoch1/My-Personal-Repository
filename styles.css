@@ -8518,17 +8518,17 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   overflow: hidden;
   background: linear-gradient(
     150deg,
-    rgba(50, 68, 74, 0.62) 0%,
-    rgba(23, 31, 34, 0.86) 56%,
-    rgba(31, 44, 48, 0.76) 100%
+    rgba(244, 249, 249, 0.88) 0%,
+    rgba(215, 229, 227, 0.78) 54%,
+    rgba(232, 242, 241, 0.84) 100%
   );
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(193, 209, 207, 0.24);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(193, 209, 207, 0.08),
-    0 32px 64px -22px rgba(0, 0, 0, 0.64);
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(116, 139, 145, 0.22),
+    0 32px 64px -22px rgba(0, 0, 0, 0.56);
 }
 
 #process-pinned .pinned-step::before {
@@ -8538,8 +8538,8 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(360px circle at 92% 8%, rgba(193, 209, 207, 0.16), transparent 58%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, transparent 46%, rgba(116, 139, 145, 0.08) 100%);
+    radial-gradient(360px circle at 92% 8%, rgba(255, 255, 255, 0.56), transparent 58%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, transparent 48%, rgba(116, 139, 145, 0.10) 100%);
 }
 
 #process-pinned .pinned-step > * {
@@ -8551,18 +8551,18 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   width: fit-content;
   padding: 5px 13px;
   border-radius: 999px;
-  background: rgba(193, 209, 207, 0.14);
-  border: 1px solid rgba(193, 209, 207, 0.30);
-  color: #DCE9E7;
+  background: rgba(23, 31, 34, 0.08);
+  border: 1px solid rgba(23, 31, 34, 0.16);
+  color: #2C3D42;
   letter-spacing: 0.12em;
 }
 
 #process-pinned .pinned-step-title {
-  color: #F5F9F9;
+  color: #171F22;
 }
 
 #process-pinned .pinned-step-desc {
-  color: #C1D1CF;
+  color: #36474C;
 }
 
 #process-pinned .pinned-spec-list {
@@ -8576,15 +8576,16 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
 #process-pinned .pinned-spec-list li {
   padding: 12px 16px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(193, 209, 207, 0.15);
-  color: #EDF4F4;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  color: #171F22;
+  box-shadow: 0 4px 14px -8px rgba(23, 31, 34, 0.18);
   transition: background-color 240ms ease, border-color 240ms ease, transform 240ms ease;
 }
 
 #process-pinned .pinned-spec-list li:hover {
-  background: rgba(193, 209, 207, 0.11);
-  border-color: rgba(193, 209, 207, 0.34);
+  background: rgba(255, 255, 255, 0.86);
+  border-color: rgba(116, 139, 145, 0.42);
   transform: translateX(4px);
 }
 
@@ -8640,7 +8641,7 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   #process-pinned.is-pinned-ready .pinned-media-slide,
   #process-pinned.is-pinned-ready .pinned-media-slide img {
     border-radius: 10px;
-    object-position: left top;
+    object-position: center top;
   }
 
   #process-pinned.is-pinned-ready .pinned-copy-stage {
@@ -8756,7 +8757,7 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   #process-pinned .pinned-step-desc {
     font-size: 0.85rem;
     line-height: 1.54;
-    color: #C1D1CF;
+    color: #36474C;
   }
 
   #process-pinned .pinned-spec-list {
