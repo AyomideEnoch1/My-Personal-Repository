@@ -1781,4 +1781,76 @@
     }
   }
   initNavWaterDroplet();
+
+  // Vertical typing entrance animation for the desktop hero right-margin caption rail
+  function initPlateCaptionTyping() {
+    const caption = document.getElementById('plate-caption');
+    if (!caption || caption.dataset.typingInit === '1') return;
+    const spans = Array.from(caption.querySelectorAll('span'));
+    if (spans.length < 2) return;
+
+    caption.dataset.typingInit = '1';
+
+    if (prefersReducedMotion || window.innerWidth <= 900) {
+      caption.classList.add('is-divider-ready');
+      return;
+    }
+
+    const firstText = (spans[0].textContent || '').trim();
+    const secondText = (spans[1].textContent || '').trim();
+    spans[0].textContent = '';
+    spans[1].textContent = '';
+
+    const caret = document.createElement('span');
+    caret.className = 'plate-typing-caret';
+    caret.setAttribute('aria-hidden', 'true');
+
+    function typeSpan(targetSpan, text, speed, onDone) {
+      let i = 0;
+      targetSpan.textContent = '';
+      targetSpan.appendChild(caret);
+
+      function step() {
+        i += 1;
+        targetSpan.textContent = text.slice(0, i);
+        targetSpan.appendChild(caret);
+        if (i < text.length) {
+          window.setTimeout(step, speed);
+        } else if (onDone) {
+          onDone();
+        }
+      }
+      window.setTimeout(step, speed);
+    }
+
+    function runSequence() {
+      typeSpan(spans[0], firstText, 44, () => {
+        caption.classList.add('is-divider-ready');
+        window.setTimeout(() => {
+          typeSpan(spans[1], secondText, 40, () => {
+            window.setTimeout(() => {
+              if (caret.parentNode) caret.parentNode.removeChild(caret);
+            }, 900);
+          });
+        }, 220);
+      });
+    }
+
+    function startWhenReady() {
+      if (document.body.classList.contains('is-ready')) {
+        window.setTimeout(runSequence, 520);
+        return;
+      }
+      const obs = new MutationObserver(() => {
+        if (document.body.classList.contains('is-ready')) {
+          obs.disconnect();
+          window.setTimeout(runSequence, 520);
+        }
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    startWhenReady();
+  }
+  initPlateCaptionTyping();
 })();
