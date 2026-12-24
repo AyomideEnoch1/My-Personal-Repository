@@ -1640,4 +1640,145 @@
   }
   initScrollTriggeredHoverCards();
   window.addEventListener('ae:cms-updated', initScrollTriggeredHoverCards);
+
+  // 3D liquid water droplet hover effect that stretches/extends across to the next nav item
+  function initNavWaterDroplet() {
+    const navLinks = document.querySelector('.site-nav .nav-links');
+    if (!navLinks || navLinks.dataset.dropletReady === '1') return;
+    const items = Array.from(navLinks.querySelectorAll('.nav-item'));
+    if (!items.length) return;
+
+    navLinks.dataset.dropletReady = '1';
+    navLinks.classList.add('has-nav-droplet');
+
+    const droplet = document.createElement('span');
+    droplet.className = 'nav-droplet';
+    droplet.setAttribute('aria-hidden', 'true');
+    navLinks.prepend(droplet);
+
+    let activeItem = navLinks.querySelector('.nav-item.is-active') || items[0];
+    let currentLeft = 0;
+    let currentWidth = 0;
+    let hoveredItem = null;
+    let snapTimer = null;
+
+    function getMetrics(item) {
+      const parentRect = navLinks.getBoundingClientRect();
+      const itemRect = item.getBoundingClientRect();
+      return {
+        left: itemRect.left - parentRect.left,
+        width: itemRect.width,
+      };
+    }
+
+    function applyBounds(left, width) {
+      currentLeft = left;
+      currentWidth = width;
+      droplet.style.left = `${left.toFixed(1)}px`;
+      droplet.style.width = `${width.toFixed(1)}px`;
+    }
+
+    function settleOn(item, animateStretch, extendDir) {
+      if (!item) return;
+      if (snapTimer) {
+        window.clearTimeout(snapTimer);
+        snapTimer = null;
+      }
+
+      const target = getMetrics(item);
+      if (target.width <= 0) return;
+
+      const idx = items.indexOf(item);
+      const hasNext = idx >= 0 && idx < items.length - 1;
+      const hasPrev = idx > 0;
+      const extraPull = !prefersReducedMotion && extendDir === 'right' && hasNext
+        ? 14
+        : !prefersReducedMotion && extendDir === 'left' && hasPrev
+          ? 14
+          : 0;
+
+      const finalLeft = extendDir === 'left' && extraPull ? target.left - extraPull : target.left;
+      const finalWidth = target.width + extraPull;
+
+      droplet.classList.remove('is-extending-right', 'is-extending-left');
+      if (extraPull && extendDir === 'right') droplet.classList.add('is-extending-right');
+      if (extraPull && extendDir === 'left') droplet.classList.add('is-extending-left');
+
+      if (!animateStretch || prefersReducedMotion || currentWidth <= 0) {
+        droplet.classList.remove('is-stretching');
+        applyBounds(finalLeft, finalWidth);
+        droplet.classList.add('is-visible');
+        return;
+      }
+
+      // Phase 1: Stretch across the gap like a 3D water bridge
+      const bridgeLeft = Math.min(currentLeft, finalLeft);
+      const bridgeRight = Math.max(currentLeft + currentWidth, finalLeft + finalWidth);
+      const bridgeWidth = bridgeRight - bridgeLeft;
+
+      droplet.classList.add('is-stretching', 'is-visible');
+      applyBounds(bridgeLeft, bridgeWidth);
+
+      // Phase 2: Surface tension pulls the tail cleanly onto the target item
+      snapTimer = window.setTimeout(() => {
+        droplet.classList.remove('is-stretching');
+        applyBounds(finalLeft, finalWidth);
+      }, 135);
+    }
+
+    items.forEach((item, idx) => {
+      const onEnter = () => {
+        const prevIdx = hoveredItem ? items.indexOf(hoveredItem) : items.indexOf(activeItem);
+        const dir = idx < items.length - 1 ? 'right' : idx < prevIdx ? 'left' : 'none';
+        hoveredItem = item;
+        settleOn(item, true, dir);
+      };
+
+      item.addEventListener('mouseenter', onEnter);
+      item.addEventListener('focus', onEnter);
+
+      item.addEventListener('pointermove', (e) => {
+        if (prefersReducedMotion || hoveredItem !== item) return;
+        const rect = item.getBoundingClientRect();
+        if (!rect.width) return;
+        const ratio = (e.clientX - rect.left) / rect.width;
+        const base = getMetrics(item);
+        const hasNext = idx < items.length - 1;
+        const hasPrev = idx > 0;
+
+        if (ratio > 0.52 && hasNext) {
+          const pull = Math.round(((ratio - 0.52) / 0.48) * 20) + 6;
+          droplet.classList.remove('is-stretching', 'is-extending-left');
+          droplet.classList.add('is-extending-right');
+          applyBounds(base.left, base.width + pull);
+        } else if (ratio < 0.42 && hasPrev) {
+          const pull = Math.round(((0.42 - ratio) / 0.42) * 18) + 4;
+          droplet.classList.remove('is-stretching', 'is-extending-right');
+          droplet.classList.add('is-extending-left');
+          applyBounds(base.left - pull, base.width + pull);
+        } else {
+          droplet.classList.remove('is-stretching', 'is-extending-left', 'is-extending-right');
+          applyBounds(base.left, base.width);
+        }
+      }, { passive: true });
+    });
+
+    navLinks.addEventListener('mouseleave', () => {
+      hoveredItem = null;
+      activeItem = navLinks.querySelector('.nav-item.is-active') || items[0];
+      settleOn(activeItem, true, 'none');
+    });
+
+    const syncInitial = () => {
+      activeItem = navLinks.querySelector('.nav-item.is-active') || items[0];
+      settleOn(hoveredItem || activeItem, false, 'none');
+    };
+
+    requestAnimationFrame(syncInitial);
+    window.addEventListener('resize', syncInitial, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncInitial).catch(() => {});
+    }
+  }
+  initNavWaterDroplet();
 })();
