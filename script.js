@@ -1666,8 +1666,8 @@
       const parentRect = navLinks.getBoundingClientRect();
       const itemRect = item.getBoundingClientRect();
       return {
-        left: itemRect.left - parentRect.left,
-        width: itemRect.width,
+        left: itemRect.left - parentRect.left - 3,
+        width: itemRect.width + 6,
       };
     }
 
@@ -1692,9 +1692,9 @@
       const hasNext = idx >= 0 && idx < items.length - 1;
       const hasPrev = idx > 0;
       const extraPull = !prefersReducedMotion && extendDir === 'right' && hasNext
-        ? 14
+        ? 12
         : !prefersReducedMotion && extendDir === 'left' && hasPrev
-          ? 14
+          ? 12
           : 0;
 
       const finalLeft = extendDir === 'left' && extraPull ? target.left - extraPull : target.left;
@@ -1711,7 +1711,7 @@
         return;
       }
 
-      // Phase 1: Stretch across the gap like a 3D water bridge
+      // Phase 1: Reluctantly stretch across the gap like real water surface tension
       const bridgeLeft = Math.min(currentLeft, finalLeft);
       const bridgeRight = Math.max(currentLeft + currentWidth, finalLeft + finalWidth);
       const bridgeWidth = bridgeRight - bridgeLeft;
@@ -1719,11 +1719,11 @@
       droplet.classList.add('is-stretching', 'is-visible');
       applyBounds(bridgeLeft, bridgeWidth);
 
-      // Phase 2: Surface tension pulls the tail cleanly onto the target item
+      // Phase 2: Viscous surface tension slowly pulls the tail onto the hovered item
       snapTimer = window.setTimeout(() => {
         droplet.classList.remove('is-stretching');
         applyBounds(finalLeft, finalWidth);
-      }, 135);
+      }, 290);
     }
 
     items.forEach((item, idx) => {
