@@ -494,9 +494,9 @@
       const node = el('div', 'arch-node');
       node.setAttribute('data-reveal', 'up-sm');
       node.setAttribute('data-delay', String(idx * 70));
-      node.appendChild(el('span', 'arch-node-tag', layer.tag));
-      node.appendChild(el('h3', 'arch-node-title', layer.name));
-      node.appendChild(el('p', 'arch-node-desc', layer.detail));
+      node.appendChild(el('span', 'arch-node-tag', layer.tag || ''));
+      node.appendChild(el('h3', 'arch-node-title', layer.name || layer.title || ''));
+      node.appendChild(el('p', 'arch-node-desc', layer.detail || layer.desc || ''));
       diagram.appendChild(node);
 
       if (idx < project.architecture.layers.length - 1) {
@@ -559,29 +559,42 @@
       const card = el('article', 'spec-card');
       card.setAttribute('data-reveal', 'up');
       card.setAttribute('data-delay', String(idx * 80));
-      card.appendChild(el('span', 'section-kicker text-verified', ctrl.domain));
-      card.appendChild(el('h3', 'spec-card-title', ctrl.title));
-      card.appendChild(el('p', 'project-desc', ctrl.detail));
+      card.appendChild(el('span', 'section-kicker text-verified', ctrl.domain || ctrl.tag || ''));
+      card.appendChild(el('h3', 'spec-card-title', ctrl.title || ''));
+      card.appendChild(el('p', 'project-desc', ctrl.detail || ctrl.desc || ''));
       secGrid.appendChild(card);
     });
     secCont.appendChild(secGrid);
   }
 
-  if (Array.isArray(project.security.matrix) && project.security.matrix.length) {
+  const secMatrix = Array.isArray(project.security.matrix) && project.security.matrix.length
+    ? project.security.matrix
+    : Array.isArray(project.security.threatMatrix) && project.security.threatMatrix.length
+      ? project.security.threatMatrix.map((row) => ({
+          area: row.threat,
+          implementation: row.mitigation,
+          threat: row.status || 'MITIGATED',
+        }))
+      : [];
+
+  if (secMatrix.length) {
     const tableWrap = el('div', 'table-scroll');
     tableWrap.setAttribute('data-reveal', 'up');
     tableWrap.setAttribute('data-delay', '100');
     const table = el('table', 'spec-table');
     const thead = el('thead');
     const headRow = el('tr');
-    ['Control Domain', 'Implemented Safeguard', 'Mitigated Threat'].forEach((h) => {
+    const headers = Array.isArray(project.security.matrix) && project.security.matrix.length
+      ? ['Control Domain', 'Implemented Safeguard', 'Mitigated Threat']
+      : ['Threat Scenario', 'Implemented Mitigation', 'Status'];
+    headers.forEach((h) => {
       headRow.appendChild(el('th', '', h));
     });
     thead.appendChild(headRow);
     table.appendChild(thead);
 
     const tbody = el('tbody');
-    project.security.matrix.forEach((row) => {
+    secMatrix.forEach((row) => {
       const tr = el('tr');
       tr.appendChild(el('td', 'spec-table-strong', row.area));
       tr.appendChild(el('td', '', row.implementation));
