@@ -4239,8 +4239,8 @@ body.is-ready .scroll-indicator {
 
 .flow-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: clamp(18px, 2vw, 24px);
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: clamp(14px, 1.5vw, 18px);
   border: none;
   border-radius: 0;
   overflow: visible;
@@ -6009,7 +6009,7 @@ body.is-ready.is-hero-transition .bottom-dock {
 }
 
 .flow-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
 }
 
 .feature-grid {
@@ -9010,15 +9010,11 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   }
 }
 
-/* Stretch section & report header paragraphs across large screens */
+/* Stretch only section header paragraphs across large screens */
 @media (min-width: 769px) {
-  .section-header-row > div {
-    flex: 1 1 560px;
-  }
-
-  .section-sub,
-  .report-lead {
+  .section-header-row > .section-sub {
     max-width: 100%;
+    flex: 1 1 100%;
   }
 }
 
