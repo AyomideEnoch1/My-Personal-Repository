@@ -1613,4 +1613,31 @@
       setTimeout(handleProjectHashLanding, 120);
     });
   }
+
+  // Trigger card hover effects on scroll across both desktop and mobile screens
+  function initScrollTriggeredHoverCards() {
+    const targets = document.querySelectorAll(
+      '[data-scroll-socials], .uiverse-socials-card, #capabilities .cap-panel:first-child, #featured .project-card--liger'
+    );
+    if (!targets.length) return;
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-scroll-active'));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('is-scroll-active', entry.isIntersecting);
+        });
+      },
+      { threshold: 0.4 }
+    );
+    targets.forEach((el) => {
+      if (el.dataset.scrollHoverBound === '1') return;
+      el.dataset.scrollHoverBound = '1';
+      observer.observe(el);
+    });
+  }
+  initScrollTriggeredHoverCards();
+  window.addEventListener('ae:cms-updated', initScrollTriggeredHoverCards);
 })();

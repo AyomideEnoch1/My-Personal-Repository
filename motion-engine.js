@@ -371,6 +371,11 @@
       a.setAttribute('data-transition-label', 'Work');
       a.setAttribute('aria-label', `Open ${item.shortTitle} on Work page`);
 
+      const ligerGlass = document.createElement('div');
+      ligerGlass.className = 'liger-glass liger-glass--mobile';
+      ligerGlass.setAttribute('aria-hidden', 'true');
+      a.appendChild(ligerGlass);
+
       if (item.imgSrc) {
         const img = document.createElement('img');
         img.src = item.imgSrc;
@@ -378,6 +383,34 @@
         img.className = 'featured-deck-img';
         a.appendChild(img);
       }
+
+      // Uiverse smart-liger-5 concentric glass rings (mobile signature)
+      const ligerLogo = document.createElement('div');
+      ligerLogo.className = 'liger-logo liger-logo--mobile';
+      ligerLogo.setAttribute('aria-hidden', 'true');
+      for (let r = 1; r <= 5; r++) {
+        const ring = document.createElement('span');
+        ring.className = `liger-circle liger-circle--${r}`;
+        if (r === 5) {
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 20 20');
+          svg.setAttribute('width', '12');
+          svg.setAttribute('height', '12');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2.2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('class', 'liger-svg');
+          const p = document.createElementNS(svgNS, 'path');
+          p.setAttribute('d', 'M5 15L15 5M7 5h8v8');
+          svg.appendChild(p);
+          ring.appendChild(svg);
+        }
+        ligerLogo.appendChild(ring);
+      }
+      a.appendChild(ligerLogo);
 
       const blurLayer = document.createElement('div');
       blurLayer.className = 'featured-deck-blur';
@@ -486,6 +519,40 @@
       return diff;
     }
 
+    let deckInView = false;
+    let hoverTimer = null;
+
+    function triggerActiveScrollHover() {
+      if (hoverTimer) {
+        clearTimeout(hoverTimer);
+        hoverTimer = null;
+      }
+      cardEls.forEach((el) => el.classList.remove('is-scroll-hover'));
+      const activeEl = cardEls[activeIdx];
+      if (!deckInView || !activeEl) return;
+      hoverTimer = setTimeout(() => {
+        if (deckInView && activeEl.getAttribute('data-offset') === '0') {
+          activeEl.classList.add('is-scroll-hover');
+        }
+      }, 140);
+    }
+
+    let deckObserver = null;
+    if ('IntersectionObserver' in window) {
+      deckObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            deckInView = entry.isIntersecting;
+            triggerActiveScrollHover();
+          });
+        },
+        { threshold: 0.35 }
+      );
+      deckObserver.observe(deck);
+    } else {
+      deckInView = true;
+    }
+
     function setActive(nextIdx) {
       const normalized = ((nextIdx % count) + count) % count;
       if (normalized === activeIdx) return;
@@ -500,9 +567,12 @@
         else if (diff === -2) offsetKey = '-2';
         else if (diff === 2) offsetKey = '2';
         el.setAttribute('data-offset', offsetKey);
+        el.classList.remove('is-scroll-hover');
         if (diff === 0) el.setAttribute('aria-current', 'true');
         else el.removeAttribute('aria-current');
       });
+
+      triggerActiveScrollHover();
 
       dotEls.forEach((btn, idx) => {
         const isOn = idx === activeIdx;
@@ -531,6 +601,8 @@
       el: deck,
       setActive,
       destroy: () => {
+        if (hoverTimer) clearTimeout(hoverTimer);
+        if (deckObserver) deckObserver.disconnect();
         deck.remove();
       },
     };
@@ -917,7 +989,7 @@
     if (!hasGsap || cfg.device.prefersReducedMotion || cfg.device.isCoarsePointer) return;
 
     const tiltSelector = [
-      '.project-card',
+      '.project-card:not(.project-card--liger)',
       '.cap-panel',
       '.pipeline-step',
       '.spec-card',

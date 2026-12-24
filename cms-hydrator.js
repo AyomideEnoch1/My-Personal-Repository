@@ -106,7 +106,7 @@
     const rowMod = idx % 4;
     const isWide = rowMod === 0 || rowMod === 3;
     const colClass = isWide ? 'project-card--wide' : 'project-card--narrow';
-    const card = el('article', `project-card ${colClass}`);
+    const card = el('article', isWorkPage ? `project-card ${colClass}` : `project-card ${colClass} project-card--liger`);
     if (proj.id) {
       card.dataset.projectId = proj.id;
       if (isWorkPage) card.id = `project-${proj.id}`;
@@ -115,6 +115,37 @@
     card.setAttribute('data-reveal', 'scale');
     card.setAttribute('data-delay', idx % 2 === 1 ? '110' : '0');
     card.classList.add('is-revealed');
+
+    if (!isWorkPage) {
+      const glass = el('div', 'liger-glass');
+      glass.setAttribute('aria-hidden', 'true');
+      card.appendChild(glass);
+
+      const logo = el('div', 'liger-logo');
+      logo.setAttribute('aria-hidden', 'true');
+      for (let i = 1; i <= 5; i++) {
+        const ring = el('span', `liger-circle liger-circle--${i}`);
+        if (i === 5) {
+          const svgNS = 'http://www.w3.org/2000/svg';
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('viewBox', '0 0 20 20');
+          svg.setAttribute('width', '16');
+          svg.setAttribute('height', '16');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          svg.setAttribute('class', 'liger-svg');
+          const p = document.createElementNS(svgNS, 'path');
+          p.setAttribute('d', 'M5 15L15 5M7 5h8v8');
+          svg.appendChild(p);
+          ring.appendChild(svg);
+        }
+        logo.appendChild(ring);
+      }
+      card.appendChild(logo);
+    }
 
     const media = el('div', proj.isUiMedia ? 'project-media project-media--ui' : 'project-media');
     const mediaLink = el('a', 'project-media-link');
@@ -795,8 +826,9 @@
             const brand = detectSocialBrand(p.label, p.url);
             const resolvedUrl = safeHref(p.url, 'https://github.com');
             const cleanLabel = String(p.label || '').replace(/\s*↗\s*$/, '').trim();
-            const cardLink = fields[2].querySelector(`[data-social-card-link="${brand}"]`);
-            if (cardLink) cardLink.setAttribute('href', resolvedUrl);
+            document.querySelectorAll(`[data-social-card-link="${brand}"]`).forEach((cardLink) => {
+              cardLink.setAttribute('href', resolvedUrl);
+            });
             const a = el('a', `social-btn social-btn--${brand}`);
             a.setAttribute('href', resolvedUrl);
             a.setAttribute('target', '_blank');

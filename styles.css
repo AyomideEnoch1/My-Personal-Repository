@@ -8320,45 +8320,53 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
 }
 
 #capabilities .cap-panel:first-child:hover::before,
-#capabilities .cap-panel:first-child:focus-within::before {
+#capabilities .cap-panel:first-child:focus-within::before,
+#capabilities .cap-panel:first-child.is-scroll-active::before {
   transform: scale(52);
   opacity: 1;
 }
 
 #capabilities .cap-panel:first-child:hover,
-#capabilities .cap-panel:first-child:focus-within {
+#capabilities .cap-panel:first-child:focus-within,
+#capabilities .cap-panel:first-child.is-scroll-active {
   border-color: rgba(193, 209, 207, 0.34);
 }
 
 #capabilities .cap-panel:first-child:hover .cap-index,
-#capabilities .cap-panel:first-child:focus-within .cap-index {
+#capabilities .cap-panel:first-child:focus-within .cap-index,
+#capabilities .cap-panel:first-child.is-scroll-active .cap-index {
   background: rgba(193, 209, 207, 0.18);
   color: #C1D1CF;
   border-color: rgba(193, 209, 207, 0.34);
 }
 
 #capabilities .cap-panel:first-child:hover .project-title,
-#capabilities .cap-panel:first-child:focus-within .project-title {
+#capabilities .cap-panel:first-child:focus-within .project-title,
+#capabilities .cap-panel:first-child.is-scroll-active .project-title {
   color: #FFFFFF;
 }
 
 #capabilities .cap-panel:first-child:hover .cap-list,
-#capabilities .cap-panel:first-child:focus-within .cap-list {
+#capabilities .cap-panel:first-child:focus-within .cap-list,
+#capabilities .cap-panel:first-child.is-scroll-active .cap-list {
   border-top-color: rgba(193, 209, 207, 0.22);
 }
 
 #capabilities .cap-panel:first-child:hover .cap-list li,
-#capabilities .cap-panel:first-child:focus-within .cap-list li {
+#capabilities .cap-panel:first-child:focus-within .cap-list li,
+#capabilities .cap-panel:first-child.is-scroll-active .cap-list li {
   border-bottom-color: rgba(193, 209, 207, 0.16);
 }
 
 #capabilities .cap-panel:first-child:hover .cap-list li span:first-child,
-#capabilities .cap-panel:first-child:focus-within .cap-list li span:first-child {
+#capabilities .cap-panel:first-child:focus-within .cap-list li span:first-child,
+#capabilities .cap-panel:first-child.is-scroll-active .cap-list li span:first-child {
   color: #F8FBFB;
 }
 
 #capabilities .cap-panel:first-child:hover .cap-list li span:last-child,
-#capabilities .cap-panel:first-child:focus-within .cap-list li span:last-child {
+#capabilities .cap-panel:first-child:focus-within .cap-list li span:last-child,
+#capabilities .cap-panel:first-child.is-scroll-active .cap-list li span:last-child {
   color: #C1D1CF;
 }
 
@@ -8815,5 +8823,371 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
 @media (max-width: 580px) {
   .uiverse-socials-card {
     margin: 4px auto 0;
+  }
+}
+
+/* Authentic social brand colors on frosted glass arcs */
+.uiverse-socials-box {
+  background: rgba(248, 251, 251, 0.84);
+  border-top: 2px solid rgba(255, 255, 255, 0.96);
+  border-right: 1px solid rgba(255, 255, 255, 0.86);
+}
+
+.uiverse-socials-box--1 .uiverse-socials-svg { fill: #181717; }
+.uiverse-socials-box--2 .uiverse-socials-svg { fill: #0A66C2; }
+.uiverse-socials-box--3 .uiverse-socials-svg { fill: #000000; }
+
+.uiverse-socials-box--1::before {
+  background: radial-gradient(circle at 30% 107%, #4B5563 0%, #24292F 58%, #0D1117 96%);
+}
+
+.uiverse-socials-box--2::before {
+  background: radial-gradient(circle at 30% 107%, #60A5FA 0%, #0A66C2 58%, #004182 96%);
+}
+
+.uiverse-socials-box--3::before {
+  background: radial-gradient(circle at 30% 107%, #3F3F46 0%, #14171A 58%, #000000 96%);
+}
+
+.uiverse-socials-box:hover .uiverse-socials-svg,
+.uiverse-socials-box:focus-visible .uiverse-socials-svg {
+  fill: #FFFFFF;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.9));
+}
+
+/* Scroll-triggered expanded state (mobile standalone card) */
+.uiverse-socials-card.is-scroll-active {
+  transform: scale(1.08);
+  box-shadow: 0 24px 48px -12px rgba(23, 31, 34, 0.42);
+}
+
+.uiverse-socials-card.is-scroll-active .uiverse-socials-box {
+  bottom: -1px;
+  left: -1px;
+}
+
+.uiverse-socials-card.is-scroll-active .uiverse-socials-logo {
+  transform: translate(62px, -54px);
+  letter-spacing: 0px;
+}
+
+/* Mobile-only standalone Socials section */
+.mobile-socials-section {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-socials-section {
+    display: block;
+    text-align: center;
+    background: linear-gradient(180deg, #E3ECEB 0%, #D3E1DF 100%);
+  }
+
+  .mobile-socials-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .social-profiles-layout .uiverse-socials-card {
+    display: none;
+  }
+
+  .uiverse-socials-card--standalone {
+    width: 236px;
+    height: 236px;
+    margin: 28px auto 8px;
+  }
+
+  .uiverse-socials-card--standalone .uiverse-socials-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .uiverse-socials-card--standalone.is-scroll-active .uiverse-socials-logo,
+  .uiverse-socials-card--standalone:focus-within .uiverse-socials-logo {
+    transform: translate(74px, -68px);
+  }
+}
+
+/* ==========================================================================
+   31. HOME SELECTED WORK — 3D GLASS & CONCENTRIC CIRCLES CARD EFFECT
+   From Uiverse.io by Smit-Prajapati - https://uiverse.io/Smit-Prajapati/smart-liger-5
+   MIT License, Copyright (c) Smit-Prajapati (Smit Prajapati)
+   Adapted to Home #featured cards with reference palette (#C1D1CF, #748B91, #666B64, #636467, #171F22)
+   ========================================================================== */
+
+#featured .work-grid {
+  perspective: 1200px;
+}
+
+#featured .project-card--liger {
+  position: relative;
+  border-radius: 34px;
+  background: linear-gradient(135deg, #C1D1CF 0%, #748B91 58%, #2C3D42 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.52);
+  transform-style: preserve-3d;
+  overflow: visible;
+  padding: 14px;
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
+  box-shadow: rgba(23, 31, 34, 0) 32px 44px 25px -36px, rgba(23, 31, 34, 0.22) 0px 24px 32px -10px;
+}
+
+#featured .project-card--liger::after {
+  display: none !important;
+}
+
+.liger-glass {
+  position: absolute;
+  inset: 8px;
+  border-radius: 28px;
+  border-top-right-radius: 96px;
+  background: linear-gradient(0deg, rgba(235, 243, 242, 0.72) 0%, rgba(255, 255, 255, 0.92) 100%);
+  border-left: 1px solid rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.94);
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 20px);
+  transition: transform 0.5s ease-in-out, background 0.5s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#featured .project-card--liger .project-media {
+  position: relative;
+  z-index: 2;
+  border-radius: 20px;
+  overflow: hidden;
+  transform: translate3d(0, 0, 26px);
+  box-shadow: 0 12px 28px -14px rgba(23, 31, 34, 0.24);
+}
+
+#featured .project-card--liger .project-body {
+  position: relative;
+  z-index: 2;
+  transform-style: preserve-3d;
+  transform: translate3d(0, 0, 26px);
+}
+
+#featured .project-card--liger .project-title {
+  color: #171F22;
+}
+
+#featured .project-card--liger .project-desc {
+  color: #36474C;
+}
+
+#featured .project-card--liger .project-actions {
+  transform-style: preserve-3d;
+}
+
+#featured .project-card--liger .project-actions .btn:first-child {
+  transition: transform 0.2s ease-in-out 0.2s, box-shadow 0.2s ease-in-out 0.2s, background-color 0.2s ease, color 0.2s ease;
+}
+
+#featured .project-card--liger .project-actions .btn:nth-child(2) {
+  transition: transform 0.2s ease-in-out 0.34s, box-shadow 0.2s ease-in-out 0.34s, background-color 0.2s ease, color 0.2s ease;
+}
+
+.liger-logo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 3;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.liger-circle {
+  display: block;
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(193, 209, 207, 0.30);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: rgba(23, 31, 34, 0.18) -10px 10px 20px 0px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  transition: transform 0.5s ease-in-out;
+}
+
+.liger-circle--1 {
+  width: 148px;
+  top: 8px;
+  right: 8px;
+  transform: translate3d(0, 0, 20px);
+}
+
+.liger-circle--2 {
+  width: 120px;
+  top: 10px;
+  right: 10px;
+  transform: translate3d(0, 0, 36px);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  transition-delay: 0.2s;
+}
+
+.liger-circle--3 {
+  width: 92px;
+  top: 17px;
+  right: 17px;
+  transform: translate3d(0, 0, 52px);
+  transition-delay: 0.4s;
+}
+
+.liger-circle--4 {
+  width: 66px;
+  top: 23px;
+  right: 23px;
+  transform: translate3d(0, 0, 68px);
+  transition-delay: 0.6s;
+}
+
+.liger-circle--5 {
+  width: 42px;
+  top: 30px;
+  right: 30px;
+  display: grid;
+  place-content: center;
+  background: #171F22;
+  border-color: rgba(193, 209, 207, 0.4);
+  color: #F8FBFB;
+  transform: translate3d(0, 0, 84px);
+  transition-delay: 0.8s;
+}
+
+#featured .project-card--liger.is-scroll-active,
+#featured .project-card--liger:hover {
+  transform: rotate3d(1, 1, 0, 10deg);
+  box-shadow: rgba(23, 31, 34, 0.28) 26px 46px 28px -30px, rgba(23, 31, 34, 0.14) 0px 26px 34px 0px;
+}
+
+#featured .project-card--liger.is-scroll-active .project-actions .btn,
+#featured .project-card--liger:hover .project-actions .btn {
+  transform: translate3d(0, 0, 44px);
+  box-shadow: rgba(23, 31, 34, 0.22) -4px 16px 14px -4px;
+}
+
+#featured .project-card--liger.is-scroll-active .liger-circle--2,
+#featured .project-card--liger:hover .liger-circle--2 { transform: translate3d(0, 0, 56px); }
+#featured .project-card--liger.is-scroll-active .liger-circle--3,
+#featured .project-card--liger:hover .liger-circle--3 { transform: translate3d(0, 0, 74px); }
+#featured .project-card--liger.is-scroll-active .liger-circle--4,
+#featured .project-card--liger:hover .liger-circle--4 { transform: translate3d(0, 0, 92px); }
+#featured .project-card--liger.is-scroll-active .liger-circle--5,
+#featured .project-card--liger:hover .liger-circle--5 { transform: translate3d(0, 0, 110px); }
+
+/* Mobile deck card full smart-liger-5 3D glass & concentric circles on scroll */
+.liger-logo--mobile {
+  z-index: 4;
+}
+
+.liger-logo--mobile .liger-circle {
+  background: rgba(255, 255, 255, 0.34);
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  box-shadow: rgba(23, 31, 34, 0.24) -8px 10px 18px 0px;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.55s ease;
+}
+
+.liger-logo--mobile .liger-circle--1 { width: 108px; top: 6px; right: 6px; transform: translate3d(0, 0, 18px); }
+.liger-logo--mobile .liger-circle--2 { width: 86px; top: 9px; right: 9px; transform: translate3d(0, 0, 30px); transition-delay: 0.14s; }
+.liger-logo--mobile .liger-circle--3 { width: 66px; top: 13px; right: 13px; transform: translate3d(0, 0, 42px); transition-delay: 0.28s; }
+.liger-logo--mobile .liger-circle--4 { width: 48px; top: 17px; right: 17px; transform: translate3d(0, 0, 54px); transition-delay: 0.42s; }
+.liger-logo--mobile .liger-circle--5 {
+  width: 32px;
+  top: 22px;
+  right: 22px;
+  background: #171F22;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #F8FBFB;
+  transform: translate3d(0, 0, 66px);
+  transition-delay: 0.56s;
+}
+
+@media (max-width: 768px) {
+  .featured-deck-stage {
+    perspective: 1000px;
+  }
+
+  .featured-deck-card {
+    transform-style: preserve-3d;
+    overflow: visible;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #C1D1CF 0%, #748B91 58%, #2C3D42 100%);
+    border: 1.5px solid rgba(255, 255, 255, 0.56);
+    box-shadow:
+      rgba(23, 31, 34, 0) 24px 36px 24px -28px,
+      rgba(23, 31, 34, 0.24) 0px 20px 28px -8px;
+  }
+
+  .featured-deck-card::before {
+    display: none;
+  }
+
+  .liger-glass--mobile {
+    position: absolute;
+    inset: 7px;
+    border-radius: 20px;
+    border-top-right-radius: 76px;
+    background: linear-gradient(0deg, rgba(235, 243, 242, 0.78) 0%, rgba(255, 255, 255, 0.94) 100%);
+    border-left: 1px solid rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+    transform: translate3d(0, 0, 18px);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .featured-deck-img {
+    position: relative;
+    z-index: 2;
+    transform: translate3d(0, 0, 26px);
+    box-shadow: 0 12px 24px -10px rgba(23, 31, 34, 0.26);
+  }
+
+  .featured-deck-overlay {
+    z-index: 2;
+    transform-style: preserve-3d;
+    transform: translate3d(0, 0, 26px);
+  }
+
+  .featured-deck-card .featured-deck-btn {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.32s, box-shadow 0.5s ease 0.32s;
+  }
+
+  .featured-deck-card[data-offset="0"].is-scroll-hover {
+    transform: translate3d(0, 0, 0) scale(0.97) rotate3d(1, 1, 0, 14deg);
+    box-shadow:
+      rgba(23, 31, 34, 0.38) 22px 42px 30px -22px,
+      rgba(23, 31, 34, 0.18) 0px 24px 32px 0px;
+  }
+
+  .featured-deck-card[data-offset="0"].is-scroll-hover .liger-logo--mobile .liger-circle--2 {
+    transform: translate3d(0, 0, 52px);
+  }
+
+  .featured-deck-card[data-offset="0"].is-scroll-hover .liger-logo--mobile .liger-circle--3 {
+    transform: translate3d(0, 0, 72px);
+  }
+
+  .featured-deck-card[data-offset="0"].is-scroll-hover .liger-logo--mobile .liger-circle--4 {
+    transform: translate3d(0, 0, 92px);
+  }
+
+  .featured-deck-card[data-offset="0"].is-scroll-hover .liger-logo--mobile .liger-circle--5 {
+    transform: translate3d(0, 0, 112px);
+    box-shadow: -6px 14px 22px rgba(23, 31, 34, 0.36);
+  }
+
+  .featured-deck-card[data-offset="0"].is-scroll-hover .featured-deck-btn {
+    transform: translate3d(0, 0, 48px);
+    box-shadow: rgba(23, 31, 34, 0.34) -5px 18px 16px -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #featured .project-card--liger,
+  .liger-circle {
+    transition: none !important;
   }
 }
