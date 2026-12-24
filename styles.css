@@ -4238,9 +4238,9 @@ body.is-ready .scroll-indicator {
 }
 
 .flow-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  gap: clamp(14px, 1.5vw, 18px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(18px, 2vw, 24px);
   border: none;
   border-radius: 0;
   overflow: visible;
@@ -4248,6 +4248,7 @@ body.is-ready .scroll-indicator {
 }
 
 .flow-grid > * {
+  flex: 1 1 320px;
   min-width: 0;
   max-width: 100%;
 }
@@ -6009,7 +6010,7 @@ body.is-ready.is-hero-transition .bottom-dock {
 }
 
 .flow-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: clamp(16px, 2vw, 24px);
 }
 
 .feature-grid {
