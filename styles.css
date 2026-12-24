@@ -8653,14 +8653,57 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   #process-pinned.is-pinned-ready .pinned-step {
     height: 100%;
     justify-content: center;
-    padding: clamp(32px, 3.6vw, 46px);
+    padding: clamp(12px, 1.8vw, 24px) clamp(8px, 1.2vw, 18px);
     gap: 18px;
-    border-radius: 20px;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    box-shadow: none;
+  }
+
+  #process-pinned .pinned-step::before,
+  #process-pinned .pinned-step::after {
+    display: none !important;
+  }
+
+  #process-pinned .pinned-step-tag {
+    background: rgba(193, 209, 207, 0.12);
+    border: 1px solid rgba(193, 209, 207, 0.28);
+    color: #D8E6E4;
   }
 
   #process-pinned .pinned-step-title {
     font-size: clamp(1.75rem, 2.5vw, 2.35rem);
     letter-spacing: -0.025em;
+    color: #F5F9F9;
+  }
+
+  #process-pinned .pinned-step-desc {
+    color: #C1D1CF;
+  }
+
+  #process-pinned .pinned-spec-list {
+    gap: 0;
+    border-top: 1px solid rgba(193, 209, 207, 0.16);
+  }
+
+  #process-pinned .pinned-spec-list li {
+    padding: 13px 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(193, 209, 207, 0.16);
+    box-shadow: none;
+    color: #EDF4F4;
+  }
+
+  #process-pinned .pinned-spec-list li:hover {
+    background: transparent;
+    border-bottom-color: rgba(193, 209, 207, 0.44);
+    color: #FFFFFF;
+    transform: translateX(6px);
   }
 }
 
