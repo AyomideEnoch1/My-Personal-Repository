@@ -4239,11 +4239,22 @@ body.is-ready .scroll-indicator {
 
 .flow-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--bg-elevated);
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: clamp(18px, 2vw, 24px);
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+.flow-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pipeline-step .pipeline-desc {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .table-scroll {
@@ -5998,7 +6009,7 @@ body.is-ready.is-hero-transition .bottom-dock {
 }
 
 .flow-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
 }
 
 .feature-grid {
