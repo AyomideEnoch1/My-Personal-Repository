@@ -9010,6 +9010,18 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
   }
 }
 
+/* Stretch section & report header paragraphs across large screens */
+@media (min-width: 769px) {
+  .section-header-row > div {
+    flex: 1 1 560px;
+  }
+
+  .section-sub,
+  .report-lead {
+    max-width: 100%;
+  }
+}
+
 /* Prevent CSS transform/opacity transitions from fighting GSAP ScrollTrigger card animations */
 .has-gsap-card-motion {
   transition-property: box-shadow, border-color, background-color, color !important;
