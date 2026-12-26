@@ -72,15 +72,15 @@
       visible: true,
     },
     sentinel: {
-      cardKicker: 'Perimeter Telemetry, 2026',
-      cardTitle: 'Sentinel, Attack Surface Monitor',
+      cardKicker: 'Web AppSec Tooling, 2026',
+      cardTitle: 'Sentinel, Web Security & Header Auditor',
       cardDesc:
-        'Continuous attack-surface discovery engine alerting engineering teams within seconds of misconfigured headers or exposed endpoints.',
-      plateTag: 'SECURITY TOOLING',
+        'Automated AppSec scanner alerting web teams within seconds of misconfigured CSP or CORS headers, exposed API routes, or broken auth guards.',
+      plateTag: 'APPSEC AUTOMATION',
       cardImage: 'assets/project-vault.jpg',
-      cardImageAlt: 'Sentinel Perimeter Telemetry',
+      cardImageAlt: 'Sentinel Web Security Auditor',
       isUiMedia: false,
-      tags: ['Go', 'TLS / DNS', 'SIEM'],
+      tags: ['Go', 'CSP / CORS', 'OWASP ASVS'],
       featured: false,
       visible: true,
     },
@@ -149,10 +149,10 @@
     global: {
       wordmark: 'ayomide',
       wordmarkAccent: '.',
-      subbrand: '/ web & security',
+      subbrand: 'Web & AppSec',
       ctaLabel: "Let's Talk",
       ctaHref: 'contact.html',
-      footerText: '© 2026 AYOMIDE ENOCH | WEB DEVELOPER & CYBERSECURITY ANALYST',
+      footerText: '© 2026 AYOMIDE ENOCH | WEB DEVELOPER & APPSEC ENGINEER',
       nav: [
         { key: 'home', label: 'Home', drawerLabel: 'Home', href: 'index.html', transitionLabel: 'Home' },
         { key: 'work', label: 'Work', drawerLabel: 'Work', href: 'work.html', transitionLabel: 'Selected Work' },
@@ -165,8 +165,8 @@
         idSub: 'Portfolio, 2026',
         wordLeft: 'AYOMIDE',
         wordRight: 'ENOCH',
-        taglineLeft: 'FULL-STACK WEB ENGINEERING',
-        taglineRight: 'CYBERSECURITY & APPSEC',
+        taglineLeft: 'FULL-STACK WEB DEVELOPMENT',
+        taglineRight: 'APPLICATION SECURITY (APPSEC)',
         portraitSrc: 'assets/hero-portrait.png',
         telemetry: [
           { key: 'ARCHITECTURE', val: 'OK', threshold: 20 },
@@ -177,27 +177,27 @@
     },
     home: {
       hero: {
-        eyebrow: 'Web Engineering & Cybersecurity',
+        eyebrow: 'Web Development & AppSec',
         titleStart: 'Building ',
         titleMuted: 'resilient',
         titleEnd: 'web systems',
         titleDot: '.',
         lead:
-          'Full-stack web developer and cybersecurity analyst crafting fast, expressive digital products, and hardening their architecture against real-world attacks.',
+          'Full-stack web developer and AppSec engineer building fast, expressive web applications and hardening their architecture against real-world attacks.',
         primaryCtaLabel: 'Explore Work',
         primaryCtaHref: 'work.html',
         secondaryCtaLabel: 'Security Lab',
         secondaryCtaHref: 'security.html',
         portraitSrc: 'assets/hero-portrait.png',
-        portraitAlt: 'Ayomide Enoch | Web Developer and Cybersecurity Analyst',
+        portraitAlt: 'Ayomide Enoch | Web Developer and AppSec Engineer',
         transitionBgSrc: 'assets/project-fintech.jpg',
-        mobilePill: 'Web & Security',
+        mobilePill: 'Web & AppSec',
         mobileName: 'Ayomide Enoch',
         plateCaptionLeft: 'Ayomide Enoch, 2026',
         plateCaptionRight: 'SCROLL TO EXPAND',
         disciplines: [
-          { label: 'Discipline 01', value: 'Full-Stack Web Engineering' },
-          { label: 'Discipline 02', value: 'AppSec & Threat Analysis' },
+          { label: 'Discipline 01', value: 'Full-Stack Web Development' },
+          { label: 'Discipline 02', value: 'Application Security (AppSec)' },
         ],
       },
       chapterTwo: {
@@ -242,14 +242,14 @@
             ],
           },
           {
-            index: 'CYBERSECURITY ANALYSIS',
+            index: 'APPLICATION SECURITY',
             title: 'AppSec Audits & Threat Modeling',
             porcelain: true,
             rows: [
-              { label: 'Penetration Testing', value: 'OWASP Top 10, APIs' },
-              { label: 'Identity Hardening', value: 'OAuth 2.1, PKCE, IAM' },
+              { label: 'Web & API Testing', value: 'OWASP Top 10, APIs' },
+              { label: 'Auth & Session Hardening', value: 'OAuth 2.1, PKCE, RBAC' },
               { label: 'Browser Defense', value: 'CSP Nonce, Trusted Types' },
-              { label: 'Detection', value: 'SIEM, Log Triage, CI/CD' },
+              { label: 'DevSecOps & CI/CD', value: 'SAST, DAST, Code Review' },
             ],
           },
         ],
@@ -279,8 +279,8 @@
       },
       filters: {
         allLabel: 'All Projects',
-        webLabel: 'Web Engineering',
-        secLabel: 'Cybersecurity',
+        webLabel: 'Web Development',
+        secLabel: 'AppSec',
       },
       nextChapter: {
         kicker: 'Next page, keep scrolling',
@@ -296,9 +296,9 @@
         titleBefore: 'Find the crack ',
         titleAccent: 'before',
         titleAfter: ' they do.',
-        metaKicker: 'Scope: APPSEC & SOC',
+        metaKicker: 'Scope: WEB & API APPSEC',
         metaDesc:
-          'Web application penetration testing pipeline, threat modeling standards, and responsible vulnerability disclosures.',
+          'Web application security testing pipeline, threat modeling standards, and responsible vulnerability disclosures.',
       },
       banner: {
         image: 'assets/project-vault.jpg',
@@ -316,7 +316,7 @@
         { kicker: 'RECON', title: 'Attack Surface Map', desc: 'Enumerate subdomains, API schemas, third-party scripts, and trust boundaries.' },
         { kicker: 'EXPLOIT', title: 'Manual & Logic Testing', desc: 'Probe IDOR, SSRF, JWT flaws, race conditions, and DOM-based XSS vectors.' },
         { kicker: 'HARDEN', title: 'Patch & Policy', desc: 'Deliver exact code diffs, strict CSP headers, and least-privilege IAM policies.' },
-        { kicker: 'MONITOR', title: 'Continuous Telemetry', desc: 'Regression checks in CI/CD plus SIEM alerting for anomalous payload patterns.' },
+        { kicker: 'VERIFY', title: 'Continuous AppSec Gates', desc: 'Automated SAST, DAST, and OWASP regression checks in CI/CD before every web release.' },
       ],
       advisoriesHeader: {
         kicker: 'RESPONSIBLE DISCLOSURES',
@@ -398,8 +398,8 @@
       timeline: [
         {
           year: '2025 to PRESENT',
-          title: 'Independent Web Engineer & AppSec Analyst',
-          desc: 'Architecting full-stack web platforms, design systems, and performing pre-launch security audits for fintech and SaaS teams.',
+          title: 'Independent Web Developer & AppSec Engineer',
+          desc: 'Architecting full-stack web platforms, design systems, and performing pre-launch AppSec audits for fintech and SaaS teams.',
         },
         {
           year: '2023 to 2025',
@@ -408,8 +408,8 @@
         },
         {
           year: '2021 to 2023',
-          title: 'Web Systems & Threat Research',
-          desc: 'Built high-speed web applications alongside hands-on CTF labs, network analysis, and vulnerability triage.',
+          title: 'Web Systems & AppSec Research',
+          desc: 'Built high-speed web applications alongside hands-on web exploitation labs, OWASP research, and secure code review.',
         },
       ],
       stacks: [
@@ -423,12 +423,12 @@
           ],
         },
         {
-          index: 'SECURITY TOOLKIT',
+          index: 'APPSEC TOOLKIT',
           porcelain: true,
           rows: [
             { label: 'Testing', value: 'Burp Suite Pro, ZAP' },
             { label: 'Scanning', value: 'Nuclei, Semgrep' },
-            { label: 'Defense', value: 'CSP, IAM, SIEM' },
+            { label: 'Defense', value: 'CSP, OAuth 2.1, OWASP ASVS' },
           ],
         },
       ],
