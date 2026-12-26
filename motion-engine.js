@@ -17,6 +17,7 @@
 
   if (hasGsap && hasST) {
     window.gsap.registerPlugin(window.ScrollTrigger);
+    window.ScrollTrigger.config({ ignoreMobileResize: true });
   }
 
   let lenis = null;
@@ -665,21 +666,26 @@
       window.gsap.set(inner, { clearProps: 'transform,willChange' });
       revealFeaturedCards();
 
+      let deckTl = null;
       let st = null;
       const navigateToCard = (targetIdx) => {
         if (!activeMobileDeck) return;
-        const count = Math.max(1, activeMobileDeck.count);
-        const clamped = ((targetIdx % count) + count) % count;
+        const total = Math.max(1, activeMobileDeck.count);
+        const clamped = ((targetIdx % total) + total) % total;
         activeMobileDeck.setActive(clamped);
         if (st) {
-          const targetP = count > 1 ? (clamped + 0.5) / count : 0;
+          const targetP = total > 1 ? clamped / (total - 1) : 0;
           const targetY = st.start + (st.end - st.start) * targetP;
-          scrollTo(targetY, { duration: 0.55 });
+          scrollTo(targetY, { duration: 0.65 });
         }
       };
 
       activeMobileDeck = buildMobileFeaturedDeck(featuredEl, navigateToCard);
       const count = activeMobileDeck ? activeMobileDeck.count : 1;
+      const stableVh = Math.max(
+        540,
+        Math.min(window.innerHeight || 720, (window.screen && window.screen.height) || 840)
+      );
 
       const updateFeaturedPillGuard = () => {
         const r = featuredEl.getBoundingClientRect();
@@ -687,28 +693,39 @@
         setPinnedPillHidden('featured-mobile', Boolean((st && st.isActive) || nearTop));
       };
 
-      st = window.ScrollTrigger.create({
-        trigger: featuredEl,
-        start: 'top top',
-        end: () => `+=${Math.round(Math.max(2, count) * window.innerHeight * 0.56)}`,
-        pin: true,
-        pinSpacing: true,
-        scrub: 0.45,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onToggle: updateFeaturedPillGuard,
-        onUpdate: (self) => {
+      const proxy = { index: 0 };
+      deckTl = window.gsap.timeline({
+        scrollTrigger: {
+          trigger: featuredEl,
+          start: 'top top',
+          end: () => `+=${Math.round(Math.max(2, count) * stableVh * 0.92)}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.75,
+          anticipatePin: 1,
+          invalidateOnRefresh: false,
+          onToggle: updateFeaturedPillGuard,
+          onEnter: revealFeaturedCards,
+          onEnterBack: revealFeaturedCards,
+          onRefresh: () => {
+            revealFeaturedCards();
+            updateFeaturedPillGuard();
+          },
+        },
+      });
+
+      st = deckTl.scrollTrigger;
+
+      deckTl.to(proxy, {
+        index: Math.max(0, count - 1),
+        ease: 'none',
+        duration: Math.max(1, count - 1),
+        onUpdate: () => {
           updateFeaturedPillGuard();
           if (activeMobileDeck && activeMobileDeck.count > 0) {
-            const idx = Math.min(activeMobileDeck.count - 1, Math.floor(self.progress * activeMobileDeck.count));
+            const idx = Math.max(0, Math.min(activeMobileDeck.count - 1, Math.round(proxy.index)));
             activeMobileDeck.setActive(idx);
           }
-        },
-        onEnter: revealFeaturedCards,
-        onEnterBack: revealFeaturedCards,
-        onRefresh: () => {
-          revealFeaturedCards();
-          updateFeaturedPillGuard();
         },
       });
 
@@ -718,10 +735,11 @@
       return () => {
         removeTick(updateFeaturedPillGuard);
         setPinnedPillHidden('featured-mobile', false);
-        if (st) {
-          st.kill();
-          st = null;
+        if (deckTl) {
+          deckTl.kill();
+          deckTl = null;
         }
+        st = null;
         if (activeMobileDeck) {
           activeMobileDeck.destroy();
           activeMobileDeck = null;
