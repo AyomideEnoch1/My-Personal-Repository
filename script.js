@@ -1630,7 +1630,7 @@
           entry.target.classList.toggle('is-scroll-active', entry.isIntersecting);
         });
       },
-      { threshold: 0.4 }
+      { threshold: 0.15 }
     );
     targets.forEach((el) => {
       if (el.dataset.scrollHoverBound === '1') return;

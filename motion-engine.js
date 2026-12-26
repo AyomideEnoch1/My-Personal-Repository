@@ -601,6 +601,11 @@
       count,
       el: deck,
       setActive,
+      setInView: (visible) => {
+        if (deckInView === Boolean(visible)) return;
+        deckInView = Boolean(visible);
+        triggerActiveScrollHover();
+      },
       destroy: () => {
         if (hoverTimer) clearTimeout(hoverTimer);
         if (deckObserver) deckObserver.disconnect();
@@ -634,6 +639,15 @@
         return Math.round((window.innerHeight || 800) * (isMob ? 0.28 : 0.42));
       };
 
+      const syncDesktopLigerActive = () => {
+        const vh = window.innerHeight || 800;
+        featuredEl.querySelectorAll('.project-card--liger').forEach((card) => {
+          const r = card.getBoundingClientRect();
+          const visible = r.height > 0 && r.top < vh * 0.90 && r.bottom > vh * 0.10;
+          card.classList.toggle('is-scroll-active', visible);
+        });
+      };
+
       const tl = window.gsap.timeline({
         scrollTrigger: {
           trigger: featuredEl,
@@ -644,9 +658,19 @@
           scrub: window.innerWidth <= 900 ? 0.45 : 0.65,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          onEnter: revealFeaturedCards,
-          onEnterBack: revealFeaturedCards,
-          onRefresh: revealFeaturedCards,
+          onEnter: () => {
+            revealFeaturedCards();
+            syncDesktopLigerActive();
+          },
+          onEnterBack: () => {
+            revealFeaturedCards();
+            syncDesktopLigerActive();
+          },
+          onUpdate: syncDesktopLigerActive,
+          onRefresh: () => {
+            revealFeaturedCards();
+            syncDesktopLigerActive();
+          },
         },
       });
 
@@ -704,9 +728,24 @@
           scrub: 0.75,
           anticipatePin: 1,
           invalidateOnRefresh: false,
-          onToggle: updateFeaturedPillGuard,
-          onEnter: revealFeaturedCards,
-          onEnterBack: revealFeaturedCards,
+          onToggle: (self) => {
+            updateFeaturedPillGuard();
+            if (activeMobileDeck && typeof activeMobileDeck.setInView === 'function') {
+              activeMobileDeck.setInView(self.isActive);
+            }
+          },
+          onEnter: () => {
+            revealFeaturedCards();
+            if (activeMobileDeck && typeof activeMobileDeck.setInView === 'function') {
+              activeMobileDeck.setInView(true);
+            }
+          },
+          onEnterBack: () => {
+            revealFeaturedCards();
+            if (activeMobileDeck && typeof activeMobileDeck.setInView === 'function') {
+              activeMobileDeck.setInView(true);
+            }
+          },
           onRefresh: () => {
             revealFeaturedCards();
             updateFeaturedPillGuard();

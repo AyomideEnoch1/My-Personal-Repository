@@ -9267,7 +9267,9 @@ footer.site-footer.site-footer--portal-only .next-page-portal {
     transform: translate3d(0, 0, 48px);
     box-shadow: rgba(23, 31, 34, 0.34) -5px 18px 16px -4px;
   }
+}
 
+@media (max-width: 768px) and (hover: hover) and (pointer: fine) {
   .featured-deck-card[data-offset="0"]:hover,
   .featured-deck-card[data-offset="0"].is-scroll-hover:hover,
   .featured-deck-card[data-offset="0"]:focus-within,
